@@ -105,7 +105,7 @@ export default function Home() {
       {/* Produk terbaru */}
       <section className="bg-cream">
         <div className="mx-auto max-w-[1440px] px-[6vw] py-16 md:py-24">
-          <SectionHead eyebrow="Koleksi terbaru" title="Pilihan untuk kamu" to="/koleksi" />
+          <SectionHead eyebrow="Koleksi terbaru" title="Pilihan untuk kamu" to="/koleksi?sort=newest" />
           {status === 'error' ? (
             <ErrorState message={error} onRetry={load} />
           ) : (
