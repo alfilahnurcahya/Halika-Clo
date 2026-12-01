@@ -3,7 +3,6 @@ import { Link } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { ProductCard, ProductCardSkeleton } from '@/components/shop/ProductCard';
 import { ErrorState } from '@/components/feedback';
-import { openChat } from '@/components/chat/ChatWidget';
 import { Icon } from '@/lib/icons';
 import { getErrorMessage, productApi } from '@/lib/api';
 
@@ -118,28 +117,21 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Cara kerja chatbot */}
+      {/* Tentang kami */}
       <section className="mx-auto grid max-w-[1440px] items-center gap-10 px-[6vw] py-16 md:grid-cols-[1fr_1.1fr] md:gap-[8vw] md:py-24">
-        <div>
-          <p className="eyebrow mb-3">Tanpa menunggu admin</p>
-          <h2 className="font-display text-3xl sm:text-[38px]">Tanya stok kapan saja, dijawab dari data toko.</h2>
-          <ol className="mt-6 space-y-4 text-sm leading-relaxed text-[#79665c]">
-            {[
-              'Ketik pertanyaan, misalnya "Kirana Floral Dress ukuran M warna sage ada?"',
-              'Halika Assistant mengenali produk, ukuran, dan warna yang kamu maksud.',
-              'Jawaban diambil dari stok terbaru yang dicatat owner, lengkap dengan tautan produknya.',
-            ].map((step, i) => (
-              <li key={step} className="flex gap-3">
-                <span className="grid size-7 shrink-0 place-items-center rounded-full bg-primary text-xs font-semibold text-white">{i + 1}</span>
-                {step}
-              </li>
-            ))}
-          </ol>
-          <Button className="mt-7" onClick={() => openChat()}>
-            <Icon name="sparkle" size={18} /> Coba Halika Assistant
-          </Button>
+        <div className="mx-auto max-w-md py-4 text-center md:py-12">
+          <h2 className="font-display text-3xl leading-tight sm:text-[38px]">
+            Halika.Clo, busana perempuan untuk setiap cerita dan langkahmu.
+          </h2>
+          {/* TODO: sinkronkan dengan About.jsx setelah teks asli dari owner tersedia (termasuk konfirmasi kanal penjualan) */}
+          <p className="mt-6 leading-relaxed text-muted-foreground">
+            Halika.Clo adalah usaha fashion wanita yang menjual koleksinya melalui Shopee dan live TikTok. Setiap produk dipilih agar nyaman dipakai dan tetap anggun, dan lewat website ini kamu bisa melihat koleksi, mengecek stok, serta bertanya kapan saja.
+          </p>
+          <Link to="/tentang-kami" className="mt-10 inline-block border-b border-primary pb-1.5 text-sm font-semibold hover:text-primary">
+            Kenali Kami Lebih Dekat
+          </Link>
         </div>
-        <img src={STORY_IMAGE} alt="Pelanggan Halika.Clo" loading="lazy" className="photo h-[420px] w-full object-cover md:h-[500px]" />
+        <img src={STORY_IMAGE} alt="Pelanggan Halika.Clo" loading="lazy" className="photo order-first h-[420px] w-full object-cover md:order-last md:h-[500px]" />
       </section>
     </>
   );
