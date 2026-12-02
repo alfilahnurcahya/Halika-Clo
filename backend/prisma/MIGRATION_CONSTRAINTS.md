@@ -10,6 +10,10 @@ ALTER TABLE "Product"
 ALTER TABLE "ProductVariant"
   ADD CONSTRAINT "ProductVariant_priceOverride_nonnegative"
   CHECK ("priceOverride" IS NULL OR "priceOverride" >= 0),
+  ADD CONSTRAINT "ProductVariant_openingStock_nonnegative"
+  CHECK ("openingStock" >= 0),
+  ADD CONSTRAINT "ProductVariant_soldQuantity_nonnegative"
+  CHECK ("soldQuantity" >= 0),
   ADD CONSTRAINT "ProductVariant_stockQuantity_nonnegative"
   CHECK ("stockQuantity" >= 0);
 
@@ -28,7 +32,22 @@ ALTER TABLE "StockMovement"
     ("type" = 'DECREASE' AND "quantityChange" < 0) OR
     ("type" = 'CORRECTION' AND "quantityChange" <> 0)
   );
+
+ALTER TABLE "ChatMessage"
+  ADD CONSTRAINT "ChatMessage_product_reference_pair"
+  CHECK (("productId" IS NULL) = ("productSourceId" IS NULL)),
+  ADD CONSTRAINT "ChatMessage_product_identification_user_only"
+  CHECK (
+    "role" = 'USER' OR
+    ("productId" IS NULL AND "productSourceId" IS NULL)
+  );
 ```
+
+## Product identification on chat messages
+
+`ChatMessage.productId` has a foreign key to `Product.id`. The optional `variant` relation uses the composite foreign key `(productSourceId, productId)` to `(ProductVariant.sourceId, ProductVariant.productId)`. `ProductVariant` therefore has a composite unique key on `(sourceId, productId)` in addition to the unique `sourceId`. Together, those declarations make PostgreSQL reject a variant source ID paired with a different product. The SQL checks above require the two optional identifiers to be set or cleared together and restrict them to `USER` messages.
+
+When creating messages, the service should still validate that the incoming source ID belongs to the supplied product and only persist the identifiers on USER rows. This gives the caller a clear validation error before the database constraint rejects inconsistent data. Assistant rows should omit both identifiers.
 
 ## Atomic stock update pattern
 
