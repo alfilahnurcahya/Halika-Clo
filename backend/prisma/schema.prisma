@@ -89,6 +89,7 @@ model ProductVariant {
 
   size         String
   color        String?
+  imageUrl     String?
   colorIsDummy Boolean @default(false)
 
   priceOverride Decimal? @db.Decimal(12, 2)
