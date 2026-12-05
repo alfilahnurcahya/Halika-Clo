@@ -35,7 +35,7 @@ ALTER TABLE "StockMovement"
 
 ALTER TABLE "ChatMessage"
   ADD CONSTRAINT "ChatMessage_product_reference_pair"
-  CHECK (("productId" IS NULL) = ("productSourceId" IS NULL)),
+  CHECK ("productSourceId" IS NULL OR "productId" IS NOT NULL),
   ADD CONSTRAINT "ChatMessage_product_identification_user_only"
   CHECK (
     "role" = 'USER' OR
@@ -45,7 +45,7 @@ ALTER TABLE "ChatMessage"
 
 ## Product identification on chat messages
 
-`ChatMessage.productId` has a foreign key to `Product.id`. The optional `variant` relation uses the composite foreign key `(productSourceId, productId)` to `(ProductVariant.sourceId, ProductVariant.productId)`. `ProductVariant` therefore has a composite unique key on `(sourceId, productId)` in addition to the unique `sourceId`. Together, those declarations make PostgreSQL reject a variant source ID paired with a different product. The SQL checks above require the two optional identifiers to be set or cleared together and restrict them to `USER` messages.
+`ChatMessage.productId` has a foreign key to `Product.id`. The optional `variant` relation uses the composite foreign key `(productSourceId, productId)` to `(ProductVariant.sourceId, ProductVariant.productId)`. `ProductVariant` therefore has a composite unique key on `(sourceId, productId)` in addition to the unique `sourceId`. Together, those declarations make PostgreSQL reject a variant source ID paired with a different product. The SQL check above permits `productId` by itself, requires `productId` whenever `productSourceId` is present, and restricts product identification to `USER` messages.
 
 When creating messages, the service should still validate that the incoming source ID belongs to the supplied product and only persist the identifiers on USER rows. This gives the caller a clear validation error before the database constraint rejects inconsistent data. Assistant rows should omit both identifiers.
 
