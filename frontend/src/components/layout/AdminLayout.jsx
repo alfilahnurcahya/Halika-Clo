@@ -1,7 +1,8 @@
 import { useState } from 'react';
-import { Link, NavLink, Navigate, Outlet, useLocation } from 'react-router-dom';
+import { Link, NavLink, Navigate, Outlet, useNavigate } from 'react-router-dom';
 import { Sheet, SheetContent, SheetTitle } from '@/components/ui/sheet';
 import { PageLoader } from '@/components/feedback';
+import { Button } from '@/components/ui/button';
 import { useAuth } from '@/context/AuthContext';
 import { Icon } from '@/lib/icons';
 import { cn } from '@/lib/utils';
@@ -15,7 +16,16 @@ const MENU = [
 
 function SidebarContent({ onNavigate }) {
   const { user, logout } = useAuth();
-  const initials = (user?.name || 'A').split(' ').map((w) => w[0]).slice(0, 2).join('').toUpperCase();
+  const navigate = useNavigate();
+  const adminName = user?.displayName || user?.name || 'Admin';
+  const initials = adminName.split(' ').map((w) => w[0]).slice(0, 2).join('').toUpperCase();
+
+  const handleLogout = () => {
+    logout();
+    onNavigate?.();
+    navigate('/admin/login', { replace: true });
+  };
+
   return (
     <div className="flex h-full flex-col">
       <Link to="/" className="font-display text-[25px] font-semibold tracking-[-0.05em] text-white" onClick={onNavigate}>
@@ -42,10 +52,10 @@ function SidebarContent({ onNavigate }) {
         <div className="flex items-center gap-2.5">
           <span className="grid size-9 place-items-center rounded-full bg-primary text-xs text-white">{initials}</span>
           <span className="min-w-0 flex-1 text-sm">
-            <b className="block truncate font-semibold text-white">{user?.name}</b>
-            <small className="text-white/55">{user?.role === 'co_owner' ? 'Co-owner' : 'Owner'}</small>
+            <b className="block truncate font-semibold text-white">{adminName}</b>
+            <small className="text-white/55">{user?.email}</small>
           </span>
-          <button type="button" onClick={logout} className="rounded p-2 text-white/70 hover:bg-white/10 hover:text-white" aria-label="Keluar" title="Keluar">
+          <button type="button" onClick={handleLogout} className="rounded p-2 text-white/70 hover:bg-white/10 hover:text-white" aria-label="Keluar" title="Keluar">
             <Icon name="logout" size={18} />
           </button>
         </div>
@@ -55,13 +65,31 @@ function SidebarContent({ onNavigate }) {
 }
 
 export function AdminLayout() {
-  const { user, checking } = useAuth();
-  const location = useLocation();
+  const { user, checking, sessionError, retrySession } = useAuth();
   const [open, setOpen] = useState(false);
 
   if (checking) return <PageLoader label="Memeriksa sesi login..." />;
+  if (sessionError) {
+    const status = sessionError.response?.status;
+    const message = status >= 500
+      ? 'Server sedang mengalami gangguan. Coba periksa sesi lagi beberapa saat.'
+      : 'Sesi belum dapat diperiksa. Periksa koneksi internet lalu coba lagi.';
+
+    return (
+      <div className="flex min-h-screen items-center justify-center bg-[#f6f3ef] px-4">
+        <div className="w-full max-w-md rounded-xl bg-white p-6 text-center shadow-sm">
+          <p className="eyebrow mb-2 text-primary">Admin Halika.Clo</p>
+          <h1 className="text-xl font-semibold">Tidak dapat memeriksa sesi</h1>
+          <p className="mt-2 text-sm text-muted-foreground" role="alert">{message}</p>
+          <Button type="button" className="mt-5" onClick={retrySession}>
+            Coba lagi
+          </Button>
+        </div>
+      </div>
+    );
+  }
   // Pengguna tanpa login ditolak dan diarahkan ke halaman login
-  if (!user) return <Navigate to="/admin/login" replace state={{ from: location.pathname }} />;
+  if (!user) return <Navigate to="/admin/login" replace />;
 
   return (
     <div className="min-h-screen bg-[#f6f3ef] md:grid md:grid-cols-[240px_1fr]">
