@@ -13,7 +13,10 @@ export function StockBadge({ totalStock }) {
 }
 
 export function ProductCard({ product }) {
-  const colors = [...new Set(product.variants.map((v) => v.color))];
+  // NULL colors are unknown values, not distinct selectable colors.
+  const colors = [...new Set((product.variants ?? [])
+    .map((variant) => variant.color)
+    .filter((color) => typeof color === 'string' && color.trim().length > 0))];
   return (
     <article className="group">
       <Link to={`/produk/${product.slug}`} className="block focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring">

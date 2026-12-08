@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { ProductCard, ProductCardSkeleton } from '@/components/shop/ProductCard';
-import { ErrorState } from '@/components/feedback';
+import { EmptyState, ErrorState } from '@/components/feedback';
 import { Icon } from '@/lib/icons';
 import { getErrorMessage, productApi } from '@/lib/api';
 
@@ -34,8 +34,9 @@ export default function Home() {
 
   const load = useCallback(async () => {
     setStatus('loading');
+    setError('');
     try {
-      const [list, filters] = await Promise.all([productApi.list({ limit: 8, sort: 'newest' }), productApi.filters()]);
+      const [list, filters] = await Promise.all([productApi.list({ limit: 8, sort: 'name_asc' }), productApi.filters()]);
       setProducts(list.data);
       setCategories(filters.categories);
       setStatus('success');
@@ -84,15 +85,15 @@ export default function Home() {
                 <div key={i} className="aspect-[4/5] animate-pulse bg-accent" />
               ) : (
                 <Link
-                  key={cat.name}
-                  to={`/koleksi?category=${encodeURIComponent(cat.name)}`}
+                  key={cat.slug}
+                  to={`/koleksi?category=${encodeURIComponent(cat.slug)}`}
                   className="group relative aspect-[4/5] overflow-hidden bg-accent"
                 >
                   <img src={categoryImage(cat.name)} alt={cat.name} loading="lazy" className="photo h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]" />
                   <span className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-[#2b1d16aa] to-transparent" />
                   <span className="absolute bottom-5 left-5 font-display text-2xl text-white">
                     {cat.name}
-                    <small className="eyebrow mt-1.5 block font-sans">{cat.count} produk</small>
+                    <small className="eyebrow mt-1.5 block font-sans">Jelajahi koleksi</small>
                   </span>
                 </Link>
               ),
@@ -104,9 +105,11 @@ export default function Home() {
       {/* Produk terbaru */}
       <section className="bg-cream">
         <div className="mx-auto max-w-[1440px] px-[6vw] py-16 md:py-24">
-          <SectionHead eyebrow="Koleksi terbaru" title="Pilihan untuk kamu" to="/koleksi?sort=newest" />
+          <SectionHead eyebrow="Koleksi Halika" title="Pilihan untuk kamu" to="/koleksi" />
           {status === 'error' ? (
             <ErrorState message={error} onRetry={load} />
+          ) : status === 'success' && products.length === 0 ? (
+            <EmptyState title="Koleksi sedang disiapkan" description="Belum ada produk aktif untuk ditampilkan saat ini." />
           ) : (
             <div className="grid grid-cols-2 gap-x-3 gap-y-8 md:grid-cols-4 md:gap-x-5">
               {status === 'loading'

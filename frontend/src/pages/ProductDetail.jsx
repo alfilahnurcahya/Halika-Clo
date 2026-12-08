@@ -8,6 +8,10 @@ import { Icon } from '@/lib/icons';
 import { getErrorMessage, productApi } from '@/lib/api';
 import { SIZE_ORDER, cn, formatRupiah, orderLinks } from '@/lib/utils';
 
+const FALLBACK_IMAGE =
+  'data:image/svg+xml;utf8,' +
+  encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3 4"><rect width="3" height="4" fill="#efe4da"/></svg>');
+
 function DetailSkeleton() {
   return (
     <div className="grid gap-10 md:grid-cols-[1.1fr_.9fr]">
@@ -25,16 +29,24 @@ export default function ProductDetail() {
   const [product, setProduct] = useState(null);
   const [status, setStatus] = useState('loading');
   const [error, setError] = useState('');
-  const [color, setColor] = useState('');
+  const [categorySlug, setCategorySlug] = useState(null);
+  const [color, setColor] = useState(null);
   const [size, setSize] = useState('');
 
   const load = useCallback(async () => {
     setStatus('loading');
+    setError('');
     try {
-      const data = await productApi.detail(slug);
+      // Product detail returns the category name. The filters endpoint supplies
+      // the canonical slug used by the public catalog query.
+      const [data, filters] = await Promise.all([
+        productApi.detail(slug),
+        productApi.filters().catch(() => null),
+      ]);
       setProduct(data);
+      setCategorySlug(filters?.categories.find((category) => category.name === data.category)?.slug ?? null);
       const firstReady = data.variants.find((v) => v.stock > 0) || data.variants[0];
-      setColor(firstReady?.color || '');
+      setColor(firstReady?.color ?? null);
       setSize('');
       setStatus('success');
     } catch (err) {
@@ -45,13 +57,17 @@ export default function ProductDetail() {
 
   useEffect(() => { load(); window.scrollTo(0, 0); }, [load]);
 
-  const colors = useMemo(() => [...new Set(product?.variants.map((v) => v.color) || [])], [product]);
+  const colors = useMemo(() => {
+    const values = [...new Set(product?.variants.map((variant) => variant.color) ?? [])];
+    return [...values.filter((value) => value !== null), ...(values.includes(null) ? [null] : [])];
+  }, [product]);
   const sizesForColor = useMemo(
     () => (product?.variants.filter((v) => v.color === color) || []).sort((a, b) => SIZE_ORDER.indexOf(a.size) - SIZE_ORDER.indexOf(b.size)),
     [product, color],
   );
   const selected = sizesForColor.find((v) => v.size === size);
   const colorStock = sizesForColor.reduce((s, v) => s + v.stock, 0);
+  const colorLabel = color ?? 'Belum ditentukan';
 
   if (status === 'loading') return <div className="mx-auto max-w-[1300px] px-[6vw] py-12"><DetailSkeleton /></div>;
   if (status === 'notfound') {
@@ -65,43 +81,53 @@ export default function ProductDetail() {
 
   const links = orderLinks(product, { size: selected?.size, color });
   const stockText = selected
-    ? (selected.stock > 0 ? `Stok ${selected.size} / ${color}: ${selected.stock} pcs` : `Ukuran ${selected.size} warna ${color} sedang habis`)
-    : (colorStock > 0 ? `Pilih ukuran untuk melihat stok (${colorStock} pcs tersedia untuk warna ${color})` : `Warna ${color} sedang habis`);
+    ? (selected.stock > 0 ? `Stok ${selected.size} / ${colorLabel}: ${selected.stock} pcs` : `Ukuran ${selected.size} warna ${colorLabel} sedang habis`)
+    : (colorStock > 0 ? `Pilih ukuran untuk melihat stok (${colorStock} pcs tersedia untuk warna ${colorLabel})` : `Warna ${colorLabel} sedang habis`);
+  const imageUrl = selected?.imageUrl || product.imageUrl || FALLBACK_IMAGE;
 
   return (
     <div className="mx-auto max-w-[1300px] px-[6vw] pb-24 pt-8 md:pt-12">
       <p className="mb-8 text-xs text-[#9c8980]">
-        <Link to="/" className="hover:text-primary">Beranda</Link> / <Link to={`/koleksi?category=${product.category}`} className="hover:text-primary">{product.category}</Link> / {product.name}
+        <Link to="/" className="hover:text-primary">Beranda</Link> / {categorySlug
+          ? <Link to={`/koleksi?category=${encodeURIComponent(categorySlug)}`} className="hover:text-primary">{product.category}</Link>
+          : <span>{product.category ?? 'Kategori belum ditentukan'}</span>} / {product.name}
       </p>
       <section className="grid gap-8 md:grid-cols-[1.1fr_.9fr] md:gap-14">
         <div className="relative aspect-[3/4] overflow-hidden bg-accent md:sticky md:top-24 md:self-start">
-          {product.imageUrl && <img src={product.imageUrl} alt={product.name} className="photo h-full w-full object-cover" />}
+          <img
+            src={imageUrl}
+            alt={product.name}
+            onError={(event) => { event.currentTarget.src = FALLBACK_IMAGE; }}
+            className="photo h-full w-full object-cover"
+          />
         </div>
 
         <div className="max-w-[480px]">
-          <p className="eyebrow mb-3 text-[#9b7668]">{product.category} · {product.material}</p>
+          <p className="eyebrow mb-3 text-[#9b7668]">{product.category ?? 'Kategori belum ditentukan'} - {product.material ?? 'Belum ditentukan'}</p>
           <h1 className="font-display text-4xl leading-tight md:text-[46px]">{product.name}</h1>
-          <p className="mt-5 text-2xl font-semibold">{formatRupiah(product.price)}</p>
-          {product.description && <p className="mt-5 leading-relaxed text-[#75635a]">{product.description}</p>}
+          <p className="mt-5 text-2xl font-semibold">{formatRupiah(selected?.price ?? product.price)}</p>
+          {product.description != null && <p className="mt-5 leading-relaxed text-[#75635a]">{product.description}</p>}
 
           <div className="mt-8">
-            <p className="mb-3 flex justify-between text-sm font-semibold">Warna <span className="font-normal text-muted-foreground">{color}</span></p>
+            <p className="mb-3 flex justify-between text-sm font-semibold">Warna <span className="font-normal text-muted-foreground">{colorLabel}</span></p>
             <div className="flex flex-wrap gap-2">
               {colors.map((c) => {
                 const hasStock = product.variants.some((v) => v.color === c && v.stock > 0);
+                const label = c ?? 'Belum ditentukan';
                 return (
                   <button
-                    key={c}
+                    key={c ?? '__unknown-color'}
                     type="button"
                     onClick={() => { setColor(c); setSize(''); }}
                     aria-pressed={color === c}
+                    aria-label={`Pilih warna ${label}`}
                     className={cn(
                       'border px-3.5 py-2 text-xs transition-colors',
                       color === c ? 'border-brown bg-brown text-ivory' : 'border-input bg-white hover:border-brown',
                       !hasStock && 'text-muted-foreground line-through',
                     )}
                   >
-                    {c}
+                    {label}
                   </button>
                 );
               })}
@@ -149,7 +175,7 @@ export default function ProductDetail() {
             variant="outline"
             size="lg"
             className="mt-2.5 w-full"
-            onClick={() => openChat(`${product.name}${selected ? ` ukuran ${selected.size}` : ''} warna ${color} masih ada?`)}
+            onClick={() => openChat(`${product.name}${selected ? ` ukuran ${selected.size}` : ''} warna ${colorLabel} masih ada?`)}
           >
             <Icon name="sparkle" /> Tanya Halika tentang produk ini
           </Button>
@@ -158,8 +184,8 @@ export default function ProductDetail() {
           )}
 
           <dl className="mt-8 divide-y border-y text-sm">
-            <div className="flex justify-between py-3.5"><dt className="text-muted-foreground">Bahan</dt><dd>{product.material}</dd></div>
-            <div className="flex justify-between py-3.5"><dt className="text-muted-foreground">Warna tersedia</dt><dd>{colors.join(', ')}</dd></div>
+            <div className="flex justify-between py-3.5"><dt className="text-muted-foreground">Bahan</dt><dd>{product.material ?? 'Belum ditentukan'}</dd></div>
+            <div className="flex justify-between py-3.5"><dt className="text-muted-foreground">Warna tersedia</dt><dd>{colors.map((value) => value ?? 'Belum ditentukan').join(', ') || 'Belum ditentukan'}</dd></div>
             <div className="flex justify-between py-3.5"><dt className="text-muted-foreground">Total stok</dt><dd>{product.totalStock} pcs</dd></div>
           </dl>
         </div>
