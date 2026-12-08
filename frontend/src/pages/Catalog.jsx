@@ -14,10 +14,10 @@ import { getErrorMessage, productApi } from '@/lib/api';
 import { cn } from '@/lib/utils';
 
 const SORTS = [
-  { value: 'newest', label: 'Terbaru' },
+  { value: 'name_asc', label: 'Nama A–Z' },
+  { value: 'name_desc', label: 'Nama Z–A' },
   { value: 'price_asc', label: 'Harga terendah' },
   { value: 'price_desc', label: 'Harga tertinggi' },
-  { value: 'name', label: 'Nama A–Z' },
 ];
 
 function OptionChips({ options, value, onChange }) {
@@ -48,12 +48,12 @@ function Filters({ filters, params, setParam, reset }) {
         <p className="mb-3 text-sm font-semibold">Kategori</p>
         <div className="flex flex-col gap-2.5">
           {filters.categories.map((c) => (
-            <label key={c.name} className="flex items-center gap-2.5 text-sm text-[#78665d]">
+            <label key={c.slug} className="flex items-center gap-2.5 text-sm text-[#78665d]">
               <Checkbox
-                checked={params.category === c.name}
-                onCheckedChange={(checked) => setParam('category', checked ? c.name : '')}
+                checked={params.category === c.slug}
+                onCheckedChange={(checked) => setParam('category', checked ? c.slug : '')}
               />
-              {c.name} <span className="ml-auto text-xs">{c.count}</span>
+              {c.name}
             </label>
           ))}
         </div>
@@ -83,7 +83,7 @@ export default function Catalog() {
     size: searchParams.get('size') || '',
     color: searchParams.get('color') || '',
     inStock: searchParams.get('inStock') === 'true',
-    sort: searchParams.get('sort') || 'newest',
+    sort: searchParams.get('sort') || 'name_asc',
     page: Number(searchParams.get('page')) || 1,
   };
 
@@ -125,6 +125,7 @@ export default function Catalog() {
   }, []);
 
   const queryKey = searchParams.toString();
+  const categoryName = filters.categories.find((category) => category.slug === params.category)?.name ?? params.category;
   useEffect(() => {
     const controller = new AbortController();
     setStatus('loading');
@@ -147,12 +148,12 @@ export default function Catalog() {
 
   return (
     <div className="mx-auto max-w-[1440px] px-[6vw] pb-24 pt-10 md:pt-14">
-      <p className="mb-8 text-xs text-[#9c8980]">Beranda / Koleksi{params.category && ` / ${params.category}`}</p>
+      <p className="mb-8 text-xs text-[#9c8980]">Beranda / Koleksi{params.category && ` / ${categoryName}`}</p>
       <div className="mb-8 flex flex-col justify-between gap-4 md:flex-row md:items-end">
         <div>
           <p className="eyebrow mb-3">Koleksi Halika</p>
           <h1 className="font-display text-4xl md:text-5xl">
-          {params.category || (searchParams.get('sort') === 'newest' ? 'Produk Terbaru' : 'Semua Produk')} </h1>
+          {params.category ? categoryName : 'Semua Produk'} </h1>
         </div>
         {meta && status === 'success' && <p className="eyebrow">{meta.total} produk</p>}
       </div>
@@ -164,7 +165,7 @@ export default function Catalog() {
             ref={searchRef}
             value={searchInput}
             onChange={(e) => setSearchInput(e.target.value.slice(0, 100))}
-            placeholder="Cari nama produk, bahan, atau kategori..."
+            placeholder="Cari nama produk..."
             className="h-11 pl-10"
             aria-label="Cari produk"
           />
@@ -173,7 +174,7 @@ export default function Catalog() {
           <Button variant="outline" className="h-11 flex-1 md:hidden" onClick={() => setFilterOpen(true)}>
             <Icon name="filter" size={16} /> Filter {activeCount > 0 && `(${activeCount})`}
           </Button>
-          <Select value={params.sort} onValueChange={(v) => setParam('sort', v === 'newest' ? '' : v)}>
+          <Select value={params.sort} onValueChange={(v) => setParam('sort', v)}>
             <SelectTrigger className="h-11 flex-1 sm:w-48" aria-label="Urutkan">
               <SelectValue />
             </SelectTrigger>

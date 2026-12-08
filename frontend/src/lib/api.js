@@ -55,7 +55,12 @@ export function getFieldErrors(error) {
 
 // ---- Endpoint wrappers ----
 export const productApi = {
-  list: (params, config) => api.get('/products', { params, ...config }).then((r) => r.data),
+  // Keep page components independent from the transport envelope while retaining
+  // the pagination shape used by the catalog UI.
+  list: (params, config) => api.get('/products', { params, ...config }).then((r) => ({
+    data: r.data.data.items,
+    meta: r.data.data.pagination,
+  })),
   filters: () => api.get('/products/filters').then((r) => r.data.data),
   detail: (slug) => api.get(`/products/${slug}`).then((r) => r.data.data),
   adminList: (params) => api.get('/admin/products', { params }).then((r) => r.data),
