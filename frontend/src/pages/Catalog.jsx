@@ -20,6 +20,53 @@ const SORTS = [
   { value: 'price_desc', label: 'Harga tertinggi' },
 ];
 
+// Opsi filter tetap di frontend agar tetap tampil walaupun server tidak aktif.
+// "All Size" hanya tampilan: tidak dikirim ke backend.
+const SIZE_OPTIONS = ['All Size'];
+const PAGE_SIZE = 12;
+const MAX_API_LIMIT = 50; // batas maksimum `limit` di GET /products
+
+// Warna dasar untuk filter. Nilai warna di data tidak diubah; pemetaan ini
+// hanya dipakai untuk mencocokkan produk di frontend.
+const BASE_COLORS = ['Pink', 'Cream', 'Putih', 'Hitam', 'Coklat', 'Hijau', 'Biru', 'Peach', 'Abu', 'Lainnya'];
+const OTHER_COLOR = 'Lainnya';
+const COLOR_MODIFIERS = new Set(['terang', 'soft', 'susu', 'new', 'dominan']);
+const COLOR_WORDS = {
+  ...Object.fromEntries(BASE_COLORS.map((c) => [c.toLowerCase(), c])),
+  cokelat: 'Coklat',
+  ...Object.fromEntries(
+    ['orange', 'kuning', 'ungu', 'mint', 'tosca', 'mocca', 'cinnamon', 'dongker', 'maroon'].map((w) => [w, OTHER_COLOR]),
+  ),
+};
+
+// "Hitam Putih" -> {Hitam, Putih}; "Pink Terang" -> {Pink}.
+// Kata warna yang tidak dikenali masuk "Lainnya"; warna kosong tidak cocok dengan apa pun.
+function baseColorsOf(color) {
+  const words = String(color ?? '').toLowerCase().split(/[^a-z]+/).filter((w) => w && !COLOR_MODIFIERS.has(w));
+  return new Set(words.map((w) => COLOR_WORDS[w] ?? OTHER_COLOR));
+}
+
+const matchesBaseColor = (product, baseColor, inStock) =>
+  product.variants.some((v) => baseColorsOf(v.color).has(baseColor) && (!inStock || v.stock > 0));
+
+// Backend hanya mencocokkan warna secara persis, jadi untuk warna dasar
+// semua produk (sesuai filter lain) diambil lalu difilter di frontend.
+async function listByBaseColor(query, baseColor, signal) {
+  const all = [];
+  for (let page = 1; ; page += 1) {
+    const res = await productApi.list({ ...query, page, limit: MAX_API_LIMIT }, { signal });
+    all.push(...res.data);
+    if (page >= (res.meta?.totalPages ?? 1)) break;
+  }
+  const matched = all.filter((p) => matchesBaseColor(p, baseColor, query.inStock));
+  const total = matched.length;
+  const page = Math.min(query.page || 1, Math.max(1, Math.ceil(total / PAGE_SIZE)));
+  return {
+    data: matched.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE),
+    meta: { page, limit: PAGE_SIZE, total, totalPages: Math.ceil(total / PAGE_SIZE) },
+  };
+}
+
 function OptionChips({ options, value, onChange }) {
   return (
     <div className="flex flex-wrap gap-2">
@@ -60,11 +107,17 @@ function Filters({ filters, params, setParam, reset }) {
       </div>
       <div className="border-b py-5">
         <p className="mb-3 text-sm font-semibold">Ukuran</p>
-        <OptionChips options={filters.sizes} value={params.size} onChange={(v) => setParam('size', v)} />
+        <div className="flex flex-wrap gap-2">
+          {SIZE_OPTIONS.map((s) => (
+            <span key={s} aria-current="true" className="min-w-11 border border-brown bg-brown px-3 py-2 text-xs text-ivory">
+              {s}
+            </span>
+          ))}
+        </div>
       </div>
       <div className="border-b py-5">
         <p className="mb-3 text-sm font-semibold">Warna</p>
-        <OptionChips options={filters.colors} value={params.color} onChange={(v) => setParam('color', v)} />
+        <OptionChips options={BASE_COLORS} value={params.color} onChange={(v) => setParam('color', v)} />
       </div>
       <div className="flex items-center gap-2.5 py-5">
         <Checkbox id="inStock" checked={params.inStock} onCheckedChange={(c) => setParam('inStock', c ? 'true' : '')} />
@@ -80,7 +133,6 @@ export default function Catalog() {
   const params = {
     search: searchParams.get('search') || '',
     category: searchParams.get('category') || '',
-    size: searchParams.get('size') || '',
     color: searchParams.get('color') || '',
     inStock: searchParams.get('inStock') === 'true',
     sort: searchParams.get('sort') || 'name_asc',
@@ -129,10 +181,18 @@ export default function Catalog() {
   useEffect(() => {
     const controller = new AbortController();
     setStatus('loading');
-    const query = { ...params, inStock: params.inStock || undefined, limit: 12 };
+    const baseColor = BASE_COLORS.includes(params.color) ? params.color : '';
+    const query = {
+      ...params,
+      color: baseColor ? '' : params.color,
+      inStock: params.inStock || undefined,
+      limit: PAGE_SIZE,
+    };
     Object.keys(query).forEach((k) => (query[k] === '' || query[k] === undefined) && delete query[k]);
-    productApi
-      .list(query, { signal: controller.signal })
+    const request = baseColor
+      ? listByBaseColor(query, baseColor, controller.signal)
+      : productApi.list(query, { signal: controller.signal });
+    request
       .then((res) => { setResult(res); setStatus('success'); })
       .catch((err) => {
         if (controller.signal.aborted) return;
@@ -143,7 +203,7 @@ export default function Catalog() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [queryKey, reloadKey]);
 
-  const activeCount = [params.category, params.size, params.color, params.inStock].filter(Boolean).length;
+  const activeCount = [params.category, params.color, params.inStock].filter(Boolean).length;
   const meta = result.meta;
 
   return (

@@ -12,6 +12,11 @@ const FALLBACK_IMAGE =
   'data:image/svg+xml;utf8,' +
   encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3 4"><rect width="3" height="4" fill="#efe4da"/></svg>');
 
+const EMPTY_COLOR_LABEL = 'Belum tersedia';
+
+// Warna null, string kosong, atau spasi saja diperlakukan sama: belum tersedia
+const normalizeColor = (color) => (typeof color === 'string' && color.trim() ? color : null);
+
 function DetailSkeleton() {
   return (
     <div className="grid gap-10 md:grid-cols-[1.1fr_.9fr]">
@@ -46,7 +51,7 @@ export default function ProductDetail() {
       setProduct(data);
       setCategorySlug(filters?.categories.find((category) => category.name === data.category)?.slug ?? null);
       const firstReady = data.variants.find((v) => v.stock > 0) || data.variants[0];
-      setColor(firstReady?.color ?? null);
+      setColor(normalizeColor(firstReady?.color));
       setSize('');
       setStatus('success');
     } catch (err) {
@@ -58,16 +63,16 @@ export default function ProductDetail() {
   useEffect(() => { load(); window.scrollTo(0, 0); }, [load]);
 
   const colors = useMemo(() => {
-    const values = [...new Set(product?.variants.map((variant) => variant.color) ?? [])];
+    const values = [...new Set(product?.variants.map((variant) => normalizeColor(variant.color)) ?? [])];
     return [...values.filter((value) => value !== null), ...(values.includes(null) ? [null] : [])];
   }, [product]);
   const sizesForColor = useMemo(
-    () => (product?.variants.filter((v) => v.color === color) || []).sort((a, b) => SIZE_ORDER.indexOf(a.size) - SIZE_ORDER.indexOf(b.size)),
+    () => (product?.variants.filter((v) => normalizeColor(v.color) === color) || []).sort((a, b) => SIZE_ORDER.indexOf(a.size) - SIZE_ORDER.indexOf(b.size)),
     [product, color],
   );
   const selected = sizesForColor.find((v) => v.size === size);
   const colorStock = sizesForColor.reduce((s, v) => s + v.stock, 0);
-  const colorLabel = color ?? 'Belum ditentukan';
+  const colorLabel = color ?? EMPTY_COLOR_LABEL;
 
   if (status === 'loading') return <div className="mx-auto max-w-[1300px] px-[6vw] py-12"><DetailSkeleton /></div>;
   if (status === 'notfound') {
@@ -112,8 +117,8 @@ export default function ProductDetail() {
             <p className="mb-3 flex justify-between text-sm font-semibold">Warna <span className="font-normal text-muted-foreground">{colorLabel}</span></p>
             <div className="flex flex-wrap gap-2">
               {colors.map((c) => {
-                const hasStock = product.variants.some((v) => v.color === c && v.stock > 0);
-                const label = c ?? 'Belum ditentukan';
+                const hasStock = product.variants.some((v) => normalizeColor(v.color) === c && v.stock > 0);
+                const label = c ?? EMPTY_COLOR_LABEL;
                 return (
                   <button
                     key={c ?? '__unknown-color'}
@@ -185,7 +190,7 @@ export default function ProductDetail() {
 
           <dl className="mt-8 divide-y border-y text-sm">
             <div className="flex justify-between py-3.5"><dt className="text-muted-foreground">Bahan</dt><dd>{product.material ?? 'Belum ditentukan'}</dd></div>
-            <div className="flex justify-between py-3.5"><dt className="text-muted-foreground">Warna tersedia</dt><dd>{colors.map((value) => value ?? 'Belum ditentukan').join(', ') || 'Belum ditentukan'}</dd></div>
+            <div className="flex justify-between py-3.5"><dt className="text-muted-foreground">Warna tersedia</dt><dd>{colors.map((value) => value ?? EMPTY_COLOR_LABEL).join(', ') || EMPTY_COLOR_LABEL}</dd></div>
             <div className="flex justify-between py-3.5"><dt className="text-muted-foreground">Total stok</dt><dd>{product.totalStock} pcs</dd></div>
           </dl>
         </div>
