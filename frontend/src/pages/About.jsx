@@ -1,7 +1,6 @@
 import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
-import { openChat } from '@/components/chat/ChatWidget';
 import { Icon } from '@/lib/icons';
 import { orderLinks } from '@/lib/utils';
 
@@ -59,9 +58,6 @@ export default function About() {
           <div className="mt-7 flex flex-wrap gap-3">
             <Button asChild>
               <Link to="/koleksi">Lihat koleksi <Icon name="arrow" size={18} /></Link>
-            </Button>
-            <Button variant="outline" onClick={() => openChat()}>
-              <Icon name="sparkle" size={18} /> Tanya Halika
             </Button>
           </div>
         </div>
