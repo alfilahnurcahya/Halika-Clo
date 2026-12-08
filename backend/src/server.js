@@ -10,7 +10,8 @@ async function startServer() {
     console.log('PostgreSQL connection established and SELECT 1 succeeded.');
   } catch (error) {
     // Keep health check available so operators can see the database is unavailable.
-    console.error(`Database connection failed: ${error.message}`);
+    // Do not print driver errors because they may contain connection details.
+    console.error('Database connection failed; sensitive details were omitted.');
   }
 
   server = app.listen(env.port, () => {

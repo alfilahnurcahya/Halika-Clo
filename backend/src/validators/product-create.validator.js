@@ -1,0 +1,131 @@
+import { AppError } from '../utils/app-error.js';
+
+const ALLOWED_FIELDS = new Set([
+  'name', 'category', 'material', 'price', 'description', 'imageUrl', 'isActive', 'variants',
+]);
+const ALLOWED_VARIANT_FIELDS = new Set(['size', 'color', 'stock']);
+const ALLOWED_SIZES = new Set(['XS', 'S', 'M', 'L', 'XL', 'XXL', 'All Size']);
+const MAX_PRICE = 9_999_999_999;
+const MAX_INT = 2_147_483_647;
+
+function addError(errors, field, message) {
+  errors.push({ field, message });
+}
+
+export function validateProductCreate(req, res, next) {
+  try {
+    const body = req.body;
+    const errors = [];
+
+    if (!body || typeof body !== 'object' || Array.isArray(body)) {
+      throw new AppError('Validation failed.', 400, [{ field: 'body', message: 'Body harus berupa object JSON.' }]);
+    }
+
+    for (const field of Object.keys(body)) {
+      if (!ALLOWED_FIELDS.has(field)) addError(errors, field, 'Field tidak dikenal.');
+    }
+
+    const name = typeof body.name === 'string' ? body.name.trim() : '';
+    if (typeof body.name !== 'string' || name.length < 3) {
+      addError(errors, 'name', 'Nama produk wajib diisi minimal 3 karakter.');
+    } else if (name.length > 200) {
+      addError(errors, 'name', 'Nama produk maksimal 200 karakter.');
+    }
+
+    const category = typeof body.category === 'string' ? body.category.trim() : '';
+    if (!category) addError(errors, 'category', 'Kategori wajib dipilih.');
+    else if (category.length > 100) addError(errors, 'category', 'Nama kategori terlalu panjang.');
+
+    const material = typeof body.material === 'string' ? body.material.trim() : '';
+    if (typeof body.material !== 'string' || material.length < 2) {
+      addError(errors, 'material', 'Bahan wajib diisi minimal 2 karakter.');
+    } else if (material.length > 200) {
+      addError(errors, 'material', 'Bahan maksimal 200 karakter.');
+    }
+
+    if (!Number.isSafeInteger(body.price) || body.price < 1000 || body.price > MAX_PRICE) {
+      addError(errors, 'price', 'Harga harus berupa bilangan bulat minimal Rp1.000 dan sesuai batas database.');
+    }
+
+    let description = null;
+    if (body.description !== undefined && body.description !== null) {
+      if (typeof body.description !== 'string') addError(errors, 'description', 'Deskripsi harus berupa teks.');
+      else {
+        description = body.description.trim() || null;
+        if (description && description.length > 2000) addError(errors, 'description', 'Deskripsi maksimal 2000 karakter.');
+      }
+    }
+
+    let imageUrl = null;
+    if (body.imageUrl !== undefined && body.imageUrl !== null) {
+      if (typeof body.imageUrl !== 'string') addError(errors, 'imageUrl', 'URL foto harus berupa teks.');
+      else {
+        const normalizedImageUrl = body.imageUrl.trim();
+        if (normalizedImageUrl) {
+          try {
+            const parsedUrl = new URL(normalizedImageUrl);
+            if (!['http:', 'https:'].includes(parsedUrl.protocol) || !parsedUrl.hostname) throw new Error();
+            imageUrl = parsedUrl.toString();
+          } catch {
+            addError(errors, 'imageUrl', 'URL foto harus berupa URL HTTP atau HTTPS yang valid.');
+          }
+        }
+      }
+    }
+
+    if (typeof body.isActive !== 'boolean') addError(errors, 'isActive', 'Status tampil harus berupa boolean.');
+
+    const variants = [];
+    if (!Array.isArray(body.variants) || body.variants.length === 0) {
+      addError(errors, 'variants', 'Tambahkan minimal satu varian stok.');
+    } else {
+      const seen = new Set();
+      body.variants.forEach((variant, index) => {
+        const prefix = `variants.${index}`;
+        if (!variant || typeof variant !== 'object' || Array.isArray(variant)) {
+          addError(errors, prefix, 'Varian harus berupa object.');
+          return;
+        }
+
+        for (const field of Object.keys(variant)) {
+          if (!ALLOWED_VARIANT_FIELDS.has(field)) addError(errors, `${prefix}.${field}`, 'Field varian tidak dikenal.');
+        }
+
+        const size = typeof variant.size === 'string' ? variant.size.trim() : '';
+        if (!ALLOWED_SIZES.has(size)) addError(errors, `${prefix}.size`, 'Ukuran tidak tersedia.');
+
+        const color = typeof variant.color === 'string' ? variant.color.trim() : '';
+        if (typeof variant.color !== 'string' || color.length < 2) {
+          addError(errors, `${prefix}.color`, 'Warna wajib diisi minimal 2 karakter.');
+        } else if (color.length > 100) {
+          addError(errors, `${prefix}.color`, 'Nama warna maksimal 100 karakter.');
+        }
+
+        if (!Number.isSafeInteger(variant.stock) || variant.stock < 0 || variant.stock > MAX_INT) {
+          addError(errors, `${prefix}.stock`, 'Stok harus berupa bilangan bulat 0 atau lebih.');
+        }
+
+        const key = `${size.toLowerCase()}|${color.toLowerCase()}`;
+        if (seen.has(key)) addError(errors, `${prefix}.color`, 'Kombinasi ukuran dan warna tidak boleh duplikat.');
+        seen.add(key);
+        variants.push({ size, color, stock: variant.stock });
+      });
+    }
+
+    if (errors.length > 0) throw new AppError('Validation failed.', 400, errors);
+
+    req.validatedProductCreate = {
+      name,
+      category,
+      material,
+      price: body.price,
+      description,
+      imageUrl,
+      isActive: body.isActive,
+      variants,
+    };
+    return next();
+  } catch (error) {
+    return next(error);
+  }
+}

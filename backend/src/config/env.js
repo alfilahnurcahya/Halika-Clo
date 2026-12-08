@@ -13,9 +13,17 @@ const corsOrigins = (process.env.CORS_ORIGINS ?? 'http://localhost:5173')
   .map((origin) => origin.trim())
   .filter(Boolean);
 
+// JWT configuration.
+const jwtSecret = process.env.JWT_SECRET;
+
+if (!jwtSecret || jwtSecret.length < 32) {
+  throw new Error('JWT_SECRET must be configured and contain at least 32 characters.');
+}
+
 export const env = {
   nodeEnv: process.env.NODE_ENV ?? 'development',
   port,
   databaseUrl: process.env.DATABASE_URL,
   corsOrigins,
+  jwtSecret,
 };
