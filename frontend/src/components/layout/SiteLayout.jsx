@@ -58,9 +58,6 @@ function Header() {
             <button type="button" className="p-2.5 hover:text-primary" onClick={() => navigate('/koleksi?focus=search')} aria-label="Cari produk">
               <Icon name="search" />
             </button>
-            <button type="button" className="p-2.5 hover:text-primary md:hidden" onClick={() => openChat()} aria-label="Tanya Halika">
-              <Icon name="sparkle" />
-            </button>
           </div>
         </div>
       </header>
@@ -103,7 +100,6 @@ function Footer() {
           <b className="eyebrow mb-1">Bantuan</b>
           <button type="button" onClick={() => openChat('Ukuran yang tersedia apa saja?')} className="hover:text-primary">Tanya ukuran</button>
           <button type="button" onClick={() => openChat()} className="hover:text-primary">Halika Assistant</button>
-          <Link to="/admin" className="hover:text-primary">Masuk Admin</Link>
         </div>
       </div>
       <div className="mx-auto mt-12 max-w-[1440px] text-xs text-[#cfbeb1]/70">

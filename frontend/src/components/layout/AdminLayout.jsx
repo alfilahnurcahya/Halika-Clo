@@ -1,8 +1,9 @@
 import { useState } from 'react';
-import { Link, NavLink, Navigate, Outlet, useLocation } from 'react-router-dom';
+import { Link, NavLink, Outlet } from 'react-router-dom';
 import { Sheet, SheetContent, SheetTitle } from '@/components/ui/sheet';
 import { PageLoader } from '@/components/feedback';
 import { useAuth } from '@/context/AuthContext';
+import Login from '@/pages/admin/Login';
 import { Icon } from '@/lib/icons';
 import { cn } from '@/lib/utils';
 
@@ -56,12 +57,11 @@ function SidebarContent({ onNavigate }) {
 
 export function AdminLayout() {
   const { user, checking } = useAuth();
-  const location = useLocation();
   const [open, setOpen] = useState(false);
 
   if (checking) return <PageLoader label="Memeriksa sesi login..." />;
-  // Pengguna tanpa login ditolak dan diarahkan ke halaman login
-  if (!user) return <Navigate to="/admin/login" replace state={{ from: location.pathname }} />;
+  // Pengguna tanpa login melihat form login di URL yang sama (tanpa redirect)
+  if (!user) return <Login />;
 
   return (
     <div className="min-h-screen bg-[#f6f3ef] md:grid md:grid-cols-[240px_1fr]">
