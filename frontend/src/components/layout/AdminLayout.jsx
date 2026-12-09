@@ -24,7 +24,7 @@ function SidebarContent({ onNavigate }) {
   const handleLogout = () => {
     logout();
     onNavigate?.();
-    navigate('/admin/login', { replace: true });
+    navigate('/admin', { replace: true });
   };
 
   return (
