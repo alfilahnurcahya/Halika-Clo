@@ -90,10 +90,10 @@ function Footer() {
           </p>
         </div>
         <div className="flex flex-col items-start gap-2.5 text-sm">
-          <b className="eyebrow mb-1">Belanja</b>
-          <Link to="/koleksi" className="hover:text-primary">Semua Koleksi</Link>
-          <Link to="/koleksi?category=Dress" className="hover:text-primary">Dress</Link>
-          <Link to="/koleksi?category=Atasan" className="hover:text-primary">Atasan</Link>
+          <b className="eyebrow mb-1">Menu</b>
+          <Link to="/" className="hover:text-primary">Beranda</Link>
+          <Link to="/koleksi" className="hover:text-primary">Koleksi</Link>
+          <Link to="/koleksi?sort=newest" className="hover:text-primary">Terbaru</Link>
           <Link to="/tentang-kami" className="hover:text-primary">Tentang Kami</Link>
         </div>
         <div className="flex flex-col items-start gap-2.5 text-sm">
