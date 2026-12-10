@@ -77,8 +77,8 @@ export default function Login() {
             <Icon name="arrowLeft" size={16} /> Kembali ke toko
           </Link>
           <p className="eyebrow mb-2 text-primary">Admin Halika.Clo</p>
-          <h1 className="font-display text-4xl">Masuk</h1>
-          <p className="mt-2 text-sm text-muted-foreground">Khusus owner & co-owner.</p>
+          <h1 className="font-display text-4xl">Selamat Datang</h1>
+          <p className="mt-2 text-sm text-muted-foreground">Silakan login untuk melanjutkan ke dashboard</p>
 
           {sessionError && (
             <Alert variant="destructive" className="mt-6">
