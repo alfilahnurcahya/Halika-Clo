@@ -147,23 +147,27 @@ export async function updateAdminProduct({ productId, input, adminUserId }) {
       }
     }
 
-    // 5. Periksa benturan kombinasi dengan varian yang tidak dipakai.
+    // 5. Periksa semua kombinasi tersimpan sebelum melakukan perubahan.
     const retainedIds = new Set(retainedVariants.filter((variant) => variant.existingId).map((variant) => variant.existingId));
-
-    const unusedVariants = existingVariants.filter((variant) => !retainedIds.has(variant.id));
-
-    const unusedCombinations = new Set(unusedVariants.map((variant) => `${variant.size}|${variant.color ?? ''}`));
+    const removedVariants = existingVariants.filter((variant) => !retainedIds.has(variant.id));
+    const combinationKey = (size, color) => JSON.stringify([size, color]);
+    const existingCombinations = new Map(existingVariants
+      .filter((variant) => variant.color !== null)
+      .map((variant) => [combinationKey(variant.size, variant.color), variant.id]));
+    const targetCombinations = new Set();
 
     for (const variant of retainedVariants) {
-      const key = `${variant.size}|${variant.color ?? ''}`;
+      const key = combinationKey(variant.size, variant.color);
+      if (targetCombinations.has(key)) return { error: 'variant-conflict' };
+      targetCombinations.add(key);
 
-      if (unusedCombinations.has(key)) {
+      const ownerId = existingCombinations.get(key);
+      if (ownerId !== undefined && ownerId !== variant.existingId) {
         return { error: 'variant-conflict' };
       }
     }
 
     // 6. Nonaktifkan varian yang dihapus dari formulir.
-    const removedVariants = existingVariants.filter((variant) => !usedIds.has(variant.id));
 
     if (removedVariants.length > 0) {
       await tx.productVariant.updateMany({
@@ -175,17 +179,6 @@ export async function updateAdminProduct({ productId, input, adminUserId }) {
       });
     }
 
-    // 7. Kosongkan sementara size varian lama yang dipertahankan.
-    // Prisma String menggunakan PostgreSQL TEXT, sehingga token UUID
-    // sementara tidak dibatasi panjang VARCHAR.
-    for (const variant of retainedVariants) {
-      if (variant.existingId) {
-        await tx.productVariant.update({
-          where: { id: variant.existingId },
-          data: { size: `__TMP_${randomUUID()}` },
-        });
-      }
-    }
 
     // 8. Perbarui informasi utama produk.
     await tx.product.update({

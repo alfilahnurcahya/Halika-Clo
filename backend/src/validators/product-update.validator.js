@@ -1,5 +1,7 @@
 import { AppError } from '../utils/app-error.js';
 
+const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+
 const ALLOWED_FIELDS = new Set(['name', 'category', 'material', 'price', 'description', 'imageUrl', 'isActive', 'variants']);
 
 const ALLOWED_VARIANT_FIELDS = new Set(['id', 'size', 'color', 'stock']);
@@ -9,6 +11,13 @@ const MAX_INT = 2_147_483_647;
 
 function addError(errors, field, message) {
   errors.push({ field, message });
+}
+
+export function validateProductId(req, res, next) {
+  if (!UUID_PATTERN.test(req.params.id)) {
+    return next(new AppError('Invalid product ID.', 400));
+  }
+  return next();
 }
 
 export function validateProductUpdate(req, res, next) {
