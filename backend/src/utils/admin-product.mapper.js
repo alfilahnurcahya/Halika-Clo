@@ -10,6 +10,7 @@ export function mapAdminProduct(product) {
     imageUrl: variant.imageUrl,
     stock: variant.stockQuantity,
     price: toNumber(variant.priceOverride ?? product.basePrice),
+    isActive: variant.isActive,
   }));
   const variantPrices = variants.map((variant) => variant.price);
 

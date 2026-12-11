@@ -16,3 +16,13 @@ export const listAdminProducts = asyncHandler(async (req, res) => {
   const data = await adminProductService.listAdminProducts(req.validatedAdminProductQuery);
   res.status(200).json(successResponse('Admin products retrieved successfully.', data));
 });
+
+export const updateAdminProduct = asyncHandler(async (req, res) => {
+  const data = await adminProductService.updateAdminProduct({
+    productId: req.params.id,
+    input: req.validatedProductUpdate,
+    adminUserId: req.adminUser.id,
+  });
+
+  res.status(200).json(successResponse('Product updated successfully.', data));
+});
