@@ -16,7 +16,13 @@ import { CATEGORIES, SIZE_ORDER } from '@/lib/utils';
 const emptyVariant = () => ({ key: crypto.randomUUID?.() || String(Math.random()), size: 'M', color: '', stock: '0' });
 
 const emptyForm = {
-  name: '', category: '', material: '', price: '', description: '', imageUrl: '', isActive: true,
+  name: '',
+  category: '',
+  material: '',
+  price: '',
+  description: '',
+  imageUrl: '',
+  isActive: true,
   variants: [emptyVariant()],
 };
 
@@ -28,7 +34,14 @@ const toForm = (p) => ({
   description: p.description || '',
   imageUrl: p.imageUrl || '',
   isActive: p.isActive,
-  variants: p.variants.map((v) => ({ key: String(v.id), size: v.size, color: v.color, stock: String(v.stock) })),
+  variants: p.variants
+    .filter((v) => v.isActive)
+    .map((v) => ({
+      key: String(v.id),
+      size: v.size,
+      color: v.color,
+      stock: String(v.stock),
+    })),
 });
 
 /** Validasi di sisi klien (sama dengan aturan Joi di backend) agar pesan muncul lebih cepat. */
@@ -73,8 +86,7 @@ export function ProductFormDialog({ open, onOpenChange, product, onSaved }) {
   }, [open, product]);
 
   const set = (field, value) => setForm((f) => ({ ...f, [field]: value }));
-  const setVariant = (index, field, value) =>
-    setForm((f) => ({ ...f, variants: f.variants.map((v, i) => (i === index ? { ...v, [field]: value } : v)) }));
+  const setVariant = (index, field, value) => setForm((f) => ({ ...f, variants: f.variants.map((v, i) => (i === index ? { ...v, [field]: value } : v)) }));
 
   const submit = async (event) => {
     event.preventDefault();
@@ -94,7 +106,12 @@ export function ProductFormDialog({ open, onOpenChange, product, onSaved }) {
       description: form.description.trim(),
       imageUrl: form.imageUrl.trim(),
       isActive: form.isActive,
-      variants: form.variants.map((v) => ({ size: v.size, color: v.color.trim(), stock: Number(v.stock) })),
+      variants: form.variants.map((v) => ({
+        ...(isEdit && v.key ? { id: v.key } : {}),
+        size: v.size,
+        color: v.color.trim(),
+        stock: Number(v.stock),
+      })),
     };
 
     setSaving(true);
@@ -122,7 +139,10 @@ export function ProductFormDialog({ open, onOpenChange, product, onSaved }) {
 
         <form onSubmit={submit} className="space-y-4" noValidate>
           {serverError && (
-            <Alert variant="destructive"><Icon name="alert" size={18} /><AlertDescription className="mt-0">{serverError}</AlertDescription></Alert>
+            <Alert variant="destructive">
+              <Icon name="alert" size={18} />
+              <AlertDescription className="mt-0">{serverError}</AlertDescription>
+            </Alert>
           )}
 
           <div className="grid gap-4 sm:grid-cols-2">
@@ -134,8 +154,16 @@ export function ProductFormDialog({ open, onOpenChange, product, onSaved }) {
             <div className="space-y-1.5">
               <Label>Kategori *</Label>
               <Select value={form.category} onValueChange={(v) => set('category', v)}>
-                <SelectTrigger aria-invalid={Boolean(errors.category)}><SelectValue placeholder="Pilih kategori" /></SelectTrigger>
-                <SelectContent>{CATEGORIES.map((c) => <SelectItem key={c} value={c}>{c}</SelectItem>)}</SelectContent>
+                <SelectTrigger aria-invalid={Boolean(errors.category)}>
+                  <SelectValue placeholder="Pilih kategori" />
+                </SelectTrigger>
+                <SelectContent>
+                  {CATEGORIES.map((c) => (
+                    <SelectItem key={c} value={c}>
+                      {c}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
               </Select>
               <FieldError message={errors.category} />
             </div>
@@ -169,13 +197,24 @@ export function ProductFormDialog({ open, onOpenChange, product, onSaved }) {
             </div>
             <div className="space-y-2 rounded-md border bg-secondary/40 p-3">
               <div className="hidden grid-cols-[110px_1fr_100px_36px] gap-2 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground sm:grid">
-                <span>Ukuran</span><span>Warna</span><span>Stok</span><span />
+                <span>Ukuran</span>
+                <span>Warna</span>
+                <span>Stok</span>
+                <span />
               </div>
               {form.variants.map((v, i) => (
                 <div key={v.key} className="grid grid-cols-[1fr_1fr] gap-2 border-b pb-2 last:border-0 last:pb-0 sm:grid-cols-[110px_1fr_100px_36px] sm:border-0 sm:pb-0">
                   <Select value={v.size} onValueChange={(val) => setVariant(i, 'size', val)}>
-                    <SelectTrigger aria-label="Ukuran"><SelectValue /></SelectTrigger>
-                    <SelectContent>{SIZE_ORDER.map((s) => <SelectItem key={s} value={s}>{s}</SelectItem>)}</SelectContent>
+                    <SelectTrigger aria-label="Ukuran">
+                      <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent>
+                      {SIZE_ORDER.map((s) => (
+                        <SelectItem key={s} value={s}>
+                          {s}
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
                   </Select>
                   <div>
                     <Input value={v.color} onChange={(e) => setVariant(i, 'color', e.target.value)} placeholder="Warna" aria-label="Warna" aria-invalid={Boolean(errors[`variants.${i}.color`])} />
@@ -185,8 +224,20 @@ export function ProductFormDialog({ open, onOpenChange, product, onSaved }) {
                     <Input inputMode="numeric" value={v.stock} onChange={(e) => setVariant(i, 'stock', e.target.value.replace(/\D/g, ''))} aria-label="Stok" aria-invalid={Boolean(errors[`variants.${i}.stock`])} />
                     <FieldError message={errors[`variants.${i}.stock`]} />
                   </div>
-                  <Button type="button" variant="ghost" size="icon" className="text-destructive" disabled={form.variants.length === 1}
-                    onClick={() => set('variants', form.variants.filter((_, idx) => idx !== i))} aria-label="Hapus varian">
+                  <Button
+                    type="button"
+                    variant="ghost"
+                    size="icon"
+                    className="text-destructive"
+                    disabled={form.variants.length === 1}
+                    onClick={() =>
+                      set(
+                        'variants',
+                        form.variants.filter((_, idx) => idx !== i),
+                      )
+                    }
+                    aria-label="Hapus varian"
+                  >
                     <Icon name="trash" size={17} />
                   </Button>
                 </div>
@@ -201,8 +252,18 @@ export function ProductFormDialog({ open, onOpenChange, product, onSaved }) {
           </label>
 
           <DialogFooter>
-            <Button type="button" variant="outline" onClick={() => onOpenChange(false)} disabled={saving}>Batal</Button>
-            <Button type="submit" disabled={saving}>{saving ? <><Spinner /> Menyimpan...</> : 'Simpan produk'}</Button>
+            <Button type="button" variant="outline" onClick={() => onOpenChange(false)} disabled={saving}>
+              Batal
+            </Button>
+            <Button type="submit" disabled={saving}>
+              {saving ? (
+                <>
+                  <Spinner /> Menyimpan...
+                </>
+              ) : (
+                'Simpan produk'
+              )}
+            </Button>
           </DialogFooter>
         </form>
       </DialogContent>
