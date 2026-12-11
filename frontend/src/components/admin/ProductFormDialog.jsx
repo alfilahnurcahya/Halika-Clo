@@ -38,6 +38,7 @@ const toForm = (p) => ({
     .filter((v) => v.isActive)
     .map((v) => ({
       key: String(v.id),
+      id: String(v.id),
       size: v.size,
       color: v.color,
       stock: String(v.stock),
@@ -107,7 +108,7 @@ export function ProductFormDialog({ open, onOpenChange, product, onSaved }) {
       imageUrl: form.imageUrl.trim(),
       isActive: form.isActive,
       variants: form.variants.map((v) => ({
-        ...(isEdit && v.key ? { id: v.key } : {}),
+        ...(isEdit && v.id ? { id: v.id } : {}),
         size: v.size,
         color: v.color.trim(),
         stock: Number(v.stock),
