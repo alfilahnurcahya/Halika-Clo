@@ -16,8 +16,8 @@ df = df.dropna(subset=["pertanyaan"])
 
 # BERSIHKAN TEKS 
 def bersihkan(teks):
-    teks = str(teks).lower()                # huruf kecil semua
-    teks = re.sub(r"[^\w\s]", " ", teks)    # tanda baca jadi spasi
+    teks = str(teks).lower() # huruf kecil semua
+    teks = re.sub(r"[^\w\s]", " ", teks) # tanda baca jadi spasi
     return re.sub(r"\s+", " ", teks).strip()  # rapikan spasi ganda
 
 df["teks_bersih"] = df["pertanyaan"].apply(bersihkan)
@@ -44,6 +44,18 @@ pred_logreg = model_logreg.predict(X_uji)
 print("  LOGISTIC REGRESSION  ")
 print("F1 macro:", round(f1_score(y_uji, pred_logreg, average="macro"), 3))
 print(classification_report(y_uji, pred_logreg, zero_division=0))
+print("CONFUSION MATRIX LOGREG")
+print(confusion_matrix(y_uji, pred_logreg, labels=sorted(set(y_uji))))
+print("urutan label:", sorted(set(y_uji)))
+
+salah_logreg = [
+    (teks, benar, tebak)
+    for teks, benar, tebak in zip(X_uji, y_uji, pred_logreg)
+    if benar != tebak
+]
+print("KALIMAT SALAH LOGREG:", len(salah_logreg))
+for teks, benar, tebak in salah_logreg:
+    print(f"- {teks} | benar: {benar} | tebakan: {tebak}")
 
 
 # MODEL 2 - NAIVE BAYES 
