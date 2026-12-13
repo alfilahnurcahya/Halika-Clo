@@ -1,0 +1,25 @@
+﻿file di archive: ['data/archive\\halikaclo_intent_dataset_v1.xlsx', 'data/archive\\halikaclo_intent_dataset_v2.xlsx', 'data/archive\\halikaclo_intent_dataset_v3_asli_daffa.xlsx']
+sheet di file baru: ['Label_Intent', 'Dataset_Intent']
+sheet dipakai: Dataset_Intent 
+
+baris lama: 132 | baris baru: 237 | selisih: 105
+
+LAMA
+split              latih  uji
+label                        
+luar_konteks          44   16
+tanya_stok            19    5
+tanya_ukuran          19    5
+tanya_warna_bahan     19    5
+
+BARU
+split              latih  uji
+label                        
+luar_konteks          58   20
+tanya_stok            41   12
+tanya_ukuran          38   12
+tanya_warna_bahan     44   12
+
+baris lama yang hilang/berubah: 0
+pertanyaan dobel: 0
+ada di latih dan uji sekaligus: 0
