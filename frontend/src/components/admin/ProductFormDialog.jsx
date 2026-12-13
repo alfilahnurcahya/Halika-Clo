@@ -11,7 +11,7 @@ import { Alert, AlertDescription } from '@/components/ui/alert';
 import { Spinner } from '@/components/feedback';
 import { getErrorMessage, getFieldErrors, productApi } from '@/lib/api';
 import { Icon } from '@/lib/icons';
-import { CATEGORIES, SIZE_ORDER } from '@/lib/utils';
+import { SIZE_ORDER } from '@/lib/utils';
 
 const emptyVariant = () => ({ key: crypto.randomUUID?.() || String(Math.random()), size: 'M', color: '', stock: '0' });
 
@@ -73,10 +73,15 @@ function FieldError({ message }) {
 
 export function ProductFormDialog({ open, onOpenChange, product, onSaved }) {
   const isEdit = Boolean(product);
+  const isArchived = product?.status === 'ARCHIVED';
   const [form, setForm] = useState(emptyForm);
   const [errors, setErrors] = useState({});
   const [serverError, setServerError] = useState('');
   const [saving, setSaving] = useState(false);
+  const [categories, setCategories] = useState([]);
+  const [categoriesLoading, setCategoriesLoading] = useState(false);
+  const [categoriesError, setCategoriesError] = useState('');
+  const [categoryRetry, setCategoryRetry] = useState(0);
 
   useEffect(() => {
     if (open) {
@@ -85,6 +90,36 @@ export function ProductFormDialog({ open, onOpenChange, product, onSaved }) {
       setServerError('');
     }
   }, [open, product]);
+
+  useEffect(() => {
+    if (!open) return undefined;
+
+    let cancelled = false;
+    setCategoriesLoading(true);
+    setCategoriesError('');
+
+    productApi.filters()
+      .then((filters) => {
+        if (cancelled) return;
+        const available = Array.isArray(filters?.categories) ? filters.categories : [];
+        setCategories(available.filter((category) => (
+          category
+          && typeof category.name === 'string'
+          && category.name.trim()
+          && category.isActive !== false
+        )));
+      })
+      .catch((error) => {
+        if (cancelled) return;
+        setCategories([]);
+        setCategoriesError(getErrorMessage(error, 'Kategori gagal dimuat. Coba lagi.'));
+      })
+      .finally(() => {
+        if (!cancelled) setCategoriesLoading(false);
+      });
+
+    return () => { cancelled = true; };
+  }, [open, categoryRetry]);
 
   const set = (field, value) => setForm((f) => ({ ...f, [field]: value }));
   const setVariant = (index, field, value) => setForm((f) => ({ ...f, variants: f.variants.map((v, i) => (i === index ? { ...v, [field]: value } : v)) }));
@@ -154,18 +189,41 @@ export function ProductFormDialog({ open, onOpenChange, product, onSaved }) {
             </div>
             <div className="space-y-1.5">
               <Label>Kategori *</Label>
-              <Select value={form.category} onValueChange={(v) => set('category', v)}>
+              <Select
+                value={form.category}
+                onValueChange={(v) => set('category', v)}
+                disabled={categoriesLoading || Boolean(categoriesError) || categories.length === 0}
+              >
                 <SelectTrigger aria-invalid={Boolean(errors.category)}>
-                  <SelectValue placeholder="Pilih kategori" />
+                  <SelectValue
+                    placeholder={categoriesLoading ? 'Memuat kategori...' : 'Pilih kategori'}
+                  />
                 </SelectTrigger>
                 <SelectContent>
-                  {CATEGORIES.map((c) => (
-                    <SelectItem key={c} value={c}>
-                      {c}
+                  {categories.map((category) => (
+                    <SelectItem key={category.id || category.slug || category.name} value={category.name}>
+                      {category.name}
                     </SelectItem>
                   ))}
                 </SelectContent>
               </Select>
+              {categoriesError && (
+                <div className="flex items-center gap-2 text-xs text-destructive" role="alert">
+                  <span>{categoriesError}</span>
+                  <Button
+                    type="button"
+                    variant="link"
+                    size="sm"
+                    className="h-auto px-1"
+                    onClick={() => setCategoryRetry((attempt) => attempt + 1)}
+                  >
+                    Coba lagi
+                  </Button>
+                </div>
+              )}
+              {!categoriesLoading && !categoriesError && categories.length === 0 && (
+                <p className="text-xs text-destructive" role="alert">Belum ada kategori aktif.</p>
+              )}
               <FieldError message={errors.category} />
             </div>
             <div className="space-y-1.5">
@@ -248,15 +306,23 @@ export function ProductFormDialog({ open, onOpenChange, product, onSaved }) {
           </div>
 
           <label className="flex items-center gap-2.5 text-sm">
-            <Checkbox checked={form.isActive} onCheckedChange={(c) => set('isActive', Boolean(c))} />
+            <Checkbox checked={form.isActive} disabled={isArchived} onCheckedChange={(c) => set('isActive', Boolean(c))} />
             Tampilkan di katalog
           </label>
+          {isArchived && (
+            <p className="text-xs text-muted-foreground" role="status">
+              Produk ini diarsipkan. Menyimpan perubahan tidak akan menampilkannya di katalog.
+            </p>
+          )}
 
           <DialogFooter>
             <Button type="button" variant="outline" onClick={() => onOpenChange(false)} disabled={saving}>
               Batal
             </Button>
-            <Button type="submit" disabled={saving}>
+            <Button
+              type="submit"
+              disabled={saving || categoriesLoading || Boolean(categoriesError) || categories.length === 0}
+            >
               {saving ? (
                 <>
                   <Spinner /> Menyimpan...

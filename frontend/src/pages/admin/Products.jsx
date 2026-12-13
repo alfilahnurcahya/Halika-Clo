@@ -146,7 +146,13 @@ export default function Products() {
                   <TableCell className="hidden tabular-nums sm:table-cell">{formatRupiah(p.price)}</TableCell>
                   <TableCell><StockSummary product={p} /></TableCell>
                   <TableCell className="hidden md:table-cell">
-                    {p.isActive ? <Badge variant="success">Tampil</Badge> : <Badge variant="secondary">Disembunyikan</Badge>}
+                    {p.status === 'ARCHIVED' ? (
+                      <Badge variant="secondary">Diarsipkan</Badge>
+                    ) : p.isActive ? (
+                      <Badge variant="success">Tampil</Badge>
+                    ) : (
+                      <Badge variant="secondary">Disembunyikan</Badge>
+                    )}
                   </TableCell>
                   <TableCell>
                     <div className="flex justify-end gap-1">
@@ -170,7 +176,7 @@ export default function Products() {
           <DialogHeader>
             <DialogTitle>Hapus produk?</DialogTitle>
             <DialogDescription>
-              <b>{deleting?.name}</b> beserta seluruh data stoknya akan dihapus permanen. Jika hanya ingin menyembunyikan dari katalog, gunakan "Ubah" lalu hilangkan centang "Tampilkan di katalog".
+              <b>{deleting?.name}</b> beserta stoknya akan dihapus permanen. Penghapusan ditolak jika produk memiliki riwayat stok atau penjualan, percakapan terkait, atau data impor yang harus dipertahankan.
             </DialogDescription>
           </DialogHeader>
           <DialogFooter>
