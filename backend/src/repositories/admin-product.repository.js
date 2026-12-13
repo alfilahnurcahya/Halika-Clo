@@ -64,16 +64,9 @@ export function deleteAdminProduct(productId) {
     `;
     const variantIds = variants.map((variant) => variant.id);
 
-    const [movementCount, messageCount] = await Promise.all([
-      variantIds.length > 0
-        ? tx.stockMovement.count({ where: { variantId: { in: variantIds } } })
-        : Promise.resolve(0),
-      tx.chatMessage.count({ where: { productId } }),
-    ]);
+    const [movementCount, messageCount] = await Promise.all([variantIds.length > 0 ? tx.stockMovement.count({ where: { variantId: { in: variantIds } } }) : Promise.resolve(0), tx.chatMessage.count({ where: { productId } })]);
 
-    const hasProtectedData = movementCount > 0
-      || messageCount > 0
-      || variants.some((variant) => variant.soldQuantity > 0 || variant.sourceId !== null);
+    const hasProtectedData = movementCount > 0 || messageCount > 0 || variants.some((variant) => variant.soldQuantity > 0 || variant.sourceId !== null);
     if (hasProtectedData) return { error: 'related-history' };
 
     // No protected history remains, so remove the variants before their parent.
@@ -122,6 +115,7 @@ export function createAdminProduct({ input, slugBase }) {
             sku: `HAL-${randomUUID().replaceAll('-', '').toUpperCase()}`,
             size: variant.size,
             color: variant.color,
+            imageUrl: variant.imageUrl,
             openingStock: variant.stock,
             stockQuantity: variant.stock,
             soldQuantity: 0,
@@ -270,6 +264,7 @@ export async function updateAdminProduct({ productId, input, adminUserId }) {
           data: {
             size: variant.size,
             color: variant.color,
+            imageUrl: variant.imageUrl,
             isActive: true,
             stockQuantity: variant.stock,
           },
@@ -298,6 +293,7 @@ export async function updateAdminProduct({ productId, input, adminUserId }) {
             sku: `HAL-${randomUUID().replaceAll('-', '').toUpperCase()}`,
             size: variant.size,
             color: variant.color,
+            imageUrl: variant.imageUrl,
             openingStock: variant.stock,
             stockQuantity: variant.stock,
             soldQuantity: 0,

@@ -4,7 +4,7 @@ const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3
 
 const ALLOWED_FIELDS = new Set(['name', 'category', 'material', 'price', 'description', 'imageUrl', 'isActive', 'variants']);
 
-const ALLOWED_VARIANT_FIELDS = new Set(['id', 'size', 'color', 'stock']);
+const ALLOWED_VARIANT_FIELDS = new Set(['id', 'size', 'color', 'stock', 'imageUrl']);
 const ALLOWED_SIZES = new Set(['XS', 'S', 'M', 'L', 'XL', 'XXL', 'All Size']);
 const MAX_PRICE = 9_999_999_999;
 const MAX_INT = 2_147_483_647;
@@ -131,6 +131,30 @@ export function validateProductUpdate(req, res, next) {
           addError(errors, `${prefix}.color`, 'Nama warna maksimal 100 karakter.');
         }
 
+        let variantImageUrl = null;
+
+        if (variant.imageUrl !== undefined && variant.imageUrl !== null) {
+          if (typeof variant.imageUrl !== 'string') {
+            addError(errors, `${prefix}.imageUrl`, 'URL foto varian harus berupa teks.');
+          } else {
+            const normalizedImageUrl = variant.imageUrl.trim();
+
+            if (normalizedImageUrl) {
+              try {
+                const parsedUrl = new URL(normalizedImageUrl);
+
+                if (!['http:', 'https:'].includes(parsedUrl.protocol) || !parsedUrl.hostname) {
+                  throw new Error();
+                }
+
+                variantImageUrl = parsedUrl.toString();
+              } catch {
+                addError(errors, `${prefix}.imageUrl`, 'URL foto varian harus berupa URL HTTP atau HTTPS yang valid.');
+              }
+            }
+          }
+        }
+
         if (!Number.isSafeInteger(variant.stock) || variant.stock < 0 || variant.stock > MAX_INT) {
           addError(errors, `${prefix}.stock`, 'Stok harus berupa bilangan bulat 0 atau lebih.');
         }
@@ -141,8 +165,9 @@ export function validateProductUpdate(req, res, next) {
         }
         seen.add(key);
 
-        variants.push({ id, size, color, stock: variant.stock });
+        variants.push({ id, size, color, stock: variant.stock, imageUrl: variantImageUrl });
       });
+      validateColorImages(variants, errors);
     }
 
     if (errors.length > 0) {
@@ -164,4 +189,16 @@ export function validateProductUpdate(req, res, next) {
   } catch (error) {
     return next(error);
   }
+}
+
+function validateColorImages(variants, errors) {
+  const imageByColor = new Map();
+  variants.forEach((variant, index) => {
+    const colorKey = variant.color.trim().toLowerCase();
+    if (imageByColor.has(colorKey) && imageByColor.get(colorKey) !== variant.imageUrl) {
+      addError(errors, `variants.${index}.imageUrl`, 'Semua ukuran dengan warna yang sama harus menggunakan URL foto yang sama.');
+    } else {
+      imageByColor.set(colorKey, variant.imageUrl);
+    }
+  });
 }
