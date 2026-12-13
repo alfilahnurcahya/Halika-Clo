@@ -14,8 +14,9 @@ const FALLBACK_IMAGE =
 
 const EMPTY_COLOR_LABEL = 'Belum tersedia';
 
-// Warna null, string kosong, atau spasi saja diperlakukan sama: belum tersedia
-const normalizeColor = (color) => (typeof color === 'string' && color.trim() ? color : null);
+// Warna null, string kosong, atau spasi saja diperlakukan sama: belum tersedia.
+const normalizeColor = (color) => (typeof color === 'string' && color.trim() ? color.trim() : null);
+const normalizeColorKey = (color) => normalizeColor(color)?.toLowerCase() ?? null;
 
 function DetailSkeleton() {
   return (
@@ -63,14 +64,21 @@ export default function ProductDetail() {
   useEffect(() => { load(); window.scrollTo(0, 0); }, [load]);
 
   const colors = useMemo(() => {
-    const values = [...new Set(product?.variants.map((variant) => normalizeColor(variant.color)) ?? [])];
-    return [...values.filter((value) => value !== null), ...(values.includes(null) ? [null] : [])];
+    const values = new Map();
+    (product?.variants ?? []).forEach((variant) => {
+      const value = normalizeColor(variant.color);
+      const key = normalizeColorKey(value);
+      if (!values.has(key)) values.set(key, value);
+    });
+    return [...values.values()];
   }, [product]);
   const sizesForColor = useMemo(
-    () => (product?.variants.filter((v) => normalizeColor(v.color) === color) || []).sort((a, b) => SIZE_ORDER.indexOf(a.size) - SIZE_ORDER.indexOf(b.size)),
+    () => (product?.variants.filter((v) => normalizeColorKey(v.color) === normalizeColorKey(color)) || []).sort((a, b) => SIZE_ORDER.indexOf(a.size) - SIZE_ORDER.indexOf(b.size)),
     [product, color],
   );
   const selected = sizesForColor.find((v) => v.size === size);
+  const colorImage = sizesForColor.find((variant) => typeof variant.imageUrl === 'string' && variant.imageUrl.trim())?.imageUrl;
+  const coverImage = product?.coverImageUrl || product?.imageUrl;
   const colorStock = sizesForColor.reduce((s, v) => s + v.stock, 0);
   const colorLabel = color ?? EMPTY_COLOR_LABEL;
 
@@ -88,7 +96,7 @@ export default function ProductDetail() {
   const stockText = selected
     ? (selected.stock > 0 ? `Stok ${selected.size} / ${colorLabel}: ${selected.stock} pcs` : `Ukuran ${selected.size} warna ${colorLabel} sedang habis`)
     : (colorStock > 0 ? `Pilih ukuran untuk melihat stok (${colorStock} pcs tersedia untuk warna ${colorLabel})` : `Warna ${colorLabel} sedang habis`);
-  const imageUrl = selected?.imageUrl || product.imageUrl || FALLBACK_IMAGE;
+  const imageUrl = colorImage || coverImage || FALLBACK_IMAGE;
 
   return (
     <div className="mx-auto max-w-[1300px] px-[6vw] pb-24 pt-8 md:pt-12">
@@ -117,7 +125,7 @@ export default function ProductDetail() {
             <p className="mb-3 flex justify-between text-sm font-semibold">Warna <span className="font-normal text-muted-foreground">{colorLabel}</span></p>
             <div className="flex flex-wrap gap-2">
               {colors.map((c) => {
-                const hasStock = product.variants.some((v) => normalizeColor(v.color) === c && v.stock > 0);
+                const hasStock = product.variants.some((v) => normalizeColorKey(v.color) === normalizeColorKey(c) && v.stock > 0);
                 const label = c ?? EMPTY_COLOR_LABEL;
                 return (
                   <button

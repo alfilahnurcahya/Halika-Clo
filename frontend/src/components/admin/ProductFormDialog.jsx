@@ -13,7 +13,9 @@ import { getErrorMessage, getFieldErrors, productApi } from '@/lib/api';
 import { Icon } from '@/lib/icons';
 import { SIZE_ORDER } from '@/lib/utils';
 
-const emptyVariant = () => ({ key: crypto.randomUUID?.() || String(Math.random()), size: 'M', color: '', stock: '0' });
+const emptyVariant = () => ({ key: crypto.randomUUID?.() || String(Math.random()), size: 'M', color: '', imageUrl: '', stock: '0' });
+
+const normalizeColorKey = (color) => (typeof color === 'string' ? color.trim().toLowerCase() : '');
 
 const emptyForm = {
   name: '',
@@ -26,24 +28,32 @@ const emptyForm = {
   variants: [emptyVariant()],
 };
 
-const toForm = (p) => ({
-  name: p.name,
-  category: p.category,
-  material: p.material,
-  price: String(p.price),
-  description: p.description || '',
-  imageUrl: p.imageUrl || '',
-  isActive: p.isActive,
-  variants: p.variants
-    .filter((v) => v.isActive)
-    .map((v) => ({
-      key: String(v.id),
-      id: String(v.id),
-      size: v.size,
-      color: v.color,
-      stock: String(v.stock),
+const toForm = (p) => {
+  const variants = p.variants.filter((v) => v.isActive);
+  const imageByColor = new Map();
+  variants.forEach((variant) => {
+    const key = normalizeColorKey(variant.color);
+    if (!imageByColor.has(key) && variant.imageUrl?.trim()) imageByColor.set(key, variant.imageUrl.trim());
+  });
+
+  return {
+    name: p.name,
+    category: p.category,
+    material: p.material,
+    price: String(p.price),
+    description: p.description || '',
+    imageUrl: p.coverImageUrl || p.imageUrl || '',
+    isActive: p.isActive,
+    variants: variants.map((variant) => ({
+      key: String(variant.id),
+      id: String(variant.id),
+      size: variant.size,
+      color: variant.color,
+      imageUrl: imageByColor.get(normalizeColorKey(variant.color)) || '',
+      stock: String(variant.stock),
     })),
-});
+  };
+};
 
 /** Validasi di sisi klien (sama dengan aturan Joi di backend) agar pesan muncul lebih cepat. */
 function validateForm(form) {
@@ -58,6 +68,11 @@ function validateForm(form) {
   const seen = new Set();
   form.variants.forEach((v, i) => {
     if (v.color.trim().length < 2) e[`variants.${i}.color`] = 'Warna wajib diisi.';
+    const colorKey = normalizeColorKey(v.color);
+    const firstColorIndex = form.variants.findIndex((variant) => normalizeColorKey(variant.color) === colorKey);
+    if (firstColorIndex === i && v.imageUrl && !/^https?:\/\//.test(v.imageUrl.trim())) {
+      e[`variants.${i}.imageUrl`] = 'URL foto warna harus diawali http:// atau https://';
+    }
     const stock = Number(v.stock);
     if (v.stock === '' || !Number.isInteger(stock) || stock < 0) e[`variants.${i}.stock`] = 'Stok harus angka ≥ 0.';
     const k = `${v.size}|${v.color.trim().toLowerCase()}`;
@@ -122,7 +137,35 @@ export function ProductFormDialog({ open, onOpenChange, product, onSaved }) {
   }, [open, categoryRetry]);
 
   const set = (field, value) => setForm((f) => ({ ...f, [field]: value }));
-  const setVariant = (index, field, value) => setForm((f) => ({ ...f, variants: f.variants.map((v, i) => (i === index ? { ...v, [field]: value } : v)) }));
+  const setVariant = (index, field, value) => setForm((current) => {
+    const variant = current.variants[index];
+    const variants = current.variants.map((item, i) => (i === index ? { ...item, [field]: value } : item));
+
+    if (field === 'imageUrl') {
+      const colorKey = normalizeColorKey(variant.color);
+      return {
+        ...current,
+        variants: variants.map((item) => (
+          normalizeColorKey(item.color) === colorKey ? { ...item, imageUrl: value } : item
+        )),
+      };
+    }
+
+    if (field === 'color') {
+      const previousColorKey = normalizeColorKey(variant.color);
+      const nextColorKey = normalizeColorKey(value);
+      const matchingVariant = current.variants.find((item, i) => i !== index && normalizeColorKey(item.color) === nextColorKey);
+      const targetImage = previousColorKey === nextColorKey
+        ? variant.imageUrl
+        : matchingVariant?.imageUrl || (previousColorKey === '' ? variant.imageUrl : '');
+      return {
+        ...current,
+        variants: variants.map((item, i) => (i === index ? { ...item, imageUrl: targetImage } : item)),
+      };
+    }
+
+    return { ...current, variants };
+  });
 
   const submit = async (event) => {
     event.preventDefault();
@@ -147,6 +190,7 @@ export function ProductFormDialog({ open, onOpenChange, product, onSaved }) {
         size: v.size,
         color: v.color.trim(),
         stock: Number(v.stock),
+        ...(v.imageUrl.trim() ? { imageUrl: v.imageUrl.trim() } : {}),
       })),
     };
 
@@ -237,7 +281,7 @@ export function ProductFormDialog({ open, onOpenChange, product, onSaved }) {
               <FieldError message={errors.price} />
             </div>
             <div className="space-y-1.5">
-              <Label htmlFor="imageUrl">URL foto</Label>
+              <Label htmlFor="imageUrl">URL foto sampul (fallback)</Label>
               <Input id="imageUrl" value={form.imageUrl} onChange={(e) => set('imageUrl', e.target.value)} aria-invalid={Boolean(errors.imageUrl)} placeholder="https://..." />
               <FieldError message={errors.imageUrl} />
             </div>
@@ -261,46 +305,64 @@ export function ProductFormDialog({ open, onOpenChange, product, onSaved }) {
                 <span>Stok</span>
                 <span />
               </div>
-              {form.variants.map((v, i) => (
-                <div key={v.key} className="grid grid-cols-[1fr_1fr] gap-2 border-b pb-2 last:border-0 last:pb-0 sm:grid-cols-[110px_1fr_100px_36px] sm:border-0 sm:pb-0">
-                  <Select value={v.size} onValueChange={(val) => setVariant(i, 'size', val)}>
-                    <SelectTrigger aria-label="Ukuran">
-                      <SelectValue />
-                    </SelectTrigger>
-                    <SelectContent>
-                      {SIZE_ORDER.map((s) => (
-                        <SelectItem key={s} value={s}>
-                          {s}
-                        </SelectItem>
-                      ))}
-                    </SelectContent>
-                  </Select>
-                  <div>
-                    <Input value={v.color} onChange={(e) => setVariant(i, 'color', e.target.value)} placeholder="Warna" aria-label="Warna" aria-invalid={Boolean(errors[`variants.${i}.color`])} />
-                    <FieldError message={errors[`variants.${i}.color`]} />
+              {form.variants.map((v, i) => {
+                const colorKey = normalizeColorKey(v.color);
+                const firstColorIndex = form.variants.findIndex((variant) => normalizeColorKey(variant.color) === colorKey);
+                const isFirstColor = firstColorIndex === i;
+
+                return (
+                  <div key={v.key} className="space-y-2 border-b pb-2 last:border-0 last:pb-0 sm:border-0 sm:pb-0">
+                    <div className="grid grid-cols-[1fr_1fr] gap-2 sm:grid-cols-[110px_1fr_100px_36px]">
+                      <Select value={v.size} onValueChange={(val) => setVariant(i, 'size', val)}>
+                        <SelectTrigger aria-label="Ukuran">
+                          <SelectValue />
+                        </SelectTrigger>
+                        <SelectContent>
+                          {SIZE_ORDER.map((s) => (
+                            <SelectItem key={s} value={s}>
+                              {s}
+                            </SelectItem>
+                          ))}
+                        </SelectContent>
+                      </Select>
+                      <div>
+                        <Input value={v.color} onChange={(e) => setVariant(i, 'color', e.target.value)} placeholder="Warna" aria-label="Warna" aria-invalid={Boolean(errors[`variants.${i}.color`])} />
+                        <FieldError message={errors[`variants.${i}.color`]} />
+                      </div>
+                      <div>
+                        <Input inputMode="numeric" value={v.stock} onChange={(e) => setVariant(i, 'stock', e.target.value.replace(/\D/g, ''))} aria-label="Stok" aria-invalid={Boolean(errors[`variants.${i}.stock`])} />
+                        <FieldError message={errors[`variants.${i}.stock`]} />
+                      </div>
+                      <Button
+                        type="button"
+                        variant="ghost"
+                        size="icon"
+                        className="text-destructive"
+                        disabled={form.variants.length === 1}
+                        onClick={() => set('variants', form.variants.filter((_, idx) => idx !== i))}
+                        aria-label="Hapus varian"
+                      >
+                        <Icon name="trash" size={17} />
+                      </Button>
+                    </div>
+                    {isFirstColor && (
+                      <div className="space-y-1.5 sm:ml-[118px]">
+                        <Label htmlFor={`variant-image-${i}`}>
+                          URL foto warna {v.color.trim() || 'ini'}
+                        </Label>
+                        <Input
+                          id={`variant-image-${i}`}
+                          value={v.imageUrl}
+                          onChange={(e) => setVariant(i, 'imageUrl', e.target.value)}
+                          placeholder="https://..."
+                          aria-invalid={Boolean(errors[`variants.${i}.imageUrl`])}
+                        />
+                        <FieldError message={errors[`variants.${i}.imageUrl`]} />
+                      </div>
+                    )}
                   </div>
-                  <div>
-                    <Input inputMode="numeric" value={v.stock} onChange={(e) => setVariant(i, 'stock', e.target.value.replace(/\D/g, ''))} aria-label="Stok" aria-invalid={Boolean(errors[`variants.${i}.stock`])} />
-                    <FieldError message={errors[`variants.${i}.stock`]} />
-                  </div>
-                  <Button
-                    type="button"
-                    variant="ghost"
-                    size="icon"
-                    className="text-destructive"
-                    disabled={form.variants.length === 1}
-                    onClick={() =>
-                      set(
-                        'variants',
-                        form.variants.filter((_, idx) => idx !== i),
-                      )
-                    }
-                    aria-label="Hapus varian"
-                  >
-                    <Icon name="trash" size={17} />
-                  </Button>
-                </div>
-              ))}
+                );
+              })}
             </div>
             <FieldError message={errors.variants} />
           </div>
