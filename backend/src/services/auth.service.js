@@ -17,6 +17,7 @@ export function toAdminProfile(admin) {
     email: admin.email,
     name: admin.displayName,
     displayName: admin.displayName,
+    role: admin.role,
     isActive: admin.isActive,
     createdAt: admin.createdAt,
   };

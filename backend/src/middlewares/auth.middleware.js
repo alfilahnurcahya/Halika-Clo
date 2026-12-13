@@ -35,3 +35,10 @@ export async function requireAdmin(req, res, next) {
     return next(error);
   }
 }
+
+export function requireOwner(req, res, next) {
+  if (req.adminUser?.role !== 'OWNER') {
+    return next(new AppError('Owner access is required.', 403));
+  }
+  return next();
+}

@@ -3,12 +3,16 @@ import healthRoutes from '../health.routes.js';
 import authRoutes from './auth.routes.js';
 import adminProductRoutes from './admin-products.routes.js';
 import productRoutes from './products.routes.js';
+import adminUserRoutes from './admin-users.routes.js';
+import { getReadiness } from '../../controllers/health.controller.js';
 
 const router = Router();
 
 router.use('/health', healthRoutes);
+router.get('/ready', getReadiness);
 router.use('/auth', authRoutes);
 router.use('/admin/products', adminProductRoutes);
+router.use('/admin/users', adminUserRoutes);
 router.use('/products', productRoutes);
 
 export default router;

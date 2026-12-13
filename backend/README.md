@@ -1,112 +1,84 @@
 # Halika.Clo Backend
 
-Backend katalog dan manajemen stok Halika.Clo. Fondasi saat ini menyediakan Express.js, health check, dan koneksi PostgreSQL melalui Prisma ORM. Model bisnis belum ditambahkan.
+Backend katalog, autentikasi admin, manajemen produk, varian, dan stok. Aplikasi menggunakan Node.js 22+, Express 4, Prisma ORM 7, PostgreSQL, dan JWT.
 
-## Teknologi
+## Struktur dan database
 
-- Node.js 22 atau lebih baru
-- Express.js 4 dan JavaScript ES Modules
-- Prisma ORM 7.10.1
-- PostgreSQL dengan `pg` dan Prisma driver adapter `@prisma/adapter-pg`
-- dotenv dan Helmet
+- `src/server.js`: koneksi database dan HTTP server.
+- `src/routes/`: route health dan API v1.
+- `src/controllers/`, `services/`, `repositories/`, `validators/`: lapisan API dan akses data.
+- `prisma/schema.prisma`: model AdminUser, Category, Product, ProductVariant, StockMovement, dan Chat.
+- `prisma/migrations/`: migration SQL yang dikomit dan diterapkan berurutan.
+- `scripts/`: bootstrap Owner dan perubahan role melalui terminal.
 
-## Struktur folder
+Prisma 7 menggunakan PostgreSQL driver adapter `@prisma/adapter-pg`. Prisma Client harus digenerate setelah instalasi dependency dan setiap perubahan schema:
 
-```text
-backend/
-├── prisma/
-│   └── schema.prisma          # PostgreSQL provider dan generator Prisma
-├── prisma7.config.ts          # Konfigurasi Prisma CLI 7.10+
-├── src/
-│   ├── app.js                 # Konfigurasi Express dan susunan middleware
-│   ├── server.js              # Koneksi DB, startup HTTP, dan shutdown
-│   ├── config/
-│   │   ├── env.js             # Environment aplikasi
-│   │   └── database.js        # Singleton Prisma Client dan pemeriksaan DB
-│   ├── controllers/           # Handler request/response per fitur
-│   ├── middlewares/           # Middleware not found dan error handler
-│   ├── routes/                # Pemetaan endpoint ke controller
-│   ├── services/              # Lokasi logika bisnis fitur mendatang
-│   ├── repositories/          # Lokasi akses data fitur mendatang
-│   ├── validators/            # Lokasi validasi request fitur mendatang
-│   └── utils/                 # Utilitas response dan error aplikasi
-├── tests/                     # Lokasi pengujian
-├── .env.example               # Contoh konfigurasi tanpa secret
-└── package.json
-```
-
-## Persyaratan PostgreSQL dan setup lokal
-
-Pastikan PostgreSQL berjalan dan `psql` tersedia bila ingin membuat database dari command line. Buat database `halika_clo` (misalnya menggunakan akun PostgreSQL lokal):
-
-```sql
-CREATE DATABASE halika_clo;
-```
-
-Atau dari terminal:
-
-```bash
-createdb -U postgres halika_clo
-```
-
-Salin `.env.example` menjadi `.env`, lalu masukkan nama pengguna dan password PostgreSQL lokal ke URL koneksi. Jangan commit `.env`:
-
-```dotenv
-DATABASE_URL="postgresql://USER:PASSWORD@localhost:5432/halika_clo?schema=public"
-```
-
-Contoh tersebut menggunakan placeholder. Ganti `USER` dan `PASSWORD` dengan akun lokal Anda.
-
-## Instalasi dan perintah Prisma
-
-Dari folder `backend` jalankan:
-
-```bash
-npm install
+```sh
+npm ci
 npm run prisma:validate
 npm run prisma:generate
 ```
 
-`prisma validate` memeriksa schema. `prisma generate` membuat Prisma Client. Keduanya membaca `.env` melalui `prisma7.config.ts`. Schema saat ini belum berisi model bisnis, sehingga belum ada tabel yang dibuat. Saat model ditambahkan pada tahap berikutnya, migrasi lokal dapat dijalankan dengan `npx prisma migrate dev --name init`.
+## Environment
 
-## Menguji koneksi database
+Environment variable yang digunakan:
 
-Jalankan server setelah `.env` berisi URL koneksi yang benar:
+- `DATABASE_URL`: URL PostgreSQL untuk lingkungan yang sedang dijalankan.
+- `JWT_SECRET`: secret JWT minimal 32 byte. Production menolak placeholder dan pola yang jelas lemah, tetapi pemeriksaan statis tidak dapat membuktikan entropy. Buat secret dengan cryptographic random generator dan simpan di secret manager atau environment variable yang terlindungi.
+- `NODE_ENV`: gunakan `production` saat deployment; default `development`.
+- `PORT`: port HTTP; default `5000`.
+- `CORS_ORIGINS`: daftar origin frontend dipisahkan koma. Atur domain production secara eksplisit.
 
-```bash
+Contoh PowerShell untuk membuat secret acak dan menangkapnya ke environment variable tanpa menampilkan nilainya:
+
+```powershell
+$env:JWT_SECRET = node -e "process.stdout.write(require('node:crypto').randomBytes(32).toString('base64url'))"
+```
+
+Untuk production, masukkan secret ke secret manager milik hosting dan injeksikan sebagai `JWT_SECRET`. Jangan menyimpan nilainya di source control atau log.
+
+## Migration
+
+### Development lokal
+
+Gunakan database development lokal. Perubahan schema lokal dapat dibuat dengan `npx prisma migrate dev --name <nama_migration>` lalu tinjau file SQL yang dihasilkan dan commit migration baru. Jangan gunakan `migrate dev` pada production.
+
+### Production
+
+Pastikan `DATABASE_URL` menunjuk database production yang benar, Prisma Client sudah digenerate, dan migration sudah ditinjau. Pipeline deployment menerapkan migration yang telah dikomit menggunakan:
+
+```sh
+npx prisma migrate deploy
+```
+
+Jalankan migration production sebagai langkah deployment terkontrol sebelum mengalihkan traffic ke aplikasi baru. Jangan mengedit migration yang sudah diterapkan; setiap perubahan schema berikutnya harus menjadi migration baru. Jangan menjalankan seed development pada production.
+
+## Bootstrap Owner dan User Management
+
+Migration role memberi akun yang sudah ada role `ADMIN` secara default. Pilih Owner secara eksplisit melalui terminal yang memiliki akses deployment/database:
+
+- Database kosong: jalankan `node scripts/create-admin.js`. Akun pertama dibuat sebagai `OWNER`; password dimasukkan secara tersembunyi.
+- Database yang sudah memiliki Admin: jalankan `node scripts/bootstrap-owner.js`. Masukkan email akun aktif yang akan menjadi Owner lalu konfirmasikan email tersebut. Proses ditolak jika role Owner sudah ada.
+- Mengubah role setelah Owner tersedia: jalankan `node scripts/set-admin-role.js`, pilih akun dan role, lalu ketik konfirmasi yang diminta. Perintah ini hanya berjalan pada terminal interaktif.
+
+Batasi akses shell deployment dan kredensial database kepada operator yang berwenang. Endpoint User Management hanya dapat diakses oleh Owner. Owner dapat melihat akun, membuat akun Admin, dan memperbarui nama/status akun; role tidak dapat dipromosikan melalui HTTP. Admin dan Owner tetap dapat menggunakan Product CRUD.
+
+API User Management:
+
+- `GET /api/v1/admin/users`
+- `POST /api/v1/admin/users`: hanya membuat `ADMIN`.
+- `PATCH /api/v1/admin/users/:id`: mengubah nama atau status aktif.
+
+## Health, readiness, dan menjalankan server
+
+- `GET /api/health`: liveness; mengembalikan 200 jika proses HTTP hidup.
+- `GET /api/ready`: readiness; mengembalikan 200 jika PostgreSQL dapat dijangkau, atau 503 jika tidak tersedia. Gunakan endpoint ini sebagai readiness probe hosting.
+- `GET /api/v1/health` dan `GET /api/v1/ready` juga tersedia di bawah prefix API v1.
+
+Jalankan server:
+
+```sh
 npm start
 ```
 
-Saat startup, server menjalankan koneksi Prisma dan query `SELECT 1`. Keberhasilan dicatat di log. Jika database tidak tersedia, server tetap menyalakan HTTP agar health check dapat menunjukkan status database sebagai `disconnected`; detail kegagalan dicatat di log server dan tidak diekspos di response publik.
-
-Periksa `GET http://localhost:3000/api/health` melalui browser, curl, atau Postman. Jika DB terhubung, bagian status DB bernilai `connected`:
-
-```json
-{
-  "success": true,
-  "message": "Service is healthy.",
-  "data": {
-    "status": "ok",
-    "database": { "status": "connected" },
-    "timestamp": "2026-11-19T00:00:00.000Z"
-  }
-}
-```
-
-Jika DB gagal dihubungi, endpoint tetap melaporkan kondisi server dan menampilkan `database.status` sebagai `disconnected`.
-
-## Menjalankan server
-
-Mode watch:
-
-```bash
-npm run dev
-```
-
-Mode normal:
-
-```bash
-npm start
-```
-
-Environment yang digunakan: `NODE_ENV` (default `development`), `PORT` (default `3000`), dan `DATABASE_URL` (wajib untuk koneksi database).
+Server tetap dapat membuka endpoint liveness ketika koneksi database gagal. Readiness akan melaporkan 503 tanpa membocorkan detail koneksi.

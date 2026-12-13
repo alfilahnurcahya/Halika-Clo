@@ -1,6 +1,10 @@
-# PostgreSQL CHECK constraints for the initial migration
+# PostgreSQL CHECK constraint reference
 
-Prisma ORM 7.10.1 does not express PostgreSQL `CHECK` constraints in `schema.prisma`. When an initial migration is authorized, add the following SQL to its generated `migration.sql` before applying it. This file is documentation only and must not be run directly.
+The constraints listed below are already present in `prisma/migrations/20261205134747_init_halika_clo/migration.sql`. This file is a reference only: do not run this SQL separately, append it to the initial migration, or edit a migration that has already been applied.
+
+Prisma ORM 7.10.1 does not express these PostgreSQL `CHECK` constraints in `schema.prisma`. If a future change requires different constraints, create and review a new migration. Apply committed migrations in production with `npx prisma migrate deploy`; reserve `prisma migrate dev` for development databases only.
+
+Reference SQL already included in the initial migration (do not reapply):
 
 ```sql
 ALTER TABLE "Product"

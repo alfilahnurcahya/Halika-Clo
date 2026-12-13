@@ -86,8 +86,12 @@ async function createFirstAdmin() {
   }
 
   const passwordHash = await bcrypt.hash(password, BCRYPT_ROUNDS);
-  await adminRepository.createAdmin({ email, displayName, passwordHash });
-  stdout.write('Admin account created successfully. The password was not displayed or stored in plaintext.\n');
+  const result = await adminRepository.createInitialOwner({ email, displayName, passwordHash });
+  if (result.error === 'admins-exist') {
+    stdout.write('An admin account was created concurrently; first-owner bootstrap was cancelled. No changes were made.\n');
+    return;
+  }
+  stdout.write('Initial Owner account created successfully. The password was not displayed or stored in plaintext.\n');
 }
 
 try {
