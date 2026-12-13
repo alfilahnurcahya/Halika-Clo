@@ -7,6 +7,42 @@ export async function listAdminProducts(query) {
   return products.map(mapAdminProduct);
 }
 
+export async function archiveAdminProduct(productId) {
+  const result = await adminProductRepository.archiveAdminProduct(productId);
+
+  if (result.error === 'product-not-found') {
+    throw new AppError('Product not found.', 404);
+  }
+
+  if (result.error === 'already-archived') {
+    throw new AppError('Product is already archived.', 409);
+  }
+
+  return mapAdminProduct(result.product);
+}
+
+export async function deleteAdminProduct(productId) {
+  try {
+    const result = await adminProductRepository.deleteAdminProduct(productId);
+
+    if (result.error === 'product-not-found') {
+      throw new AppError('Product not found.', 404);
+    }
+
+    if (result.error === 'related-history') {
+      throw new AppError('Product cannot be permanently deleted because it has stock or sales history, chat references, or imported source data.', 409);
+    }
+
+    return { id: result.id };
+  } catch (error) {
+    if (error instanceof AppError) throw error;
+    if (error?.code === 'P2003') {
+      throw new AppError('Product has historical records and cannot be permanently deleted.', 409);
+    }
+    throw error;
+  }
+}
+
 function slugify(value) {
   const slug = value
     .normalize('NFKD')

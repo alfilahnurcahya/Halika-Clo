@@ -15,6 +15,77 @@ export function findAdminProducts({ limit }) {
   });
 }
 
+export function archiveAdminProduct(productId) {
+  const prisma = getPrismaClient();
+
+  return prisma.$transaction(async (tx) => {
+    // Serialize concurrent archive requests so only the first can change status.
+    const products = await tx.$queryRaw`
+      SELECT "id", "status"
+      FROM "Product"
+      WHERE "id" = ${productId}::uuid
+      FOR UPDATE
+    `;
+
+    if (products.length === 0) return { error: 'product-not-found' };
+    if (products[0].status === 'ARCHIVED') return { error: 'already-archived' };
+
+    const product = await tx.product.update({
+      where: { id: productId },
+      data: { status: 'ARCHIVED' },
+      include: {
+        category: { select: { name: true } },
+        variants: { orderBy: [{ size: 'asc' }, { color: 'asc' }] },
+      },
+    });
+
+    return { product };
+  });
+}
+export function deleteAdminProduct(productId) {
+  const prisma = getPrismaClient();
+
+  return prisma.$transaction(async (tx) => {
+    // Lock the product so concurrent related writes cannot race with deletion.
+    const products = await tx.$queryRaw`
+      SELECT "id"
+      FROM "Product"
+      WHERE "id" = ${productId}::uuid
+      FOR UPDATE
+    `;
+
+    if (products.length === 0) return { error: 'product-not-found' };
+
+    const variants = await tx.$queryRaw`
+      SELECT "id", "sourceId", "soldQuantity"
+      FROM "ProductVariant"
+      WHERE "productId" = ${productId}::uuid
+      FOR UPDATE
+    `;
+    const variantIds = variants.map((variant) => variant.id);
+
+    const [movementCount, messageCount] = await Promise.all([
+      variantIds.length > 0
+        ? tx.stockMovement.count({ where: { variantId: { in: variantIds } } })
+        : Promise.resolve(0),
+      tx.chatMessage.count({ where: { productId } }),
+    ]);
+
+    const hasProtectedData = movementCount > 0
+      || messageCount > 0
+      || variants.some((variant) => variant.soldQuantity > 0 || variant.sourceId !== null);
+    if (hasProtectedData) return { error: 'related-history' };
+
+    // No protected history remains, so remove the variants before their parent.
+    if (variantIds.length > 0) {
+      await tx.productVariant.deleteMany({ where: { productId } });
+    }
+
+    const deleted = await tx.product.delete({ where: { id: productId }, select: { id: true } });
+    return { id: deleted.id };
+  });
+}
+
 export function createAdminProduct({ input, slugBase }) {
   const prisma = getPrismaClient();
 
@@ -74,7 +145,7 @@ export async function updateAdminProduct({ productId, input, adminUserId }) {
   return prisma.$transaction(async (tx) => {
     // 1. Lock produk agar proses edit bersamaan tidak saling menimpa.
     const products = await tx.$queryRaw`
-      SELECT "id"
+      SELECT "id", "status"
       FROM "Product"
       WHERE "id" = ${productId}::uuid
       FOR UPDATE
@@ -151,9 +222,7 @@ export async function updateAdminProduct({ productId, input, adminUserId }) {
     const retainedIds = new Set(retainedVariants.filter((variant) => variant.existingId).map((variant) => variant.existingId));
     const removedVariants = existingVariants.filter((variant) => !retainedIds.has(variant.id));
     const combinationKey = (size, color) => JSON.stringify([size, color]);
-    const existingCombinations = new Map(existingVariants
-      .filter((variant) => variant.color !== null)
-      .map((variant) => [combinationKey(variant.size, variant.color), variant.id]));
+    const existingCombinations = new Map(existingVariants.filter((variant) => variant.color !== null).map((variant) => [combinationKey(variant.size, variant.color), variant.id]));
     const targetCombinations = new Set();
 
     for (const variant of retainedVariants) {
@@ -179,7 +248,6 @@ export async function updateAdminProduct({ productId, input, adminUserId }) {
       });
     }
 
-
     // 8. Perbarui informasi utama produk.
     await tx.product.update({
       where: { id: productId },
@@ -190,7 +258,7 @@ export async function updateAdminProduct({ productId, input, adminUserId }) {
         basePrice: String(input.price),
         description: input.description,
         coverImageUrl: input.imageUrl,
-        status: input.isActive ? 'ACTIVE' : 'DRAFT',
+        status: products[0].status === 'ARCHIVED' ? 'ARCHIVED' : input.isActive ? 'ACTIVE' : 'DRAFT',
       },
     });
 

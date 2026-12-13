@@ -26,3 +26,13 @@ export const updateAdminProduct = asyncHandler(async (req, res) => {
 
   res.status(200).json(successResponse('Product updated successfully.', data));
 });
+
+export const deleteAdminProduct = asyncHandler(async (req, res) => {
+  const data = await adminProductService.deleteAdminProduct(req.params.id);
+  res.status(200).json(successResponse('Product deleted successfully.', data));
+});
+
+export const archiveAdminProduct = asyncHandler(async (req, res) => {
+  const data = await adminProductService.archiveAdminProduct(req.params.id);
+  res.status(200).json(successResponse('Product archived successfully.', data));
+});
