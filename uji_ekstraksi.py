@@ -77,12 +77,12 @@ def uji_dataset(path_dataset, sheet, produk, out, out_usulan):
         return sum(b["status"] == status for b in daftar)
 
     print(f"Pertanyaan di dataset: {len(baris)} | berlabel id_produk: {len(ber)} | belum berlabel: {len(tanpa)}\n")
-    print(f"== A. Pertanyaan BERLABEL id_produk ({len(ber)}), inilah yang dinilai ==")
+    print(f"== A. Pertanyaan berlabel id_produk ({len(ber)}), yang dinilai ==")
     for s, ket in [("tepat", "tepat satu produk benar"), ("ambigu", "ambigu (benar ada di kandidat)"),
                    ("tidak_dikenali", "tidak dikenali"), ("salah", "salah produk")]:
         n = hit(ber, s)
         print(f"  {ket:34s}: {n:3d} ({n / max(len(ber), 1):.0%})")
-    print(f"\n== B. Pertanyaan BELUM berlabel id_produk ({len(tanpa)}), TIDAK dinilai ==")
+    print(f"\n== B. Pertanyaan yang belum berlabel id_produk ({len(tanpa)}), tidak dinilai ==")
     print(f"  tanpa produk (benar kosong)       : {hit(tanpa, 'benar_tanpa_produk')}")
     print(f"  jenis umum, id sengaja kosong     : {hit(tanpa, 'kandidat_tanpa_id')}")
     print(f"  ekstraksi mengusulkan id_produk   : {hit(tanpa, 'belum_berlabel')}  (bukan kesalahan: label perlu dilengkapi)")
