@@ -2,7 +2,6 @@ import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { Icon } from '@/lib/icons';
-import { orderLinks } from '@/lib/utils';
 
 // Foto placeholder dari mockup — ganti dengan foto Halika.Clo yang sudah diizinkan owner
 const ABOUT_IMAGE = 'https://images.unsplash.com/photo-1604300834574-252c0c25d1c1?auto=format&fit=crop&w=1200&q=80';
@@ -27,7 +26,6 @@ const VALUES = [
 
 export default function About() {
   useEffect(() => { window.scrollTo(0, 0); }, []);
-  const links = orderLinks(null);
 
   return (
     <>
@@ -80,18 +78,6 @@ export default function About() {
           </div>
         </div>
       </section>
-
-      {links.whatsapp && (
-        <section className="mx-auto max-w-[1440px] px-[6vw] py-16 text-center md:py-20">
-          <p className="eyebrow mb-3">Belanja & hubungi kami</p>
-          <h2 className="font-display text-3xl">Temukan kami juga di sini</h2>
-          <div className="mt-7 flex flex-wrap justify-center gap-3">
-            <Button asChild variant="whatsapp" size="lg">
-              <a href={links.whatsapp} target="_blank" rel="noopener noreferrer"><Icon name="message" /> WhatsApp</a>
-            </Button>
-          </div>
-        </section>
-      )}
     </>
   );
 }
