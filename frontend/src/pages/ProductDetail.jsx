@@ -3,16 +3,20 @@ import { Link, useParams } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { Skeleton } from '@/components/ui/skeleton';
 import { EmptyState, ErrorState } from '@/components/feedback';
-import { openChat } from '@/components/chat/ChatWidget';
 import { Icon } from '@/lib/icons';
 import { getErrorMessage, productApi } from '@/lib/api';
-import { SIZE_ORDER, cn, formatRupiah, orderLinks } from '@/lib/utils';
+import { SIZE_ORDER, cn, formatRupiah } from '@/lib/utils';
 
 const FALLBACK_IMAGE =
   'data:image/svg+xml;utf8,' +
   encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3 4"><rect width="3" height="4" fill="#efe4da"/></svg>');
 
 const EMPTY_COLOR_LABEL = 'Belum tersedia';
+
+// Tombol pesan WhatsApp hanya dirender jika nomor toko diisi di env
+const WHATSAPP_NUMBER = import.meta.env.VITE_WHATSAPP_NUMBER || '';
+// Path logo WhatsApp, sama dengan ikon di Footer (SiteLayout.jsx)
+const WHATSAPP_ICON_PATH = 'M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z';
 
 // Warna null, string kosong, atau spasi saja diperlakukan sama: belum tersedia.
 const normalizeColor = (color) => (typeof color === 'string' && color.trim() ? color.trim() : null);
@@ -92,7 +96,10 @@ export default function ProductDetail() {
   }
   if (status === 'error') return <div className="mx-auto max-w-xl px-6 py-20"><ErrorState message={error} onRetry={load} /></div>;
 
-  const links = orderLinks(product, { size: selected?.size, color });
+  const whatsappMessage = selected && color
+    ? `Halo Halika.Clo, saya ingin memesan ${product.name} warna ${color} ukuran ${selected.size}.`
+    : `Halo Halika.Clo, saya ingin memesan ${product.name}.`;
+  const whatsappHref = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(whatsappMessage)}`;
   const stockText = selected
     ? (selected.stock > 0 ? `Stok ${selected.size} / ${colorLabel}: ${selected.stock} pcs` : `Ukuran ${selected.size} warna ${colorLabel} sedang habis`)
     : (colorStock > 0 ? `Pilih ukuran untuk melihat stok (${colorStock} pcs tersedia untuk warna ${colorLabel})` : `Warna ${colorLabel} sedang habis`);
@@ -172,27 +179,17 @@ export default function ProductDetail() {
             </p>
           </div>
 
-          <div className="mt-8 grid gap-2.5 sm:grid-cols-2">
-            {links.shopee && (
-              <Button asChild variant="shopee" size="lg">
-                <a href={links.shopee} target="_blank" rel="noopener noreferrer"><Icon name="bag" /> Beli di Shopee <Icon name="external" size={15} /></a>
-              </Button>
-            )}
-            {links.whatsapp && (
-              <Button asChild variant="whatsapp" size="lg">
-                <a href={links.whatsapp} target="_blank" rel="noopener noreferrer"><Icon name="message" /> Pesan via WhatsApp</a>
-              </Button>
-            )}
-          </div>
-          <Button
-            variant="outline"
-            size="lg"
-            className="mt-2.5 w-full"
-            onClick={() => openChat(`${product.name}${selected ? ` ukuran ${selected.size}` : ''} warna ${colorLabel} masih ada?`)}
-          >
-            <Icon name="sparkle" /> Tanya Halika tentang produk ini
-          </Button>
-          {(links.shopee || links.whatsapp) && (
+          {WHATSAPP_NUMBER && (
+            <Button asChild variant="outline" size="lg" className="mt-8 w-full">
+              <a href={whatsappHref} target="_blank" rel="noopener noreferrer" aria-label="Pesan produk ini lewat WhatsApp">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className="size-5">
+                  <path d={WHATSAPP_ICON_PATH} />
+                </svg>
+                Pesan via WhatsApp
+              </a>
+            </Button>
+          )}
+          {WHATSAPP_NUMBER && (
             <p className="mt-3 text-center text-xs text-muted-foreground">Pemesanan & pembayaran dilakukan di platform tujuan.</p>
           )}
 

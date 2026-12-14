@@ -14,7 +14,6 @@ const buttonVariants = cva(
         ghost: 'hover:bg-accent',
         link: 'text-foreground underline-offset-4 decoration-primary underline hover:text-primary',
         destructive: 'bg-destructive text-destructive-foreground hover:opacity-90',
-        shopee: 'bg-[#ee4d2d] text-white hover:brightness-95',
         whatsapp: 'bg-[#2d8c57] text-white hover:brightness-95',
       },
       size: {

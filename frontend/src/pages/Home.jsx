@@ -128,7 +128,7 @@ export default function Home() {
           </h2>
           {/* TODO: sinkronkan dengan About.jsx setelah teks asli dari owner tersedia (termasuk konfirmasi kanal penjualan) */}
           <p className="mt-6 leading-relaxed text-muted-foreground">
-            Halika.Clo adalah usaha fashion wanita yang menjual koleksinya melalui Shopee dan live TikTok. Setiap produk dipilih agar nyaman dipakai dan tetap anggun, dan lewat website ini kamu bisa melihat koleksi, mengecek stok, serta bertanya kapan saja.
+            Halika.Clo adalah usaha fashion wanita yang menjual koleksinya melalui live TikTok dan WhatsApp. Setiap produk dipilih agar nyaman dipakai dan tetap anggun, dan lewat website ini kamu bisa melihat koleksi, mengecek stok, serta bertanya kapan saja.
           </p>
           <Link to="/tentang-kami" className="mt-10 inline-block border-b border-primary pb-1.5 text-sm font-semibold hover:text-primary">
             Kenali Kami Lebih Dekat

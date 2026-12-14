@@ -50,7 +50,7 @@ export default function About() {
           <h2 className="font-display text-3xl sm:text-[38px]">Berawal dari usaha kecil yang dekat dengan pelanggannya.</h2>
           {/* TODO: ganti dua paragraf di bawah dengan cerita asli dari owner (cek juga kanal penjualannya) */}
           <p className="mt-5 leading-relaxed text-[#75635a]">
-            Halika.Clo adalah usaha fashion wanita yang menjual koleksinya melalui Shopee dan live TikTok. Setiap produk dipilih agar nyaman dipakai dan tetap terlihat anggun untuk berbagai kesempatan.
+            Halika.Clo adalah usaha fashion wanita yang menjual koleksinya melalui live TikTok dan WhatsApp. Setiap produk dipilih agar nyaman dipakai dan tetap terlihat anggun untuk berbagai kesempatan.
           </p>
           <p className="mt-4 leading-relaxed text-[#75635a]">
             Website ini kami hadirkan agar kamu bisa melihat koleksi, mengecek stok ukuran dan warna, serta bertanya kapan saja, semuanya di satu tempat.
@@ -81,21 +81,14 @@ export default function About() {
         </div>
       </section>
 
-      {(links.shopee || links.whatsapp) && (
+      {links.whatsapp && (
         <section className="mx-auto max-w-[1440px] px-[6vw] py-16 text-center md:py-20">
           <p className="eyebrow mb-3">Belanja & hubungi kami</p>
           <h2 className="font-display text-3xl">Temukan kami juga di sini</h2>
           <div className="mt-7 flex flex-wrap justify-center gap-3">
-            {links.shopee && (
-              <Button asChild variant="shopee" size="lg">
-                <a href={links.shopee} target="_blank" rel="noopener noreferrer"><Icon name="bag" /> Shopee</a>
-              </Button>
-            )}
-            {links.whatsapp && (
-              <Button asChild variant="whatsapp" size="lg">
-                <a href={links.whatsapp} target="_blank" rel="noopener noreferrer"><Icon name="message" /> WhatsApp</a>
-              </Button>
-            )}
+            <Button asChild variant="whatsapp" size="lg">
+              <a href={links.whatsapp} target="_blank" rel="noopener noreferrer"><Icon name="message" /> WhatsApp</a>
+            </Button>
           </div>
         </section>
       )}

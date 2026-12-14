@@ -22,14 +22,12 @@ export const INTENT_LABELS = {
   rekomendasi: 'Rekomendasi',
 };
 
-const SHOPEE_URL = import.meta.env.VITE_SHOPEE_URL || '';
 const WHATSAPP_NUMBER = import.meta.env.VITE_WHATSAPP_NUMBER || '';
 
 export const orderLinks = (product, { size, color } = {}) => {
   const detail = [product?.name, size && `ukuran ${size}`, color && `warna ${color}`].filter(Boolean).join(', ');
   const text = `Halo Halika.Clo, saya ingin memesan ${detail || 'produk'}. Apakah masih tersedia?`;
   return {
-    shopee: SHOPEE_URL || null,
     whatsapp: WHATSAPP_NUMBER ? `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}` : null,
   };
 };
