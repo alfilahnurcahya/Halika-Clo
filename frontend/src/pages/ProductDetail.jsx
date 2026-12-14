@@ -180,7 +180,12 @@ export default function ProductDetail() {
           </div>
 
           {WHATSAPP_NUMBER && (
-            <Button asChild variant="outline" size="lg" className="mt-8 w-full">
+            <Button
+              asChild
+              variant="outline"
+              size="lg"
+              className="mt-8 w-full transition-colors duration-200 hover:border-primary hover:bg-primary hover:text-white"
+            >
               <a href={whatsappHref} target="_blank" rel="noopener noreferrer" aria-label="Pesan produk ini lewat WhatsApp">
                 <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className="size-5">
                   <path d={WHATSAPP_ICON_PATH} />
