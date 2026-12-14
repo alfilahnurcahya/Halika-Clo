@@ -101,7 +101,7 @@ export default function ProductDetail() {
   return (
     <div className="mx-auto max-w-[1300px] px-[6vw] pb-24 pt-8 md:pt-12">
       <p className="mb-8 text-xs text-[#9c8980]">
-        <Link to="/" className="hover:text-primary">Beranda</Link> / {categorySlug
+        <Link to="/" className="hover:text-primary">Beranda</Link> / <Link to="/koleksi" className="hover:text-primary">Koleksi</Link> / {categorySlug
           ? <Link to={`/koleksi?category=${encodeURIComponent(categorySlug)}`} className="hover:text-primary">{product.category}</Link>
           : <span>{product.category ?? 'Kategori belum ditentukan'}</span>} / {product.name}
       </p>
