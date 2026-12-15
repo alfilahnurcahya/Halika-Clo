@@ -7,10 +7,7 @@ export async function findActiveAiCatalogVariants() {
       product: {
         is: {
           status: 'ACTIVE',
-          OR: [
-            { categoryId: null },
-            { category: { is: { isActive: true } } },
-          ],
+          OR: [{ categoryId: null }, { category: { is: { isActive: true } } }],
         },
       },
     },
@@ -45,10 +42,6 @@ export async function findActiveAiCatalogVariants() {
         },
       },
     },
-    orderBy: [
-      { product: { name: 'asc' } },
-      { color: 'asc' },
-      { size: 'asc' },
-    ],
+    orderBy: [{ product: { name: 'asc' } }, { color: 'asc' }, { size: 'asc' }],
   });
 }
