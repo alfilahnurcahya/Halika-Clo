@@ -88,4 +88,6 @@ export const env = {
   databaseUrl: process.env.DATABASE_URL,
   corsOrigins,
   jwtSecret,
+  aiServiceUrl: process.env.AI_SERVICE_URL?.trim() || undefined,
+  aiServiceKey: process.env.AI_SERVICE_KEY?.trim() || undefined,
 };
