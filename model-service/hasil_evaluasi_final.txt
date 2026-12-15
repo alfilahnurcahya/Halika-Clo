@@ -1,0 +1,33 @@
+Model: LogisticRegression(max_iter=1000)
+Data uji: 56 kalimat, benar: 46
+F1 macro: 0.821
+
+                   precision    recall  f1-score   support
+
+     luar_konteks       0.89      0.80      0.84        20
+       tanya_stok       0.67      0.83      0.74        12
+     tanya_ukuran       0.91      0.83      0.87        12
+tanya_warna_bahan       0.83      0.83      0.83        12
+
+         accuracy                           0.82        56
+        macro avg       0.82      0.83      0.82        56
+     weighted avg       0.83      0.82      0.82        56
+
+Confusion matrix (baris = label asli, kolom = tebakan):
+                   luar_konteks  tanya_stok  tanya_ukuran  tanya_warna_bahan
+luar_konteks                 16           4             0                  0
+tanya_stok                    0          10             1                  1
+tanya_ukuran                  1           0            10                  1
+tanya_warna_bahan             1           1             0                 10
+
+Kalimat yang salah:
+  Harga kemeja sailor kotak berapa kak? | luar_konteks -> tanya_stok | conf 0.38
+  Vest ini panjangnya sampai mana? | tanya_ukuran -> luar_konteks | conf 0.38
+  Rok polos ada yang warna hijau? | tanya_warna_bahan -> tanya_stok | conf 0.37
+  Ini ngepas banget apa longgar kak | tanya_ukuran -> tanya_warna_bahan | conf 0.31
+  kosong ga nih? | tanya_stok -> tanya_ukuran | conf 0.29
+  outer abu aman ga min | tanya_stok -> tanya_warna_bahan | conf 0.32
+  lurik hijau kusutan ga min | tanya_warna_bahan -> luar_konteks | conf 0.29
+  celana cutbray berapaan sih | luar_konteks -> tanya_stok | conf 0.35
+  kemeja lurik cream hijau berapa rb kak | luar_konteks -> tanya_stok | conf 0.43
+  rok kaktus brp | luar_konteks -> tanya_stok | conf 0.39
