@@ -75,17 +75,34 @@ function SidebarContent({ onNavigate, collapsed = false }) {
           </NavLink>
         ))}
       </nav>
-      <div className="mt-auto border-t border-white/10 pt-4">
-        <div className={cn('flex items-center gap-2.5', collapsed && 'flex-col')}>
-          <span className="grid size-9 place-items-center rounded-full bg-primary text-xs text-white" title={collapsed ? adminName : undefined}>{initials}</span>
+      <div className="mt-auto border-t border-cream/15 pt-4">
+        <div className={cn('flex items-center gap-2', collapsed && 'flex-col')}>
+          <span className="grid size-9 shrink-0 place-items-center rounded-full bg-primary text-xs text-white" title={collapsed ? adminName : undefined}>{initials}</span>
           {!collapsed && (
-            <span className="min-w-0 flex-1 text-sm">
-              <b className="block truncate font-semibold text-white">{adminName}</b>
-              <small className="text-white/55">{user?.email}</small>
-            </span>
+            <div className="min-w-0 flex-1">
+              <p className="truncate text-sm font-medium text-white" title={adminName}>{adminName}</p>
+              <p className="truncate text-xs text-cream/70" title={user?.email}>{user?.email}</p>
+            </div>
           )}
-          <button type="button" onClick={handleLogout} className="rounded p-2 text-white/70 hover:bg-white/10 hover:text-white" aria-label="Keluar" title="Keluar">
+          <button
+            type="button"
+            onClick={handleLogout}
+            className={cn(
+              'grid size-9 shrink-0 place-items-center rounded-md text-cream/70 outline-none transition-colors hover:bg-white/10 hover:text-white focus-visible:ring-2 focus-visible:ring-cream',
+              collapsed ? 'group relative' : '-ml-1',
+            )}
+            aria-label="Keluar"
+            title={collapsed ? undefined : 'Keluar'}
+          >
             <Icon name="logout" size={18} />
+            {collapsed && (
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute left-full top-1/2 ml-5 -translate-y-1/2 whitespace-nowrap rounded-md bg-brown px-3 py-1.5 text-xs text-ivory opacity-0 shadow-md transition-opacity duration-150 group-hover:opacity-100 group-focus-visible:opacity-100"
+              >
+                Keluar
+              </span>
+            )}
           </button>
         </div>
       </div>
@@ -146,7 +163,7 @@ export function AdminLayout() {
         </button>
         {/* Lebar isi dibuat tetap dan dipotong saat terbuka agar teks tidak turun baris selama transisi.
             Saat tertutup tidak dipotong supaya tooltip terlihat. */}
-        <div className={cn('h-full py-7 transition-[padding] duration-200 ease-out motion-reduce:transition-none', collapsed ? 'px-3' : 'overflow-hidden px-5')}>
+        <div className={cn('h-full pb-4 pt-7 transition-[padding] duration-200 ease-out motion-reduce:transition-none', collapsed ? 'px-3' : 'overflow-hidden px-5')}>
           <div className={cn('h-full', collapsed ? 'w-12' : 'w-[200px]')}>
             <SidebarContent collapsed={collapsed} />
           </div>
