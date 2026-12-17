@@ -8,7 +8,6 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { EmptyState, ErrorState } from '@/components/feedback';
 import { AdminPageHeader } from '@/components/layout/AdminLayout';
-import { useAuth } from '@/context/AuthContext';
 import { analyticsApi, getErrorMessage } from '@/lib/api';
 import { Icon } from '@/lib/icons';
 import { INTENT_LABELS } from '@/lib/utils';
@@ -75,7 +74,6 @@ function DashboardSkeleton() {
 }
 
 export default function Dashboard() {
-  const { user } = useAuth();
   const [days, setDays] = useState('30');
   const [data, setData] = useState(null);
   const [status, setStatus] = useState('loading');
@@ -99,9 +97,14 @@ export default function Dashboard() {
   return (
     <>
       <AdminPageHeader
-        eyebrow={today}
-        title={`Halo, ${user?.name?.split(' ')[0] || 'Admin'}`}
-        description="Ringkasan stok dan pertanyaan pelanggan untuk membantu keputusan restock."
+        eyebrow={
+          <>
+            {today}
+            <span className="mt-2 block text-sm font-normal normal-case tracking-normal">Halo, Admin</span>
+          </>
+        }
+        title="Selamat datang kembali"
+        description="Ringkasan stok dan pertanyaan pelanggan untuk membantu keputusan restock"
         actions={
           <>
             <Select value={days} onValueChange={setDays}>
