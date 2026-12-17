@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Checkbox } from '@/components/ui/checkbox';
@@ -208,7 +208,11 @@ export default function Catalog() {
 
   return (
     <div className="mx-auto max-w-[1440px] px-[6vw] pb-24 pt-10 md:pt-14">
-      <p className="mb-8 text-xs text-[#9c8980]">Beranda / Koleksi{params.category && ` / ${categoryName}`}</p>
+      <p className="mb-8 text-xs text-[#9c8980]">
+        <Link to="/" className="hover:text-primary">Beranda</Link> / {params.category
+          ? <>Koleksi / <span aria-current="page">{categoryName}</span></>
+          : <span aria-current="page">Koleksi</span>}
+      </p>
       <div className="mb-8 flex flex-col justify-between gap-4 md:flex-row md:items-end">
         <div>
           <p className="eyebrow mb-3">Koleksi Halika</p>
