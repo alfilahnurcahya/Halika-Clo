@@ -16,7 +16,6 @@ export function Logo({ className, light = false }) {
 const NAV = [
   { to: '/', label: 'Beranda', end: true },
   { to: '/koleksi', label: 'Koleksi' },
-  { to: '/koleksi?sort=newest', label: 'Terbaru' },
   { to: '/tentang-kami', label: 'Tentang Kami' },
 ];
 
@@ -25,12 +24,7 @@ function Header() {
   const navigate = useNavigate();
   const location = useLocation();
 
-  const isActive = (to) => {
-    const [path, query] = to.split('?');
-    if (location.pathname !== path) return false;
-    if (query) return location.search.includes(query);
-    return !NAV.some((n) => n.to.startsWith(`${path}?`) && location.search.includes(n.to.split('?')[1]));
-  };
+  const isActive = (to) => location.pathname === to;
 
   return (
     <>
@@ -38,24 +32,27 @@ function Header() {
         Stok di website diperbarui langsung oleh toko · Tanya Halika Assistant kapan saja
       </div>
       <header className="sticky top-0 z-30 border-b border-[#ede5dc] bg-ivory/95 backdrop-blur">
-        <div className="mx-auto flex h-16 max-w-[1440px] items-center gap-6 px-[5vw] md:h-[76px]">
-          <button type="button" className="-ml-2 p-2 md:hidden" onClick={() => setOpen(true)} aria-label="Buka menu">
-            <Icon name="menu" />
-          </button>
-          <Logo />
-          <nav className="mx-auto hidden gap-8 md:flex" aria-label="Navigasi utama">
-            {NAV.map((item) => (
-              <Link
-                key={item.to}
-                to={item.to}
-                className={cn('py-1 text-sm transition-colors hover:text-primary', isActive(item.to) && 'border-b border-primary text-primary')}
-              >
-                {item.label}
-              </Link>
-            ))}
-          </nav>
-          <div className="ml-auto flex items-center gap-1 md:ml-0">
-            <button type="button" className="p-2.5 hover:text-primary" onClick={() => navigate('/koleksi?focus=search')} aria-label="Cari produk">
+        {/* Kolom kiri dan kanan sama lebar agar logo tepat di tengah */}
+        <div className="mx-auto grid h-16 max-w-[1440px] grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-4 px-[5vw] md:h-[76px] md:px-[6vw]">
+          <div className="flex items-center">
+            <button type="button" className="-ml-2 p-2 md:hidden" onClick={() => setOpen(true)} aria-label="Buka menu">
+              <Icon name="menu" />
+            </button>
+            <nav className="hidden gap-4 md:flex lg:gap-5" aria-label="Navigasi utama">
+              {NAV.map((item) => (
+                <Link
+                  key={item.to}
+                  to={item.to}
+                  className={cn('whitespace-nowrap py-2 text-xs transition-colors hover:text-primary', isActive(item.to) && 'text-primary')}
+                >
+                  <span className={cn('block py-1', isActive(item.to) && 'border-b border-primary')}>{item.label}</span>
+                </Link>
+              ))}
+            </nav>
+          </div>
+          <Logo className="lg:text-[27px]" />
+          <div className="flex items-center justify-end">
+            <button type="button" className="p-2.5 hover:text-primary md:-mr-2.5" onClick={() => navigate('/koleksi?focus=search')} aria-label="Cari produk">
               <Icon name="search" />
             </button>
           </div>
@@ -128,7 +125,6 @@ function Footer() {
           <b className="eyebrow mb-1 text-sm md:text-base">Menu</b>
           <Link to="/" className="hover:text-primary">Beranda</Link>
           <Link to="/koleksi" className="hover:text-primary">Koleksi</Link>
-          <Link to="/koleksi?sort=newest" className="hover:text-primary">Terbaru</Link>
           <Link to="/tentang-kami" className="hover:text-primary">Tentang Kami</Link>
         </div>
         <div className="flex flex-col items-start gap-2.5 text-sm">
@@ -137,7 +133,7 @@ function Footer() {
           <button type="button" onClick={() => openChat()} className="hover:text-primary">Halika Assistant</button>
         </div>
       </div>
-      <div className="mx-auto mt-12 max-w-[1440px] text-xs text-[#cfbeb1]/70">
+      <div className="mx-auto mt-12 max-w-[1440px] border-t border-cream/15 pt-6 text-center text-xs text-[#cfbeb1]/80">
         © 2026 Halika.Clo. All rights reserved.
       </div>
     </footer>

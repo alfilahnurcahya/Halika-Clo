@@ -15,7 +15,18 @@ const MENU = [
   { to: '/admin/panduan', icon: 'book', label: 'Panduan' },
 ];
 
-function SidebarContent({ onNavigate }) {
+// Pilihan buka/tutup sidebar desktop disimpan per browser; default terbuka
+const SIDEBAR_KEY = 'halika_admin_sidebar';
+
+const readCollapsed = () => {
+  try { return localStorage.getItem(SIDEBAR_KEY) === 'collapsed'; } catch { return false; }
+};
+
+const saveCollapsed = (collapsed) => {
+  try { localStorage.setItem(SIDEBAR_KEY, collapsed ? 'collapsed' : 'open'); } catch { /* storage tidak tersedia */ }
+};
+
+function SidebarContent({ onNavigate, collapsed = false }) {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
   const adminName = user?.displayName || user?.name || 'Admin';
@@ -29,10 +40,13 @@ function SidebarContent({ onNavigate }) {
 
   return (
     <div className="flex h-full flex-col">
-      <Link to="/" className="font-display text-[25px] font-semibold tracking-[-0.05em] text-white" onClick={onNavigate}>
-        halika<span className="text-[#d79a9c]">.clo</span>
+      <Link to="/" className="font-display text-[25px] font-semibold tracking-[-0.05em] text-white" onClick={onNavigate} aria-label={collapsed ? 'halika.clo' : undefined}>
+        {collapsed
+          ? <span className="block text-center">h<span className="text-[#d79a9c]">.</span></span>
+          : <>halika<span className="text-[#d79a9c]">.clo</span></>}
       </Link>
-      <small className="mb-3 mt-8 px-2.5 text-[9px] tracking-[0.16em] text-white/50">ADMIN PANEL</small>
+      {/* Saat tertutup label tetap memakai tempat agar ikon menu tidak bergeser vertikal */}
+      <small className={cn('mb-3 mt-8 px-2.5 text-[9px] tracking-[0.16em] text-white/50', collapsed && 'invisible whitespace-nowrap')}>ADMIN PANEL</small>
       <nav className="flex flex-col gap-1" aria-label="Menu admin">
         {MENU.map((m) => (
           <NavLink
@@ -43,19 +57,33 @@ function SidebarContent({ onNavigate }) {
             className={({ isActive }) => cn(
               'flex items-center gap-3 rounded-md border-l-2 border-transparent px-3 py-3 text-sm text-[#d2c4bb] transition-colors hover:bg-white/5 hover:text-white',
               isActive && 'border-[#d79a9c] bg-white/10 text-white',
+              collapsed && 'group relative min-h-11',
             )}
           >
-            <Icon name={m.icon} size={19} /> {m.label}
+            <Icon name={m.icon} size={19} />
+            {collapsed ? (
+              <>
+                <span className="sr-only">{m.label}</span>
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute left-full top-1/2 ml-4 -translate-y-1/2 whitespace-nowrap rounded-md bg-brown px-3 py-1.5 text-xs text-ivory opacity-0 shadow-md transition-opacity duration-150 group-hover:opacity-100 group-focus-visible:opacity-100"
+                >
+                  {m.label}
+                </span>
+              </>
+            ) : m.label}
           </NavLink>
         ))}
       </nav>
       <div className="mt-auto border-t border-white/10 pt-4">
-        <div className="flex items-center gap-2.5">
-          <span className="grid size-9 place-items-center rounded-full bg-primary text-xs text-white">{initials}</span>
-          <span className="min-w-0 flex-1 text-sm">
-            <b className="block truncate font-semibold text-white">{adminName}</b>
-            <small className="text-white/55">{user?.email}</small>
-          </span>
+        <div className={cn('flex items-center gap-2.5', collapsed && 'flex-col')}>
+          <span className="grid size-9 place-items-center rounded-full bg-primary text-xs text-white" title={collapsed ? adminName : undefined}>{initials}</span>
+          {!collapsed && (
+            <span className="min-w-0 flex-1 text-sm">
+              <b className="block truncate font-semibold text-white">{adminName}</b>
+              <small className="text-white/55">{user?.email}</small>
+            </span>
+          )}
           <button type="button" onClick={handleLogout} className="rounded p-2 text-white/70 hover:bg-white/10 hover:text-white" aria-label="Keluar" title="Keluar">
             <Icon name="logout" size={18} />
           </button>
@@ -68,6 +96,12 @@ function SidebarContent({ onNavigate }) {
 export function AdminLayout() {
   const { user, checking, sessionError, retrySession } = useAuth();
   const [open, setOpen] = useState(false);
+  const [collapsed, setCollapsed] = useState(readCollapsed);
+
+  const toggleSidebar = () => {
+    saveCollapsed(!collapsed);
+    setCollapsed(!collapsed);
+  };
 
   if (checking) return <PageLoader label="Memeriksa sesi login..." />;
   if (sessionError) {
@@ -93,9 +127,30 @@ export function AdminLayout() {
   if (!user) return <Login />;
 
   return (
-    <div className="min-h-screen bg-[#f6f3ef] md:grid md:grid-cols-[240px_1fr]">
-      <aside className="sticky top-0 hidden h-screen bg-brown px-5 py-7 text-[#f7efe7] md:block">
-        <SidebarContent />
+    <div
+      className={cn(
+        'min-h-screen bg-[#f6f3ef] md:grid md:transition-[grid-template-columns] md:duration-200 md:ease-out motion-reduce:transition-none',
+        collapsed ? 'md:grid-cols-[72px_1fr]' : 'md:grid-cols-[240px_1fr]',
+      )}
+    >
+      <aside id="admin-sidebar" className="sticky top-0 z-20 hidden h-screen bg-brown text-[#f7efe7] md:block">
+        <button
+          type="button"
+          onClick={toggleSidebar}
+          aria-label={collapsed ? 'Buka sidebar' : 'Tutup sidebar'}
+          aria-expanded={!collapsed}
+          aria-controls="admin-sidebar"
+          className="absolute -right-3.5 top-8 z-10 grid size-7 place-items-center rounded-full border border-border bg-ivory text-brown shadow-sm outline-none transition-colors hover:bg-accent focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+        >
+          <Icon name={collapsed ? 'arrow' : 'arrowLeft'} size={16} />
+        </button>
+        {/* Lebar isi dibuat tetap dan dipotong saat terbuka agar teks tidak turun baris selama transisi.
+            Saat tertutup tidak dipotong supaya tooltip terlihat. */}
+        <div className={cn('h-full py-7 transition-[padding] duration-200 ease-out motion-reduce:transition-none', collapsed ? 'px-3' : 'overflow-hidden px-5')}>
+          <div className={cn('h-full', collapsed ? 'w-12' : 'w-[200px]')}>
+            <SidebarContent collapsed={collapsed} />
+          </div>
+        </div>
       </aside>
 
       <div className="sticky top-0 z-30 flex items-center justify-between bg-brown px-4 py-3 text-white md:hidden">
