@@ -1,0 +1,11 @@
+rapidfuzz
+python-dotenv
+google-genai
+pandas
+openpyxl
+fastapi
+uvicorn
+joblib
+scikit-learn==1.9.1
+
+httpx

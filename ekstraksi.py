@@ -18,7 +18,7 @@ from praproses import praproses
 WARNA_UMUM = {"hitam", "putih", "abu", "merah", "biru", "hijau", "kuning", "pink", "ungu",
               "coklat", "cream", "peach", "mint", "tosca", "maroon", "orange",
               "lilac", "sage", "mocca", "dongker", "cinnamon"}
-# ejaan lain yang dipakai pelanggan (ejaan di data produk)
+# ejaan lain yang dipakai pelanggan -> ejaan di data produk
 WARNA_SINONIM = {"krem": "cream", "cokelat": "coklat", "oranye": "orange", "mocha": "mocca",
                  "toska": "tosca", "navy": "dongker"}
 # kata pelengkap di kolom warna, bukan nama warna
@@ -68,6 +68,34 @@ def nama_dasar(p):
     return p["nama"]
 
 
+def kunci_keluarga(p):
+    """Produk yang sama dengan warna berbeda (nama tanpa warna). Dipakai untuk menyusun jawaban,
+    misalnya menyebut warna lain yang masih tersedia."""
+    return (p["jenis"], nama_dasar(p))
+
+
+def kunci_induk(p):
+    """Produk induk di database untuk groups. Memakai parentId dari katalog kalau ada, kalau tidak
+    sama dengan kunci_keluarga."""
+    return p.get("induk") or kunci_keluarga(p)
+
+
+def _keluarga(grup, produk):
+    """Semua id varian dari produk induk yang sama dengan produk di grup (untuk groups)."""
+    kunci = {kunci_induk(p) for p in grup}
+    return [p["id"] for p in produk if kunci_induk(p) in kunci]
+
+
+def status_produk(e):
+    """exact (tepat satu varian), ambiguous, multiple (lebih dari satu produk), atau not_found."""
+    grup = e["grup"]
+    if not grup:
+        return "not_found"
+    if len(grup) > 1:
+        return "multiple"
+    return "exact" if len(grup[0]) == 1 else "ambiguous"
+
+
 def _skor_produk(kata, produk):
     """Produk yang namanya cocok dengan pesan, lengkap dengan skornya."""
     skor = []
@@ -83,19 +111,20 @@ def _skor_produk(kata, produk):
 
 def _pilih_varian(kandidat, dipakai, kata, warna, produk):
     """Dari kandidat dengan skor tertinggi, pilih varian yang paling sesuai dengan pesan."""
-    # pelanggan hanya menyebut jenisnya ('celananya'), untuk semua produk sejenis bakal jadi ambigu
+    # pelanggan hanya menyebut jenisnya ('celananya') -> semua produk sejenis, jadi ambigu
     if len(dipakai) == 1:
         kata_jenis = next(iter(dipakai))
         sejenis = [p for p in produk if p["jenis"].lower() == kata_jenis]
         kandidat = sejenis or kandidat
 
-    # nama produk disebut lengkap ('kemeja kotak pink') akan pilih nama terpanjang yang cocok, bukan varian lain yang hanya mengandung warna yang sama ('kemeja kotak hijau pink')
+    # nama produk disebut lengkap ('kemeja kotak pink') -> pilih nama terpanjang yang cocok,
+    # bukan varian lain yang hanya mengandung warna yang sama ('kemeja kotak hijau pink')
     penuh = [p for p in kandidat if all(_kata_cocok(t, kata) for t in p["nama"].lower().split())]
     if penuh:
         terpanjang = max(len(p["nama"].split()) for p in penuh)
         kandidat = [p for p in penuh if len(p["nama"].split()) == terpanjang]
 
-    # pilih varian yang warnanya paling banyak disebut ('pink new' jadi Pink New, bukan Pink Terang)
+    # pilih varian yang warnanya paling banyak disebut ('pink new' -> Pink New, bukan Pink Terang)
     irisan = {}
     for p in kandidat:
         kata_warna_p = {w.lower() for w in (p["warna"] or "").split()}
@@ -103,8 +132,8 @@ def _pilih_varian(kandidat, dipakai, kata, warna, produk):
     terbanyak = max(irisan.values())
     pilih = [p for p in kandidat if irisan[p["id"]] == terbanyak] if terbanyak else kandidat
 
-    # warna yang disebut gak ada di sini, tapi produk lain dengan nama serupa punya warna itu
-    # ('kemeja sailor oranye') pakai produk tersebut
+    # warna yang disebut tidak ada di sini, tapi produk lain dengan nama serupa punya warna itu
+    # ('kemeja sailor oranye') -> pakai produk tersebut
     if warna and not any(kata_warna_produk(p) & set(warna) for p in pilih):
         serupa = [p for p in produk
                   if p["jenis"] == pilih[0]["jenis"]
@@ -161,6 +190,7 @@ def ekstrak(pesan, produk):
     id_produk = grup[0][0]["id"] if len(grup) == 1 and len(grup[0]) == 1 else None
     return {"grup": grup, "id_produk": id_produk,
             "grup_produk": [[p["id"] for p in g] for g in grup],
+            "keluarga": [_keluarga(g, produk) for g in grup],
             "ukuran": ukuran, "warna": warna, "warna_tak_ada": warna_tak_ada,
             "teks": " ".join(kata), "_produk": produk}
 

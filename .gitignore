@@ -1,0 +1,15 @@
+# Environment dan rahasia
+.env
+.env.*
+
+# Cache Python
+__pycache__/
+*.py[cod]
+
+# Data hasil preprocessing
+produk_bersih.csv
+Data_Bersih_*.xlsx
+stok_menipis.csv
+
+# Hasil pengujian
+hasil_uji_ekstraksi.csv
