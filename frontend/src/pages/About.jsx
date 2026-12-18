@@ -45,13 +45,16 @@ export default function About() {
         <img src={ABOUT_IMAGE} alt="Koleksi Halika.Clo" loading="lazy" className="photo h-[420px] w-full object-cover md:h-[540px]" />
         <div>
           <p className="eyebrow mb-3">Cerita kami</p>
-          <h2 className="font-display text-3xl sm:text-[38px]">Berawal dari usaha kecil yang dekat dengan pelanggannya.</h2>
-          {/* TODO: ganti dua paragraf di bawah dengan cerita asli dari owner (cek juga kanal penjualannya) */}
+          <h2 className="font-display text-3xl sm:text-[38px]">Cerita di Balik Halika.Clo</h2>
+          {/* TODO: teks ini versi sementara sampai cerita asli dan pernyataan nilai dari owner dikonfirmasi; sinkronkan juga teks di Beranda (Home.jsx) */}
           <p className="mt-5 leading-relaxed text-[#75635a]">
-            Halika.Clo adalah usaha fashion wanita yang menjual koleksinya melalui live TikTok dan WhatsApp. Setiap produk dipilih agar nyaman dipakai dan tetap terlihat anggun untuk berbagai kesempatan.
+            Dengan misi menemani perempuan berbusana secara nyaman dan percaya diri, Halika.Clo menghadirkan koleksi yang dipilih dengan cermat agar sesuai untuk berbagai kesempatan. Setiap busana disiapkan untuk dikenakan sepanjang hari tanpa mengurangi kesan anggun.
           </p>
           <p className="mt-4 leading-relaxed text-[#75635a]">
-            Website ini kami hadirkan agar kamu bisa melihat koleksi, mengecek stok ukuran dan warna, serta bertanya kapan saja, semuanya di satu tempat.
+            Kami meyakini bahwa memilih busana seharusnya menjadi pengalaman yang menyenangkan dan memberdayakan. Pakaian yang tepat memungkinkan setiap perempuan mengekspresikan dirinya dengan leluasa.
+          </p>
+          <p className="mt-4 leading-relaxed text-[#75635a]">
+            Atas dasar itu, Halika.Clo berkomitmen menghadirkan ruang yang memudahkan pelanggan menemukan busana yang sesuai dengan kebutuhan dan kepribadiannya. Website ini memudahkan pelanggan untuk melihat koleksi, mengetahui ketersediaan stok, dan bertanya langsung kepada Halika Assistant setiap saat.
           </p>
           <div className="mt-7 flex flex-wrap gap-3">
             <Button asChild>

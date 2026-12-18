@@ -124,11 +124,14 @@ export default function Home() {
       <section className="mx-auto grid max-w-[1440px] items-center gap-10 px-[6vw] py-16 md:grid-cols-[1fr_1.1fr] md:gap-[8vw] md:py-24">
         <div className="mx-auto max-w-md py-4 text-center md:py-12">
           <h2 className="font-display text-3xl leading-tight sm:text-[38px]">
-            Halika.Clo, busana perempuan untuk setiap cerita dan langkahmu.
+            Setiap Busana, Satu Cerita
           </h2>
-          {/* TODO: sinkronkan dengan About.jsx setelah teks asli dari owner tersedia (termasuk konfirmasi kanal penjualan) */}
+          {/* TODO: teks ini versi sementara sampai cerita asli dari owner tersedia; sinkronkan dengan About.jsx */}
+          <p className="mt-4 font-display text-lg italic text-muted-foreground">
+            Busana yang baik menemani langkahmu, bukan sekadar dipakai.
+          </p>
           <p className="mt-6 leading-relaxed text-muted-foreground">
-            Halika.Clo adalah usaha fashion wanita yang menjual koleksinya melalui live TikTok dan WhatsApp. Setiap produk dipilih agar nyaman dipakai dan tetap anggun, dan lewat website ini kamu bisa melihat koleksi, mengecek stok, serta bertanya kapan saja.
+            Halika.Clo hadir untuk perempuan yang mencari busana yang nyaman dipakai sehari-hari dan tetap tampil anggun. Setiap koleksi kami pilih dengan perhatian, mulai dari kemeja, rok, celana, hingga outer.
           </p>
           <Link to="/tentang-kami" className="mt-10 inline-block border-b border-primary pb-1.5 text-sm font-semibold hover:text-primary">
             Kenali Kami Lebih Dekat
