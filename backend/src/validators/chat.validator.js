@@ -32,3 +32,44 @@ export function validateChatHistoryRequest(req, res, next) {
     return next(error);
   }
 }
+
+const MAX_MESSAGE_LENGTH = 500;
+
+export function validateSendChatMessageRequest(req, res, next) {
+  try {
+    const { sessionId } = req.params;
+
+    if (typeof sessionId !== 'string' || !UUID_PATTERN.test(sessionId)) {
+      throw new AppError('sessionId must be a valid UUID.', 400);
+    }
+
+    if (!req.body || typeof req.body !== 'object' || Array.isArray(req.body)) {
+      throw new AppError('Request body must be a JSON object.', 400);
+    }
+
+    const { message } = req.body;
+
+    if (typeof message !== 'string') {
+      throw new AppError('Message must be a string.', 400);
+    }
+
+    const normalizedMessage = message.trim();
+
+    if (!normalizedMessage) {
+      throw new AppError('Message must not be empty.', 400);
+    }
+
+    if ([...normalizedMessage].length > MAX_MESSAGE_LENGTH) {
+      throw new AppError(`Message must not exceed ${MAX_MESSAGE_LENGTH} characters.`, 400);
+    }
+
+    req.validatedChatMessage = {
+      sessionId,
+      message: normalizedMessage,
+    };
+
+    return next();
+  } catch (error) {
+    return next(error);
+  }
+}

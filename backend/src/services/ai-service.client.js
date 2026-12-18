@@ -1,7 +1,9 @@
 import { env } from '../config/env.js';
 import { AppError } from '../utils/app-error.js';
 
-const REQUEST_TIMEOUT_MS = 5_000;
+const ANALYZE_TIMEOUT_MS = 5_000;
+const ANSWER_TIMEOUT_MS = 12_000;
+const HEALTH_TIMEOUT_MS = 5_000;
 
 function getAiServiceBaseUrl() {
   if (!env.aiServiceUrl) {
@@ -15,11 +17,7 @@ function getAiServiceBaseUrl() {
     throw new AppError('AI service URL configuration is invalid.', 503);
   }
 
-  if (!['http:', 'https:'].includes(url.protocol)
-    || url.username
-    || url.password
-    || url.search
-    || url.hash) {
+  if (!['http:', 'https:'].includes(url.protocol) || url.username || url.password || url.search || url.hash) {
     throw new AppError('AI service URL configuration is invalid.', 503);
   }
 
@@ -37,13 +35,18 @@ function getApiKey() {
   if (!env.aiServiceKey) {
     throw new AppError('AI service API key is not configured.', 503);
   }
+
   return env.aiServiceKey;
 }
 
 function serializePayload(payload) {
   try {
     const serialized = JSON.stringify(payload);
-    if (serialized === undefined) throw new Error('Payload is not JSON serializable.');
+
+    if (serialized === undefined) {
+      throw new Error('Payload is not JSON serializable.');
+    }
+
     return serialized;
   } catch {
     throw new AppError('AI service request payload must be JSON serializable.', 400);
@@ -51,35 +54,50 @@ function serializePayload(payload) {
 }
 
 function responseError(status) {
-  if (status === 401) return new AppError('AI service authentication failed.', 502);
-  if (status === 422) return new AppError('AI service rejected the request payload.', 502);
-  if (status >= 500) return new AppError('AI service is temporarily unavailable.', 503);
+  if (status === 401) {
+    return new AppError('AI service authentication failed.', 502);
+  }
+
+  if (status === 422) {
+    return new AppError('AI service rejected the request payload.', 502);
+  }
+
+  if (status >= 500) {
+    return new AppError('AI service is temporarily unavailable.', 503);
+  }
+
   return new AppError('AI service request failed.', 502);
 }
 
-async function requestJson(endpoint, { method = 'GET', payload, requiresApiKey = false } = {}) {
+async function requestJson(endpoint, { method = 'GET', payload, requiresApiKey = false, timeoutMs = HEALTH_TIMEOUT_MS } = {}) {
   const url = buildEndpointUrl(endpoint);
   const headers = { Accept: 'application/json' };
-  const signal = AbortSignal.timeout(REQUEST_TIMEOUT_MS);
+  const signal = AbortSignal.timeout(timeoutMs);
+
   const options = {
     method,
     headers,
     signal,
   };
 
-  if (requiresApiKey) headers['X-API-Key'] = getApiKey();
+  if (requiresApiKey) {
+    headers['X-API-Key'] = getApiKey();
+  }
+
   if (method === 'POST') {
     headers['Content-Type'] = 'application/json';
     options.body = serializePayload(payload);
   }
 
   let response;
+
   try {
     response = await fetch(url, options);
   } catch (error) {
     if (signal.aborted || error?.name === 'TimeoutError') {
       throw new AppError('AI service request timed out.', 504);
     }
+
     throw new AppError('Could not connect to AI service.', 502);
   }
 
@@ -89,17 +107,17 @@ async function requestJson(endpoint, { method = 'GET', payload, requiresApiKey =
   }
 
   let data;
+
   try {
     data = await response.json();
   } catch (error) {
     if (signal.aborted || error?.name === 'TimeoutError') {
       throw new AppError('AI service request timed out.', 504);
     }
+
     throw new AppError('AI service returned invalid JSON.', 502);
   }
 
-  // Until the AI response contract is finalized, require only a JSON object and
-  // return it unchanged; do not interpret entities or rewrite response fields.
   if (data === null || typeof data !== 'object' || Array.isArray(data)) {
     throw new AppError('AI service response must be a JSON object.', 502);
   }
@@ -108,13 +126,25 @@ async function requestJson(endpoint, { method = 'GET', payload, requiresApiKey =
 }
 
 export function checkAiHealth() {
-  return requestJson('health');
+  return requestJson('health', {
+    timeoutMs: HEALTH_TIMEOUT_MS,
+  });
 }
 
 export function analyzeMessage(payload) {
-  return requestJson('analyze', { method: 'POST', payload, requiresApiKey: true });
+  return requestJson('analyze', {
+    method: 'POST',
+    payload,
+    requiresApiKey: true,
+    timeoutMs: ANALYZE_TIMEOUT_MS,
+  });
 }
 
 export function generateAnswer(payload) {
-  return requestJson('answer', { method: 'POST', payload, requiresApiKey: true });
+  return requestJson('answer', {
+    method: 'POST',
+    payload,
+    requiresApiKey: true,
+    timeoutMs: ANSWER_TIMEOUT_MS,
+  });
 }
