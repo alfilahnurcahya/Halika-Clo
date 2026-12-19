@@ -14,18 +14,32 @@ const WELCOME = {
   text: 'Halo, Kak! Aku Halika Assistant. Tanyakan stok, ukuran, warna, atau bahan produk — jawabanku diambil langsung dari data stok toko.',
 };
 
-function getSessionId() {
-  const KEY = 'halika_chat_session';
+const SESSION_STORAGE_KEY = 'halika_chat_session';
+const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+
+function isValidSessionId(value) {
+  return typeof value === 'string' && UUID_PATTERN.test(value);
+}
+
+function getStoredSessionId() {
   try {
-    let id = sessionStorage.getItem(KEY);
-    if (!id) {
-      const bytes = crypto.getRandomValues(new Uint8Array(12));
-      id = Array.from(bytes, (b) => b.toString(16).padStart(2, '0')).join('');
-      sessionStorage.setItem(KEY, id);
-    }
-    return id;
+    const sessionId = sessionStorage.getItem(SESSION_STORAGE_KEY);
+    if (isValidSessionId(sessionId)) return sessionId;
+    if (sessionId !== null) sessionStorage.removeItem(SESSION_STORAGE_KEY);
   } catch {
-    return `guest${Date.now()}`;
+    // Chat tetap berjalan tanpa sessionStorage; UUID akan disimpan di ref komponen.
+  }
+  return null;
+}
+
+function removeStoredSessionId(expectedSessionId) {
+  try {
+    const storedSessionId = sessionStorage.getItem(SESSION_STORAGE_KEY);
+    if (!expectedSessionId || storedSessionId === expectedSessionId) {
+      sessionStorage.removeItem(SESSION_STORAGE_KEY);
+    }
+  } catch {
+    // Storage mungkin tidak tersedia.
   }
 }
 
@@ -35,16 +49,8 @@ export const openChat = (message = '') => window.dispatchEvent(new CustomEvent('
 
 function ProductSuggestion({ product, onNavigate }) {
   return (
-    <Link
-      to={`/produk/${product.slug}`}
-      onClick={onNavigate}
-      className="flex items-center gap-3 rounded-md border bg-white p-2 transition-colors hover:border-primary"
-    >
-      {product.imageUrl ? (
-        <img src={product.imageUrl} alt="" className="photo size-12 shrink-0 object-cover" />
-      ) : (
-        <span className="size-12 shrink-0 bg-accent" />
-      )}
+    <Link to={`/produk/${product.slug}`} onClick={onNavigate} className="flex items-center gap-3 rounded-md border bg-white p-2 transition-colors hover:border-primary">
+      {product.imageUrl ? <img src={product.imageUrl} alt="" className="photo size-12 shrink-0 object-cover" /> : <span className="size-12 shrink-0 bg-accent" />}
       <span className="min-w-0 flex-1">
         <span className="block truncate text-[13px] font-semibold">{product.name}</span>
         <span className="text-xs text-muted-foreground">
@@ -76,12 +82,12 @@ function Message({ message, onRetry, onNavigate }) {
       )}
       {message.products?.length > 0 && (
         <div className="flex w-[85%] flex-col gap-2">
-          {message.products.map((p) => <ProductSuggestion key={p.id} product={p} onNavigate={onNavigate} />)}
+          {message.products.map((p) => (
+            <ProductSuggestion key={p.id} product={p} onNavigate={onNavigate} />
+          ))}
         </div>
       )}
-      {message.meta && (
-        <span className="text-[10px] text-muted-foreground">{message.meta}</span>
-      )}
+      {message.meta && <span className="text-[10px] text-muted-foreground">{message.meta}</span>}
     </div>
   );
 }
@@ -94,7 +100,57 @@ export function ChatWidget() {
   const [lastFailed, setLastFailed] = useState(null);
   const listRef = useRef(null);
   const inputRef = useRef(null);
-  const sessionId = useRef(getSessionId());
+  const sessionIdRef = useRef(null);
+  const sessionPromiseRef = useRef(null);
+
+  useEffect(() => {
+    sessionIdRef.current = getStoredSessionId();
+  }, []);
+
+  const createSession = useCallback(async () => {
+    const data = await chatApi.createSession();
+    if (!isValidSessionId(data?.sessionId)) {
+      const error = new Error('Backend mengembalikan sessionId yang bukan UUID valid.');
+      error.code = 'INVALID_CHAT_SESSION_ID';
+      throw error;
+    }
+
+    const sessionId = data.sessionId;
+    sessionIdRef.current = sessionId;
+    try {
+      sessionStorage.setItem(SESSION_STORAGE_KEY, sessionId);
+    } catch {
+      // Ref menjaga sesi tetap tersedia selama komponen masih aktif.
+    }
+    return sessionId;
+  }, []);
+
+  const ensureSessionId = useCallback(async () => {
+    if (isValidSessionId(sessionIdRef.current)) return sessionIdRef.current;
+
+    const storedSessionId = getStoredSessionId();
+    if (isValidSessionId(storedSessionId)) {
+      sessionIdRef.current = storedSessionId;
+      return storedSessionId;
+    }
+
+    if (sessionPromiseRef.current) return sessionPromiseRef.current;
+
+    const pendingSession = createSession();
+    sessionPromiseRef.current = pendingSession;
+    try {
+      return await pendingSession;
+    } finally {
+      if (sessionPromiseRef.current === pendingSession) sessionPromiseRef.current = null;
+    }
+  }, [createSession]);
+
+  const clearSessionId = useCallback((expiredSessionId) => {
+    if (!expiredSessionId || sessionIdRef.current === expiredSessionId) {
+      sessionIdRef.current = null;
+    }
+    removeStoredSessionId(expiredSessionId);
+  }, []);
 
   useEffect(() => {
     listRef.current?.scrollTo({ top: listRef.current.scrollHeight, behavior: 'smooth' });
@@ -104,34 +160,54 @@ export function ChatWidget() {
     if (open) setTimeout(() => inputRef.current?.focus(), 50);
   }, [open]);
 
-  const send = useCallback(async (raw) => {
-    const text = raw.trim();
-    if (text.length < 2 || sending) return;
+  const send = useCallback(
+    async (raw) => {
+      const text = raw.trim();
+      if (text.length < 2 || sending) return;
 
-    setMessages((prev) => [...prev.filter((m) => !m.error), { id: `u${Date.now()}`, role: 'user', text }]);
-    setInput('');
-    setSending(true);
-    setLastFailed(null);
+      setMessages((prev) => [...prev.filter((m) => !m.error), { id: `u${Date.now()}`, role: 'user', text }]);
+      setInput('');
+      setSending(true);
+      setLastFailed(null);
 
-    try {
-      const data = await chatApi.send({ message: text, sessionId: sessionId.current });
-      setMessages((prev) => [
-        ...prev,
-        {
-          id: `b${Date.now()}`,
-          role: 'bot',
-          text: data.reply,
-          products: data.products,
-          meta: data.intentSource === 'fallback' ? 'Mode cadangan: layanan AI sedang tidak tersedia' : undefined,
-        },
-      ]);
-    } catch (err) {
-      setLastFailed(text);
-      setMessages((prev) => [...prev, { id: `e${Date.now()}`, role: 'bot', error: true, text: getErrorMessage(err, 'Maaf, pesan gagal dikirim.') }]);
-    } finally {
-      setSending(false);
-    }
-  }, [sending]);
+      try {
+        let data;
+        for (let attempt = 0; attempt < 2; attempt += 1) {
+          const currentSessionId = await ensureSessionId();
+          try {
+            data = await chatApi.send({ sessionId: currentSessionId, message: text });
+            break;
+          } catch (error) {
+            if (error.response?.status === 410) {
+              clearSessionId(currentSessionId);
+              if (attempt === 0) continue;
+            }
+            throw error;
+          }
+        }
+
+        setMessages((prev) => [
+          ...prev,
+          {
+            id: `b${Date.now()}`,
+            role: 'bot',
+            text: data.reply,
+            products: data.products,
+            meta: data.intentSource === 'fallback' ? 'Mode cadangan: layanan AI sedang tidak tersedia' : undefined,
+          },
+        ]);
+      } catch (err) {
+        setLastFailed(text);
+        const errorText = err.code === 'INVALID_CHAT_SESSION_ID'
+          ? 'Sesi chat gagal dibuat. Silakan coba lagi.'
+          : getErrorMessage(err, 'Maaf, pesan gagal dikirim.');
+        setMessages((prev) => [...prev, { id: `e${Date.now()}`, role: 'bot', error: true, text: errorText }]);
+      } finally {
+        setSending(false);
+      }
+    },
+    [sending, ensureSessionId, clearSessionId],
+  );
 
   // Event global untuk membuka chat (opsional dengan pertanyaan terisi)
   useEffect(() => {
@@ -172,7 +248,9 @@ export function ChatWidget() {
         >
           <header className="flex items-center justify-between bg-brown px-4 py-3.5 text-white">
             <div className="flex items-center gap-2.5">
-              <span className="grid size-9 place-items-center rounded-full bg-white/10"><Icon name="sparkle" size={18} /></span>
+              <span className="grid size-9 place-items-center rounded-full bg-white/10">
+                <Icon name="sparkle" size={18} />
+              </span>
               <div>
                 <p className="text-sm font-semibold">Halika Assistant</p>
                 <p className="text-[11px] text-white/65">Info stok, ukuran, warna & bahan</p>
@@ -185,12 +263,7 @@ export function ChatWidget() {
 
           <div ref={listRef} className="flex flex-1 flex-col gap-4 overflow-y-auto bg-[#f8f2eb] px-4 py-5" aria-live="polite">
             {messages.map((m) => (
-              <Message
-                key={m.id}
-                message={m}
-                onRetry={m.error && lastFailed ? () => send(lastFailed) : undefined}
-                onNavigate={() => setOpen(window.innerWidth >= 768)}
-              />
+              <Message key={m.id} message={m} onRetry={m.error && lastFailed ? () => send(lastFailed) : undefined} onNavigate={() => setOpen(window.innerWidth >= 768)} />
             ))}
             {sending && (
               <div className="flex w-fit items-center gap-1 rounded-[4px_14px_14px_14px] bg-white px-4 py-3 shadow-sm" role="status" aria-label="Asisten sedang mengetik">

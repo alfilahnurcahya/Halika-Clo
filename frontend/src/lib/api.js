@@ -24,8 +24,7 @@ function indicatesInactiveAccount(data) {
   if (['ADMIN_INACTIVE', 'ACCOUNT_INACTIVE'].includes(code)) return true;
 
   const message = String(data?.message || data?.error || '');
-  return /\b(?:akun|admin)\b.{0,50}\b(?:tidak aktif|nonaktif|dinonaktifkan|inactive|disabled)\b/i.test(message)
-    || /\b(?:inactive|disabled)\b.{0,50}\b(?:account|akun|admin)\b/i.test(message);
+  return /\b(?:akun|admin)\b.{0,50}\b(?:tidak aktif|nonaktif|dinonaktifkan|inactive|disabled)\b/i.test(message) || /\b(?:inactive|disabled)\b.{0,50}\b(?:account|akun|admin)\b/i.test(message);
 }
 
 function expireSession() {
@@ -35,13 +34,25 @@ function expireSession() {
 
 export const tokenStorage = {
   get: () => {
-    try { return localStorage.getItem(TOKEN_KEY); } catch { return null; }
+    try {
+      return localStorage.getItem(TOKEN_KEY);
+    } catch {
+      return null;
+    }
   },
   set: (token) => {
-    try { localStorage.setItem(TOKEN_KEY, token); } catch { /* storage tidak tersedia */ }
+    try {
+      localStorage.setItem(TOKEN_KEY, token);
+    } catch {
+      /* storage tidak tersedia */
+    }
   },
   clear: () => {
-    try { localStorage.removeItem(TOKEN_KEY); } catch { /* storage tidak tersedia */ }
+    try {
+      localStorage.removeItem(TOKEN_KEY);
+    } catch {
+      /* storage tidak tersedia */
+    }
   },
 };
 
@@ -67,13 +78,7 @@ api.interceptors.response.use(
 
     if (status === 401 && !isLoginRequest(config)) {
       expireSession();
-    } else if (
-      status === 403
-      && !isLoginRequest(config)
-      && tokenStorage.get()
-      && requiresAdminAuth(config)
-      && indicatesInactiveAccount(error.response?.data)
-    ) {
+    } else if (status === 403 && !isLoginRequest(config) && tokenStorage.get() && requiresAdminAuth(config) && indicatesInactiveAccount(error.response?.data)) {
       expireSession();
     }
     return Promise.reject(error);
@@ -98,10 +103,11 @@ export function getFieldErrors(error) {
 export const productApi = {
   // Keep page components independent from the transport envelope while retaining
   // the pagination shape used by the catalog UI.
-  list: (params, config) => api.get('/products', { params, ...config }).then((r) => ({
-    data: r.data.data.items,
-    meta: r.data.data.pagination,
-  })),
+  list: (params, config) =>
+    api.get('/products', { params, ...config }).then((r) => ({
+      data: r.data.data.items,
+      meta: r.data.data.pagination,
+    })),
   filters: () => api.get('/products/filters').then((r) => r.data.data),
   detail: (slug) => api.get(`/products/${slug}`).then((r) => r.data.data),
   adminList: (params) => api.get('/admin/products', { params }).then((r) => r.data),
@@ -117,8 +123,15 @@ export const authApi = {
 };
 
 export const chatApi = {
+  createSession: () => api.post('/chat/sessions').then((r) => r.data.data),
+
   send: (payload) => api.post('/chat', payload).then((r) => r.data.data),
-  logs: (params) => api.get('/chat/logs', { params }).then((r) => r.data),
+
+  logs: (params) =>
+    api.get('/chat/logs', { params }).then((r) => ({
+      data: r.data.data.items,
+      meta: r.data.data.pagination,
+    })),
 };
 
 export const analyticsApi = {
