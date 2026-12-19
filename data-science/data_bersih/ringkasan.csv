@@ -1,0 +1,23 @@
+Item,Nilai,Keterangan
+Jumlah produk,63,Sumber: Produk_Bersih
+Kolom model terisi dummy,43,Perlu validasi UMKM
+Kolom motif terisi dummy,13,Sebagian diinferensikan dari nama; asumsi polos diberi tanda
+Kolom warna terisi placeholder,5,Belum ditentukan bukan warna aktual
+Kolom bahan terisi dummy,49,Asumsi bahan per jenis produk; wajib validasi
+Data produk,63,63 produk dari 68 baris data mentah (baris kembar digabung); sumber Data_Mentah_HALIKA_CLO_1.xlsx
+Data transaksi,86,86 transaksi asli dari pemilik; 1 baris tanpa nama produk belum dimasukkan dan menunggu konfirmasi pemilik
+Data atribut dummy,110,"Sel model, motif, warna, bahan yang kosong di data pemilik diisi dummy dan ditandai kolom *_dummy; rincian di Log_Pengisian_Dummy"
+Data stok,63,Tersedia pada kolom stok (qty dikurangi terjual); perlu validasi kondisi terkini dengan pemilik
+Batas minimum stok,3,Kolom batas_minimum_stok memakai asumsi tim karena belum diberikan pemilik; menentukan status Menipis
+Arti nilai_asli kosong di log,-,Nilai asli tidak tersedia atau tidak tercatat di data pemilik
+Koreksi terkonfirmasi,1,Harga P039 (Outer Abu) 120000 menjadi 130000; rincian di Koreksi_Terkonfirmasi
+Data yang belum terkonfirmasi,8,Dicatat pada baris Belum terkonfirmasi di bawah ini dan menunggu validasi pemilik
+Belum terkonfirmasi: Transaksi tanpa nama produk,Data_Penjualan urutan ke-80,"Dipakai: Dikeluarkan dari Penjualan_Bersih. jumlah 1, harga_satuan 120000, total_harga 120000. Status: Menunggu konfirmasi pemilik. Tindak lanjut: Tanyakan produk yang terjual. Jika terkonfirmasi, tambahkan sebagai transaksi lalu perbarui terjual dan stok"
+Belum terkonfirmasi: Pemetaan nama penjualan perkiraan,Data_Penjualan: Rok jadi biru,"Dipakai: Rok Polos Biru. 1 transaksi terhubung ke produk ini lewat pemetaan. Status: Perkiraan tim; belum dikonfirmasi pemilik. Tindak lanjut: Konfirmasi produk yang dimaksud. Jika berbeda, ubah pemetaan lalu hitung ulang terjual dan stok"
+Belum terkonfirmasi: Pemetaan nama penjualan perkiraan,Data_Penjualan: Kemeja pink lengan garis2,"Dipakai: Atasan Garis Pink. 1 transaksi terhubung ke produk ini lewat pemetaan. Status: Perkiraan tim; belum dikonfirmasi pemilik. Tindak lanjut: Konfirmasi produk yang dimaksud. Jika berbeda, ubah pemetaan lalu hitung ulang terjual dan stok"
+Belum terkonfirmasi: Pemetaan nama penjualan perkiraan,Data_Penjualan: Kemeja sailor maroon,"Dipakai: Kemeja Sailor Kotak Peach Maroon. 5 transaksi terhubung ke produk ini lewat pemetaan. Status: Perkiraan tim; belum dikonfirmasi pemilik. Tindak lanjut: Konfirmasi produk yang dimaksud. Jika berbeda, ubah pemetaan lalu hitung ulang terjual dan stok"
+Belum terkonfirmasi: Pemetaan nama penjualan perkiraan,Data_Penjualan: Kemeja kotak2 peach,"Dipakai: Kemeja Sailor Kotak Peach. 1 transaksi terhubung ke produk ini lewat pemetaan. Status: Perkiraan tim; belum dikonfirmasi pemilik. Tindak lanjut: Konfirmasi produk yang dimaksud. Jika berbeda, ubah pemetaan lalu hitung ulang terjual dan stok"
+Belum terkonfirmasi: Penggabungan produk beda nama,Data_Produk: Rok jadi,"Dipakai: Rok Polos Biru. qty 4, terjual 1 digabung ke produk ini karena nama aslinya tidak menyebut warna. Status: Perkiraan tim; belum dikonfirmasi pemilik. Tindak lanjut: Konfirmasi warna dan jenis rok. Jika berbeda, pisahkan menjadi produk sendiri"
+Belum terkonfirmasi: Batas minimum stok,Kolom batas_minimum_stok (semua produk),"Dipakai: 3. Menentukan produk berstatus Menipis (stok 1 sampai batas). Status: Asumsi tim; belum diberikan pemilik. Tindak lanjut: Minta batas minimum per produk dari pemilik, lalu ganti nilai di kolom ini"
+Belum terkonfirmasi: Atribut produk dummy,Sheet Log_Pengisian_Dummy,"Dipakai: 110 sel (model 43, motif 13, warna 5, bahan 49). Sel yang kosong di data pemilik diisi dummy dan ditandai di kolom *_dummy. Status: Asumsi tim; belum dikonfirmasi pemilik. Tindak lanjut: Minta pemilik melengkapi atribut asli, lalu ganti nilai dummy"
+Catatan penting,"Semua kolom *_dummy = TRUE adalah hasil pengisian, bukan data asli UMKM",Jangan gunakan sebagai fakta tanpa validasi
