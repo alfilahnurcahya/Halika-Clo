@@ -37,17 +37,15 @@ const MAX_MESSAGE_LENGTH = 500;
 
 export function validateSendChatMessageRequest(req, res, next) {
   try {
-    const { sessionId } = req.params;
-
-    if (typeof sessionId !== 'string' || !UUID_PATTERN.test(sessionId)) {
-      throw new AppError('sessionId must be a valid UUID.', 400);
-    }
-
     if (!req.body || typeof req.body !== 'object' || Array.isArray(req.body)) {
       throw new AppError('Request body must be a JSON object.', 400);
     }
 
-    const { message } = req.body;
+    const { sessionId, message } = req.body;
+
+    if (typeof sessionId !== 'string' || !UUID_PATTERN.test(sessionId)) {
+      throw new AppError('sessionId must be a valid UUID.', 400);
+    }
 
     if (typeof message !== 'string') {
       throw new AppError('Message must be a string.', 400);
@@ -66,6 +64,35 @@ export function validateSendChatMessageRequest(req, res, next) {
     req.validatedChatMessage = {
       sessionId,
       message: normalizedMessage,
+    };
+
+    return next();
+  } catch (error) {
+    return next(error);
+  }
+}
+
+export function validateAdminChatLogsRequest(req, res, next) {
+  try {
+    const intentParam = req.query.intent;
+    let intent;
+
+    if (intentParam !== undefined) {
+      if (typeof intentParam !== 'string') {
+        throw new AppError('intent must be a string.', 400);
+      }
+
+      intent = intentParam.trim();
+
+      if (!intent || intent.length > 100) {
+        throw new AppError('intent must contain 1 to 100 characters.', 400);
+      }
+    }
+
+    req.validatedAdminChatLogsQuery = {
+      page: parsePositiveInteger(req.query.page, 'page', 1),
+      limit: parsePositiveInteger(req.query.limit, 'limit', 20, MAX_LIMIT),
+      ...(intent ? { intent } : {}),
     };
 
     return next();

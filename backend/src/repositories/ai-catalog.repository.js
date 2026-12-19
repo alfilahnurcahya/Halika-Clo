@@ -48,7 +48,7 @@ export function mapAiCatalogProduct(record) {
 
 const activeProductWhere = {
   status: 'ACTIVE',
-  OR: [{ categoryId: null }, { category: { is: { isActive: true } } }],
+  category: { is: { isActive: true } },
 };
 
 const activeVariantSelect = {
