@@ -8,6 +8,8 @@ export default defineConfig({
     seed: 'node prisma/seed.js',
   },
   datasource: {
-    url: env('DATABASE_URL'),
+    // Prisma CLI menggunakan koneksi langsung untuk migration.
+    // Jika DIRECT_URL tidak tersedia, gunakan DATABASE_URL lokal.
+    url: process.env.DIRECT_URL?.trim() || env('DATABASE_URL'),
   },
 });
