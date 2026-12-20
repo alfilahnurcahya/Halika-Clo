@@ -1,0 +1,64 @@
+peringkat,nama_produk,nama_varian,jumlah_pertanyaan,data_dummy
+1,Celana Kotak,Celana Kotak Dominan Putih,4,True
+2,Celana Garis,Celana Garis Biru Putih,3,True
+2,Kemeja Kotak,Kemeja Kotak Cream Coklat,3,True
+2,Kemeja Sailor Kotak,Kemeja Sailor Kotak Hijau Pink,3,True
+2,Kemeja Vest Putih,Kemeja Vest Putih,3,True
+2,Rok Kaktus,Rok Kaktus,3,True
+7,Atasan Gradasi Pink,Atasan Gradasi Pink,2,True
+7,Atasan Kotak Pink,Atasan Kotak Pink,2,True
+7,Atasan Leopard Pink,Atasan Leopard Pink,2,True
+7,Atasan Polos Cream,Atasan Polos Cream,2,True
+7,Celana Aladin,Celana Aladin,2,True
+7,Celana Kotak,Celana Kotak Hitam Putih,2,True
+7,Kemeja Sailor Polos,Kemeja Sailor Coklat,2,True
+7,Kemeja Sailor Kotak,Kemeja Sailor Kotak Cream Coklat,2,True
+7,Kemeja Sailor Kotak,Kemeja Sailor Kotak Peach,2,True
+7,Kemeja Sailor Kotak,Kemeja Sailor Kotak Pink Hijau,2,True
+7,Sweater Tweet Kotak,Sweater Tweet Kotak,2,True
+7,Vest Garis Abu Putih,Vest Garis Abu Putih,2,True
+19,Atasan Garis Pink,Atasan Garis Pink,1,True
+19,Atasan Kembang Hijau Kuning Pink,Atasan Kembang Hijau Kuning Pink,1,True
+19,Atasan Lurik Dongker Pink Biru,Atasan Lurik Dongker Pink Biru,1,True
+19,Atasan Motif Hijau,Atasan Motif Hijau,1,True
+19,Atasan Polkadot Cream,Atasan Polkadot Cream,1,True
+19,Celana Coklat Susu,Celana Coklat Susu,1,True
+19,Celana Cutbray,Celana Cutbray,1,True
+19,Celana Garis,Celana Garis Coklat Hitam,1,True
+19,Celana Garis,Celana Garis Putih Hitam,1,True
+19,Celana Kotak,Celana Kotak Hitam Coklat,1,True
+19,Kemeja Kotak High Twist Prada,Kemeja Kotak Abu Pink,1,True
+19,Kemeja Kotak High Twist Prada,Kemeja Kotak Biru Pink,1,True
+19,Kemeja Kotak,Kemeja Kotak Cream,1,True
+19,Kemeja Kotak,Kemeja Kotak Hijau Cream,1,True
+19,Kemeja Kotak,Kemeja Kotak Hijau Pink,1,True
+19,Kemeja Kotak,Kemeja Kotak Peach,1,True
+19,Kemeja Kotak High Twist Prada,Kemeja Kotak Pink,1,True
+19,Kemeja Lurik Cream Hijau,Kemeja Lurik Cream Hijau,1,True
+19,Kemeja Motif Hitam,Kemeja Motif Hitam,1,True
+19,Kemeja Sailor Polos,Kemeja Sailor Cream,1,True
+19,Kemeja Sailor Kotak,Kemeja Sailor Kotak Biru,1,True
+19,Kemeja Sailor Kotak,Kemeja Sailor Kotak Biru Pink,1,True
+19,Kemeja Sailor Kotak,Kemeja Sailor Kotak Coklat Terang,1,True
+19,Kemeja Sailor Kotak,Kemeja Sailor Kotak Orange,1,True
+19,Kemeja Sailor Kotak,Kemeja Sailor Kotak Peach Maroon,1,True
+19,Kemeja Sailor Kotak,Kemeja Sailor Kotak Pink Soft,1,True
+19,Kemeja Sailor Kotak,Kemeja Sailor Kotak Ungu,1,True
+19,Kemeja Sailor Polos,Kemeja Sailor Pink New,1,True
+19,Kemeja Sailor Polos,Kemeja Sailor Pink Terang,1,True
+19,Kemeja Vest Hitam,Kemeja Vest Hitam,1,True
+19,Outer Abu,Outer Abu,1,True
+19,Outer Peach,Outer Peach,1,True
+19,Outer Tosca,Outer Tosca,1,True
+19,Rok Motif Cream,Rok Motif Cream,1,True
+19,Rok Motif Hitam,Rok Motif Hitam,1,True
+19,Rok Polos,Rok Polos Biru,1,True
+19,Rok Polos,Rok Polos Cinnamon,1,True
+19,Rok Polos,Rok Polos Coklat,1,True
+19,Rok Polos,Rok Polos Mint,1,True
+19,Rok Polos,Rok Polos Mocca,1,True
+19,Rok Polos,Rok Polos Peach,1,True
+19,Rok Polos,Rok Polos Pink,1,True
+19,Rok Semi Batik,Rok Semi Batik,1,True
+19,Vest Kotak Hitam Putih,Vest Kotak Hitam Putih,1,True
+19,Vest Pink Putih,Vest Pink Putih,1,True

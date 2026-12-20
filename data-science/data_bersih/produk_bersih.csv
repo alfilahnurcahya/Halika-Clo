@@ -1,0 +1,64 @@
+id_produk,nama_produk,jenis,model,motif,warna,ukuran,bahan,harga,qty,terjual,stok,batas_minimum_stok,model_dummy,motif_dummy,warna_dummy,bahan_dummy,batas_minimum_stok_dummy
+P001,Atasan Polos Cream,Atasan,Basic,Polos,Cream,All Size,Katun,100000,3,0,3,3,True,False,False,True,True
+P002,Rok Motif Cream,Rok,Basic,Motif,Cream,All Size,Katun,100000,3,0,3,3,True,False,False,True,True
+P003,Atasan Garis Pink,Atasan,Basic,Garis,Pink,All Size,Katun,100000,4,1,3,3,True,False,False,False,True
+P004,Celana Kotak Dominan Putih,Celana,Basic,Kotak,Dominan Putih,All Size,Twill,100000,2,1,1,3,True,False,False,True,True
+P005,Celana Kotak Hitam Putih,Celana,Basic,Kotak,Hitam Putih,All Size,Twill,100000,4,2,2,3,True,False,False,True,True
+P006,Kemeja Motif Hitam,Kemeja,Basic,Motif,Hitam,All Size,Toyobo,120000,6,5,1,3,True,False,False,False,True
+P007,Rok Semi Batik,Rok,Basic,Semi Batik,Belum ditentukan,All Size,Katun,120000,2,1,1,3,True,False,True,True,True
+P008,Kemeja Kotak Cream,Kemeja,Basic,Kotak,Cream,All Size,Katun,120000,6,6,0,3,True,False,False,True,True
+P009,Atasan Kotak Pink,Atasan,Basic,Kotak,Pink,All Size,Katun,120000,3,0,3,3,True,False,False,True,True
+P010,Celana Aladin,Celana,Aladin,Polos,Belum ditentukan,All Size,Twill,90000,2,2,0,3,False,True,True,True,True
+P011,Celana Kotak Hitam Coklat,Celana,Basic,Kotak,Hitam Coklat,All Size,Twill,100000,2,2,0,3,True,False,False,True,True
+P012,Kemeja Lurik Cream Hijau,Kemeja,Basic,Lurik,Cream Hijau,All Size,Katun,120000,5,2,3,3,True,False,False,True,True
+P013,Atasan Polkadot Cream,Atasan,Basic,Polkadot,Cream,All Size,Katun,120000,2,1,1,3,True,False,False,True,True
+P014,Kemeja Sailor Kotak Orange,Kemeja,Sailor,Kotak,Orange,All Size,Katun,120000,5,4,1,3,False,False,False,True,True
+P015,Kemeja Sailor Coklat,Kemeja,Sailor,Polos,Coklat,All Size,Katun,120000,3,3,0,3,False,True,False,True,True
+P016,Kemeja Sailor Cream,Kemeja,Sailor,Polos,Cream,All Size,Katun,120000,3,0,3,3,False,True,False,True,True
+P017,Kemeja Sailor Pink Terang,Kemeja,Sailor,Polos,Pink Terang,All Size,Katun,120000,4,4,0,3,False,True,False,True,True
+P018,Rok Kaktus,Rok,Basic,Kaktus,Belum ditentukan,All Size,Katun,100000,4,0,4,3,True,False,True,True,True
+P019,Rok Polos Biru,Rok,Basic,Polos,Biru,All Size,Katun,100000,5,2,3,3,True,False,False,True,True
+P020,Rok Polos Pink,Rok,Basic,Polos,Pink,All Size,Katun,100000,1,1,0,3,True,False,False,True,True
+P021,Rok Polos Coklat,Rok,Basic,Polos,Coklat,All Size,Katun,100000,1,1,0,3,True,False,False,True,True
+P022,Rok Motif Hitam,Rok,Basic,Motif,Hitam,All Size,Katun,100000,2,2,0,3,True,False,False,True,True
+P023,Rok Polos Peach,Rok,Basic,Polos,Peach,All Size,Katun,100000,1,1,0,3,True,False,False,True,True
+P024,Rok Polos Mint,Rok,Basic,Polos,Mint,All Size,Katun,100000,1,0,1,3,True,False,False,True,True
+P025,Rok Polos Mocca,Rok,Basic,Polos,Mocca,All Size,Katun,100000,1,1,0,3,True,False,False,True,True
+P026,Rok Polos Cinnamon,Rok,Basic,Polos,Cinnamon,All Size,Katun,100000,1,0,1,3,True,False,False,True,True
+P027,Kemeja Sailor Kotak Coklat Terang,Kemeja,Sailor,Kotak,Coklat Terang,All Size,Katun,120000,7,7,0,3,False,False,False,True,True
+P028,Kemeja Sailor Kotak Pink Soft,Kemeja,Sailor,Kotak,Pink Soft,All Size,Katun,120000,5,5,0,3,False,False,False,True,True
+P029,Kemeja Sailor Kotak Biru,Kemeja,Sailor,Kotak,Biru,All Size,Katun,120000,3,3,0,3,False,False,False,True,True
+P030,Vest Pink Putih,Vest,Vest,Polos,Pink Putih,All Size,Brukat,150000,3,0,3,3,True,True,False,False,True
+P031,Atasan Kembang Hijau Kuning Pink,Atasan,Basic,Kembang,Hijau Kuning Pink,All Size,Katun,120000,3,3,0,3,True,False,False,True,True
+P032,Vest Garis Abu Putih,Vest,Vest,Garis,Abu Putih,All Size,Katun,130000,4,4,0,3,True,False,False,True,True
+P033,Kemeja Vest Putih,Kemeja,Vest,Polos,Putih,All Size,Katun,120000,3,0,3,3,False,True,False,False,True
+P034,Celana Coklat Susu,Celana,Basic,Polos,Coklat Susu,All Size,Twill,100000,3,0,3,3,True,True,False,True,True
+P035,Vest Kotak Hitam Putih,Vest,Vest,Kotak,Hitam Putih,All Size,Katun,130000,4,0,4,3,True,False,False,True,True
+P036,Atasan Leopard Pink,Atasan,Basic,Leopard,Pink,All Size,Katun,120000,2,1,1,3,True,False,False,True,True
+P037,Kemeja Vest Hitam,Kemeja,Vest,Polos,Hitam,All Size,Toyobo,120000,4,0,4,3,False,True,False,False,True
+P038,Atasan Lurik Dongker Pink Biru,Atasan,Basic,Lurik,Dongker Pink Biru,All Size,Katun,120000,2,0,2,3,True,False,False,True,True
+P039,Outer Abu,Outer,Basic,Polos,Abu,All Size,Cringcle,130000,3,0,3,3,True,True,False,False,True
+P040,Outer Peach,Outer,Basic,Polos,Peach,All Size,Cringcle,130000,3,0,3,3,True,True,False,False,True
+P041,Outer Tosca,Outer,Basic,Polos,Tosca,All Size,Cringcle,130000,2,0,2,3,True,True,False,False,True
+P042,Atasan Motif Hijau,Atasan,Basic,Motif,Hijau,All Size,Monalisa Wollfish,120000,4,0,4,3,True,False,False,False,True
+P043,Atasan Gradasi Pink,Atasan,Basic,Gradasi,Pink,All Size,Armani Silf Ombre,120000,4,0,4,3,True,False,False,False,True
+P044,Kemeja Kotak Pink,Kemeja,Basic,Kotak,Pink,All Size,High Twist Prada,120000,7,0,7,3,True,False,False,False,True
+P045,Kemeja Kotak Biru Pink,Kemeja,Basic,Kotak,Biru Pink,All Size,High Twist Prada,120000,9,5,4,3,True,False,False,False,True
+P046,Kemeja Kotak Abu Pink,Kemeja,Basic,Kotak,Abu Pink,All Size,High Twist Prada,120000,8,8,0,3,True,False,False,False,True
+P047,Kemeja Kotak Hijau Pink,Kemeja,Basic,Kotak,Hijau Pink,All Size,Katun,120000,5,0,5,3,True,False,False,True,True
+P048,Kemeja Kotak Hijau Cream,Kemeja,Basic,Kotak,Hijau Cream,All Size,Katun,120000,6,0,6,3,True,False,False,True,True
+P049,Kemeja Kotak Cream Coklat,Kemeja,Basic,Kotak,Cream Coklat,All Size,Katun,120000,5,0,5,3,True,False,False,True,True
+P050,Kemeja Kotak Peach,Kemeja,Basic,Kotak,Peach,All Size,Katun,120000,5,0,5,3,True,False,False,True,True
+P051,Celana Garis Putih Hitam,Celana,Basic,Garis,Putih Hitam,All Size,Twill,120000,6,0,6,3,True,False,False,True,True
+P052,Celana Garis Biru Putih,Celana,Basic,Garis,Biru Putih,All Size,Twill,120000,6,0,6,3,True,False,False,True,True
+P053,Celana Garis Coklat Hitam,Celana,Basic,Garis,Coklat Hitam,All Size,Twill,120000,6,0,6,3,True,False,False,True,True
+P054,Sweater Tweet Kotak,Sweater,Tweet,Kotak,Belum ditentukan,All Size,Tweet,150000,6,0,6,3,False,False,True,False,True
+P055,Kemeja Sailor Kotak Peach Maroon,Kemeja,Sailor,Kotak,Peach Maroon,All Size,Katun,120000,5,5,0,3,False,False,False,True,True
+P056,Kemeja Sailor Kotak Cream Coklat,Kemeja,Sailor,Kotak,Cream Coklat,All Size,Katun,120000,7,0,7,3,False,False,False,True,True
+P057,Kemeja Sailor Kotak Biru Pink,Kemeja,Sailor,Kotak,Biru Pink,All Size,Katun,120000,6,2,4,3,False,False,False,True,True
+P058,Kemeja Sailor Kotak Peach,Kemeja,Sailor,Kotak,Peach,All Size,Katun,120000,13,1,12,3,False,False,False,True,True
+P059,Kemeja Sailor Kotak Hijau Pink,Kemeja,Sailor,Kotak,Hijau Pink,All Size,Katun,120000,7,0,7,3,False,False,False,True,True
+P060,Kemeja Sailor Kotak Pink Hijau,Kemeja,Sailor,Kotak,Pink Hijau,All Size,Katun,120000,5,1,4,3,False,False,False,True,True
+P061,Kemeja Sailor Kotak Ungu,Kemeja,Sailor,Kotak,Ungu,All Size,Katun,120000,7,0,7,3,False,False,False,True,True
+P062,Celana Cutbray,Celana,Cutbray,Polos,Belum ditentukan,All Size,Twill,100000,4,1,3,3,False,True,True,True,True
+P063,Kemeja Sailor Pink New,Kemeja,Sailor,Polos,Pink New,All Size,Katun,120000,8,6,2,3,False,True,False,True,True

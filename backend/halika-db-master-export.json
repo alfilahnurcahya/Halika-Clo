@@ -1,0 +1,1268 @@
+[
+  {
+    "id": "5d60f955-f544-4528-9198-00b3e75d5dc6",
+    "name": "Atasan Garis Pink",
+    "category": "Atasan",
+    "model": null,
+    "motif": "Garis",
+    "material": "Katun",
+    "modelIsDummy": false,
+    "motifIsDummy": false,
+    "materialIsDummy": false,
+    "basePrice": "100000",
+    "status": "DRAFT",
+    "variants": [
+      {
+        "sourceId": "P003",
+        "sku": "HAL-P003",
+        "size": "All Size",
+        "color": "Pink",
+        "colorIsDummy": false,
+        "priceOverride": null,
+        "openingStock": 4,
+        "soldQuantity": 1,
+        "stockQuantity": 3,
+        "imageUrl": null
+      }
+    ]
+  },
+  {
+    "id": "a320ae69-adb1-4227-9846-cb37e74cd64b",
+    "name": "Atasan Gradasi Pink",
+    "category": "Atasan",
+    "model": null,
+    "motif": "Gradasi",
+    "material": "Armani Silf Ombre",
+    "modelIsDummy": false,
+    "motifIsDummy": false,
+    "materialIsDummy": false,
+    "basePrice": "120000",
+    "status": "DRAFT",
+    "variants": [
+      {
+        "sourceId": "P043",
+        "sku": "HAL-P043",
+        "size": "All Size",
+        "color": "Pink",
+        "colorIsDummy": false,
+        "priceOverride": null,
+        "openingStock": 4,
+        "soldQuantity": 0,
+        "stockQuantity": 4,
+        "imageUrl": null
+      }
+    ]
+  },
+  {
+    "id": "e8dd5f79-7a23-46d5-b723-c20582be4bf7",
+    "name": "Atasan Kembang Hijau Kuning Pink",
+    "category": "Atasan",
+    "model": null,
+    "motif": "Kembang",
+    "material": null,
+    "modelIsDummy": false,
+    "motifIsDummy": false,
+    "materialIsDummy": false,
+    "basePrice": "120000",
+    "status": "DRAFT",
+    "variants": [
+      {
+        "sourceId": "P031",
+        "sku": "HAL-P031",
+        "size": "All Size",
+        "color": "Hijau Kuning Pink",
+        "colorIsDummy": false,
+        "priceOverride": null,
+        "openingStock": 3,
+        "soldQuantity": 3,
+        "stockQuantity": 0,
+        "imageUrl": null
+      }
+    ]
+  },
+  {
+    "id": "6654d536-1904-488d-b038-bb1815c28bb9",
+    "name": "Atasan Kotak Pink",
+    "category": "Atasan",
+    "model": null,
+    "motif": "Kotak",
+    "material": null,
+    "modelIsDummy": false,
+    "motifIsDummy": false,
+    "materialIsDummy": false,
+    "basePrice": "120000",
+    "status": "DRAFT",
+    "variants": [
+      {
+        "sourceId": "P009",
+        "sku": "HAL-P009",
+        "size": "All Size",
+        "color": "Pink",
+        "colorIsDummy": false,
+        "priceOverride": null,
+        "openingStock": 3,
+        "soldQuantity": 0,
+        "stockQuantity": 3,
+        "imageUrl": null
+      }
+    ]
+  },
+  {
+    "id": "9761d7fc-c1cc-4a1b-ae61-14cb504d403e",
+    "name": "Atasan Leopard Pink",
+    "category": "Atasan",
+    "model": null,
+    "motif": "Leopard",
+    "material": null,
+    "modelIsDummy": false,
+    "motifIsDummy": false,
+    "materialIsDummy": false,
+    "basePrice": "120000",
+    "status": "DRAFT",
+    "variants": [
+      {
+        "sourceId": "P036",
+        "sku": "HAL-P036",
+        "size": "All Size",
+        "color": "Pink",
+        "colorIsDummy": false,
+        "priceOverride": null,
+        "openingStock": 2,
+        "soldQuantity": 1,
+        "stockQuantity": 1,
+        "imageUrl": null
+      }
+    ]
+  },
+  {
+    "id": "02522abe-34a2-4fbf-9910-7cea807f5fe3",
+    "name": "Atasan Lurik Dongker Pink Biru",
+    "category": "Atasan",
+    "model": null,
+    "motif": "Lurik",
+    "material": null,
+    "modelIsDummy": false,
+    "motifIsDummy": false,
+    "materialIsDummy": false,
+    "basePrice": "120000",
+    "status": "DRAFT",
+    "variants": [
+      {
+        "sourceId": "P038",
+        "sku": "HAL-P038",
+        "size": "All Size",
+        "color": "Dongker Pink Biru",
+        "colorIsDummy": false,
+        "priceOverride": null,
+        "openingStock": 2,
+        "soldQuantity": 0,
+        "stockQuantity": 2,
+        "imageUrl": null
+      }
+    ]
+  },
+  {
+    "id": "6c725833-9ccb-410a-903e-b0e6cd413f93",
+    "name": "Atasan Motif Hijau",
+    "category": "Atasan",
+    "model": null,
+    "motif": "Motif",
+    "material": "Monalisa Wollfish",
+    "modelIsDummy": false,
+    "motifIsDummy": false,
+    "materialIsDummy": false,
+    "basePrice": "120000",
+    "status": "DRAFT",
+    "variants": [
+      {
+        "sourceId": "P042",
+        "sku": "HAL-P042",
+        "size": "All Size",
+        "color": "Hijau",
+        "colorIsDummy": false,
+        "priceOverride": null,
+        "openingStock": 4,
+        "soldQuantity": 0,
+        "stockQuantity": 4,
+        "imageUrl": null
+      }
+    ]
+  },
+  {
+    "id": "ae3190c9-e33a-4ddf-80a0-6e0d4c7464e0",
+    "name": "Atasan Polkadot Cream",
+    "category": "Atasan",
+    "model": null,
+    "motif": "Polkadot",
+    "material": null,
+    "modelIsDummy": false,
+    "motifIsDummy": false,
+    "materialIsDummy": false,
+    "basePrice": "120000",
+    "status": "DRAFT",
+    "variants": [
+      {
+        "sourceId": "P013",
+        "sku": "HAL-P013",
+        "size": "All Size",
+        "color": "Cream",
+        "colorIsDummy": false,
+        "priceOverride": null,
+        "openingStock": 2,
+        "soldQuantity": 1,
+        "stockQuantity": 1,
+        "imageUrl": null
+      }
+    ]
+  },
+  {
+    "id": "f677c4bc-cef2-44e3-b44d-c2da8008fa05",
+    "name": "Atasan Polos Cream",
+    "category": "Atasan",
+    "model": null,
+    "motif": "Polos",
+    "material": null,
+    "modelIsDummy": false,
+    "motifIsDummy": false,
+    "materialIsDummy": false,
+    "basePrice": "100000",
+    "status": "DRAFT",
+    "variants": [
+      {
+        "sourceId": "P001",
+        "sku": "HAL-P001",
+        "size": "All Size",
+        "color": "Cream",
+        "colorIsDummy": false,
+        "priceOverride": null,
+        "openingStock": 3,
+        "soldQuantity": 0,
+        "stockQuantity": 3,
+        "imageUrl": null
+      }
+    ]
+  },
+  {
+    "id": "211afc97-ff02-4359-9e13-f65e076037d1",
+    "name": "Celana Aladin",
+    "category": "Celana",
+    "model": "Aladin",
+    "motif": null,
+    "material": null,
+    "modelIsDummy": false,
+    "motifIsDummy": false,
+    "materialIsDummy": false,
+    "basePrice": "90000",
+    "status": "DRAFT",
+    "variants": [
+      {
+        "sourceId": "P010",
+        "sku": "HAL-P010",
+        "size": "All Size",
+        "color": null,
+        "colorIsDummy": false,
+        "priceOverride": null,
+        "openingStock": 2,
+        "soldQuantity": 2,
+        "stockQuantity": 0,
+        "imageUrl": null
+      }
+    ]
+  },
+  {
+    "id": "df50480d-47d1-4321-8663-cd749a460c33",
+    "name": "Celana Coklat Susu",
+    "category": "Celana",
+    "model": null,
+    "motif": null,
+    "material": null,
+    "modelIsDummy": false,
+    "motifIsDummy": false,
+    "materialIsDummy": false,
+    "basePrice": "100000",
+    "status": "DRAFT",
+    "variants": [
+      {
+        "sourceId": "P034",
+        "sku": "HAL-P034",
+        "size": "All Size",
+        "color": "Coklat Susu",
+        "colorIsDummy": false,
+        "priceOverride": null,
+        "openingStock": 3,
+        "soldQuantity": 0,
+        "stockQuantity": 3,
+        "imageUrl": null
+      }
+    ]
+  },
+  {
+    "id": "4e5c007b-48f1-407a-909c-d05be4fcf8bf",
+    "name": "Celana Cutbray",
+    "category": "Celana",
+    "model": "Cutbray",
+    "motif": null,
+    "material": null,
+    "modelIsDummy": false,
+    "motifIsDummy": false,
+    "materialIsDummy": false,
+    "basePrice": "100000",
+    "status": "DRAFT",
+    "variants": [
+      {
+        "sourceId": "P062",
+        "sku": "HAL-P062",
+        "size": "All Size",
+        "color": null,
+        "colorIsDummy": false,
+        "priceOverride": null,
+        "openingStock": 4,
+        "soldQuantity": 1,
+        "stockQuantity": 3,
+        "imageUrl": null
+      }
+    ]
+  },
+  {
+    "id": "4f7b6fcd-ef8e-4dc8-a879-801572f8566c",
+    "name": "Celana Garis",
+    "category": "Celana",
+    "model": null,
+    "motif": "Garis",
+    "material": null,
+    "modelIsDummy": false,
+    "motifIsDummy": false,
+    "materialIsDummy": false,
+    "basePrice": "120000",
+    "status": "DRAFT",
+    "variants": [
+      {
+        "sourceId": "P051",
+        "sku": "HAL-P051",
+        "size": "All Size",
+        "color": "Putih Hitam",
+        "colorIsDummy": false,
+        "priceOverride": null,
+        "openingStock": 6,
+        "soldQuantity": 0,
+        "stockQuantity": 6,
+        "imageUrl": null
+      },
+      {
+        "sourceId": "P052",
+        "sku": "HAL-P052",
+        "size": "All Size",
+        "color": "Biru Putih",
+        "colorIsDummy": false,
+        "priceOverride": null,
+        "openingStock": 6,
+        "soldQuantity": 0,
+        "stockQuantity": 6,
+        "imageUrl": null
+      },
+      {
+        "sourceId": "P053",
+        "sku": "HAL-P053",
+        "size": "All Size",
+        "color": "Coklat Hitam",
+        "colorIsDummy": false,
+        "priceOverride": null,
+        "openingStock": 6,
+        "soldQuantity": 0,
+        "stockQuantity": 6,
+        "imageUrl": null
+      }
+    ]
+  },
+  {
+    "id": "7fbc9401-c764-40b4-8896-5e2a9b72f2fb",
+    "name": "Celana Kotak",
+    "category": "Celana",
+    "model": null,
+    "motif": "Kotak",
+    "material": null,
+    "modelIsDummy": false,
+    "motifIsDummy": false,
+    "materialIsDummy": false,
+    "basePrice": "100000",
+    "status": "DRAFT",
+    "variants": [
+      {
+        "sourceId": "P004",
+        "sku": "HAL-P004",
+        "size": "All Size",
+        "color": "Dominan Putih",
+        "colorIsDummy": false,
+        "priceOverride": null,
+        "openingStock": 2,
+        "soldQuantity": 1,
+        "stockQuantity": 1,
+        "imageUrl": null
+      },
+      {
+        "sourceId": "P005",
+        "sku": "HAL-P005",
+        "size": "All Size",
+        "color": "Hitam Putih",
+        "colorIsDummy": false,
+        "priceOverride": null,
+        "openingStock": 4,
+        "soldQuantity": 2,
+        "stockQuantity": 2,
+        "imageUrl": null
+      },
+      {
+        "sourceId": "P011",
+        "sku": "HAL-P011",
+        "size": "All Size",
+        "color": "Hitam Coklat",
+        "colorIsDummy": false,
+        "priceOverride": null,
+        "openingStock": 2,
+        "soldQuantity": 2,
+        "stockQuantity": 0,
+        "imageUrl": null
+      }
+    ]
+  },
+  {
+    "id": "5409d1e3-62aa-40fa-b8d1-b32bbe011a86",
+    "name": "Kemeja Kotak",
+    "category": "Kemeja",
+    "model": null,
+    "motif": "Kotak",
+    "material": null,
+    "modelIsDummy": false,
+    "motifIsDummy": false,
+    "materialIsDummy": false,
+    "basePrice": "120000",
+    "status": "DRAFT",
+    "variants": [
+      {
+        "sourceId": "P008",
+        "sku": "HAL-P008",
+        "size": "All Size",
+        "color": "Cream",
+        "colorIsDummy": false,
+        "priceOverride": null,
+        "openingStock": 6,
+        "soldQuantity": 6,
+        "stockQuantity": 0,
+        "imageUrl": null
+      },
+      {
+        "sourceId": "P047",
+        "sku": "HAL-P047",
+        "size": "All Size",
+        "color": "Hijau Pink",
+        "colorIsDummy": false,
+        "priceOverride": null,
+        "openingStock": 5,
+        "soldQuantity": 0,
+        "stockQuantity": 5,
+        "imageUrl": null
+      },
+      {
+        "sourceId": "P048",
+        "sku": "HAL-P048",
+        "size": "All Size",
+        "color": "Hijau Cream",
+        "colorIsDummy": false,
+        "priceOverride": null,
+        "openingStock": 6,
+        "soldQuantity": 0,
+        "stockQuantity": 6,
+        "imageUrl": null
+      },
+      {
+        "sourceId": "P049",
+        "sku": "HAL-P049",
+        "size": "All Size",
+        "color": "Cream Coklat",
+        "colorIsDummy": false,
+        "priceOverride": null,
+        "openingStock": 5,
+        "soldQuantity": 0,
+        "stockQuantity": 5,
+        "imageUrl": null
+      },
+      {
+        "sourceId": "P050",
+        "sku": "HAL-P050",
+        "size": "All Size",
+        "color": "Peach",
+        "colorIsDummy": false,
+        "priceOverride": null,
+        "openingStock": 5,
+        "soldQuantity": 0,
+        "stockQuantity": 5,
+        "imageUrl": null
+      }
+    ]
+  },
+  {
+    "id": "098ff230-90ee-47ef-819d-ec485722d58f",
+    "name": "Kemeja Kotak High Twist Prada",
+    "category": "Kemeja",
+    "model": null,
+    "motif": "Kotak",
+    "material": "High Twist Prada",
+    "modelIsDummy": false,
+    "motifIsDummy": false,
+    "materialIsDummy": false,
+    "basePrice": "120000",
+    "status": "DRAFT",
+    "variants": [
+      {
+        "sourceId": "P044",
+        "sku": "HAL-P044",
+        "size": "All Size",
+        "color": "Pink",
+        "colorIsDummy": false,
+        "priceOverride": null,
+        "openingStock": 7,
+        "soldQuantity": 0,
+        "stockQuantity": 7,
+        "imageUrl": null
+      },
+      {
+        "sourceId": "P045",
+        "sku": "HAL-P045",
+        "size": "All Size",
+        "color": "Biru Pink",
+        "colorIsDummy": false,
+        "priceOverride": null,
+        "openingStock": 9,
+        "soldQuantity": 5,
+        "stockQuantity": 4,
+        "imageUrl": null
+      },
+      {
+        "sourceId": "P046",
+        "sku": "HAL-P046",
+        "size": "All Size",
+        "color": "Abu Pink",
+        "colorIsDummy": false,
+        "priceOverride": null,
+        "openingStock": 8,
+        "soldQuantity": 8,
+        "stockQuantity": 0,
+        "imageUrl": null
+      }
+    ]
+  },
+  {
+    "id": "ac18c8f8-2a6c-4c10-ad13-924e27319b30",
+    "name": "Kemeja Lurik Cream Hijau",
+    "category": "Kemeja",
+    "model": null,
+    "motif": "Lurik",
+    "material": null,
+    "modelIsDummy": false,
+    "motifIsDummy": false,
+    "materialIsDummy": false,
+    "basePrice": "120000",
+    "status": "DRAFT",
+    "variants": [
+      {
+        "sourceId": "P012",
+        "sku": "HAL-P012",
+        "size": "All Size",
+        "color": "Cream Hijau",
+        "colorIsDummy": false,
+        "priceOverride": null,
+        "openingStock": 5,
+        "soldQuantity": 2,
+        "stockQuantity": 3,
+        "imageUrl": null
+      }
+    ]
+  },
+  {
+    "id": "f718d1ca-f0e9-4225-8f4b-179d822b49e6",
+    "name": "Kemeja Motif Hitam",
+    "category": "Kemeja",
+    "model": null,
+    "motif": "Motif",
+    "material": "Toyobo",
+    "modelIsDummy": false,
+    "motifIsDummy": false,
+    "materialIsDummy": false,
+    "basePrice": "120000",
+    "status": "DRAFT",
+    "variants": [
+      {
+        "sourceId": "P006",
+        "sku": "HAL-P006",
+        "size": "All Size",
+        "color": "Hitam",
+        "colorIsDummy": false,
+        "priceOverride": null,
+        "openingStock": 6,
+        "soldQuantity": 5,
+        "stockQuantity": 1,
+        "imageUrl": null
+      }
+    ]
+  },
+  {
+    "id": "8f78c6a6-993c-4444-9df3-78c0ef9537e9",
+    "name": "Kemeja Sailor Kotak",
+    "category": "Kemeja",
+    "model": "Sailor",
+    "motif": "Kotak",
+    "material": null,
+    "modelIsDummy": false,
+    "motifIsDummy": false,
+    "materialIsDummy": false,
+    "basePrice": "120000",
+    "status": "DRAFT",
+    "variants": [
+      {
+        "sourceId": "P014",
+        "sku": "HAL-P014",
+        "size": "All Size",
+        "color": "Orange",
+        "colorIsDummy": false,
+        "priceOverride": null,
+        "openingStock": 5,
+        "soldQuantity": 4,
+        "stockQuantity": 1,
+        "imageUrl": null
+      },
+      {
+        "sourceId": "P027",
+        "sku": "HAL-P027",
+        "size": "All Size",
+        "color": "Coklat Terang",
+        "colorIsDummy": false,
+        "priceOverride": null,
+        "openingStock": 7,
+        "soldQuantity": 7,
+        "stockQuantity": 0,
+        "imageUrl": null
+      },
+      {
+        "sourceId": "P028",
+        "sku": "HAL-P028",
+        "size": "All Size",
+        "color": "Pink Soft",
+        "colorIsDummy": false,
+        "priceOverride": null,
+        "openingStock": 5,
+        "soldQuantity": 5,
+        "stockQuantity": 0,
+        "imageUrl": null
+      },
+      {
+        "sourceId": "P029",
+        "sku": "HAL-P029",
+        "size": "All Size",
+        "color": "Biru",
+        "colorIsDummy": false,
+        "priceOverride": null,
+        "openingStock": 3,
+        "soldQuantity": 3,
+        "stockQuantity": 0,
+        "imageUrl": null
+      },
+      {
+        "sourceId": "P055",
+        "sku": "HAL-P055",
+        "size": "All Size",
+        "color": "Peach Maroon",
+        "colorIsDummy": false,
+        "priceOverride": null,
+        "openingStock": 5,
+        "soldQuantity": 5,
+        "stockQuantity": 0,
+        "imageUrl": null
+      },
+      {
+        "sourceId": "P056",
+        "sku": "HAL-P056",
+        "size": "All Size",
+        "color": "Cream Coklat",
+        "colorIsDummy": false,
+        "priceOverride": null,
+        "openingStock": 7,
+        "soldQuantity": 0,
+        "stockQuantity": 7,
+        "imageUrl": null
+      },
+      {
+        "sourceId": "P057",
+        "sku": "HAL-P057",
+        "size": "All Size",
+        "color": "Biru Pink",
+        "colorIsDummy": false,
+        "priceOverride": null,
+        "openingStock": 6,
+        "soldQuantity": 2,
+        "stockQuantity": 4,
+        "imageUrl": null
+      },
+      {
+        "sourceId": "P058",
+        "sku": "HAL-P058",
+        "size": "All Size",
+        "color": "Peach",
+        "colorIsDummy": false,
+        "priceOverride": null,
+        "openingStock": 13,
+        "soldQuantity": 1,
+        "stockQuantity": 12,
+        "imageUrl": null
+      },
+      {
+        "sourceId": "P059",
+        "sku": "HAL-P059",
+        "size": "All Size",
+        "color": "Hijau Pink",
+        "colorIsDummy": false,
+        "priceOverride": null,
+        "openingStock": 7,
+        "soldQuantity": 0,
+        "stockQuantity": 7,
+        "imageUrl": null
+      },
+      {
+        "sourceId": "P060",
+        "sku": "HAL-P060",
+        "size": "All Size",
+        "color": "Pink Hijau",
+        "colorIsDummy": false,
+        "priceOverride": null,
+        "openingStock": 5,
+        "soldQuantity": 1,
+        "stockQuantity": 4,
+        "imageUrl": null
+      },
+      {
+        "sourceId": "P061",
+        "sku": "HAL-P061",
+        "size": "All Size",
+        "color": "Ungu",
+        "colorIsDummy": false,
+        "priceOverride": null,
+        "openingStock": 7,
+        "soldQuantity": 0,
+        "stockQuantity": 7,
+        "imageUrl": null
+      }
+    ]
+  },
+  {
+    "id": "6f48aebf-79be-4fbc-b2cd-e6fc101bac76",
+    "name": "Kemeja Sailor Polos",
+    "category": "Kemeja",
+    "model": "Sailor",
+    "motif": null,
+    "material": null,
+    "modelIsDummy": false,
+    "motifIsDummy": false,
+    "materialIsDummy": false,
+    "basePrice": "120000",
+    "status": "DRAFT",
+    "variants": [
+      {
+        "sourceId": "P015",
+        "sku": "HAL-P015",
+        "size": "All Size",
+        "color": "Coklat",
+        "colorIsDummy": false,
+        "priceOverride": null,
+        "openingStock": 3,
+        "soldQuantity": 3,
+        "stockQuantity": 0,
+        "imageUrl": null
+      },
+      {
+        "sourceId": "P016",
+        "sku": "HAL-P016",
+        "size": "All Size",
+        "color": "Cream",
+        "colorIsDummy": false,
+        "priceOverride": null,
+        "openingStock": 3,
+        "soldQuantity": 0,
+        "stockQuantity": 3,
+        "imageUrl": null
+      },
+      {
+        "sourceId": "P017",
+        "sku": "HAL-P017",
+        "size": "All Size",
+        "color": "Pink Terang",
+        "colorIsDummy": false,
+        "priceOverride": null,
+        "openingStock": 4,
+        "soldQuantity": 4,
+        "stockQuantity": 0,
+        "imageUrl": null
+      },
+      {
+        "sourceId": "P063",
+        "sku": "HAL-P063",
+        "size": "All Size",
+        "color": "Pink New",
+        "colorIsDummy": false,
+        "priceOverride": null,
+        "openingStock": 8,
+        "soldQuantity": 6,
+        "stockQuantity": 2,
+        "imageUrl": null
+      }
+    ]
+  },
+  {
+    "id": "611bdf03-2d74-4cf7-80fa-4a3d973a0f37",
+    "name": "Kemeja Vest Hitam",
+    "category": "Kemeja",
+    "model": "Vest",
+    "motif": null,
+    "material": "Toyobo",
+    "modelIsDummy": false,
+    "motifIsDummy": false,
+    "materialIsDummy": false,
+    "basePrice": "120000",
+    "status": "DRAFT",
+    "variants": [
+      {
+        "sourceId": "P037",
+        "sku": "HAL-P037",
+        "size": "All Size",
+        "color": "Hitam",
+        "colorIsDummy": false,
+        "priceOverride": null,
+        "openingStock": 4,
+        "soldQuantity": 0,
+        "stockQuantity": 4,
+        "imageUrl": null
+      }
+    ]
+  },
+  {
+    "id": "dcbbd839-c703-4613-be7a-2a5c06948982",
+    "name": "Kemeja Vest Putih",
+    "category": "Kemeja",
+    "model": "Vest",
+    "motif": null,
+    "material": "Katun",
+    "modelIsDummy": false,
+    "motifIsDummy": false,
+    "materialIsDummy": false,
+    "basePrice": "120000",
+    "status": "DRAFT",
+    "variants": [
+      {
+        "sourceId": "P033",
+        "sku": "HAL-P033",
+        "size": "All Size",
+        "color": "Putih",
+        "colorIsDummy": false,
+        "priceOverride": null,
+        "openingStock": 3,
+        "soldQuantity": 0,
+        "stockQuantity": 3,
+        "imageUrl": null
+      }
+    ]
+  },
+  {
+    "id": "5241f422-39fc-43ef-9677-35aea4ae7266",
+    "name": "Outer Abu",
+    "category": "Outer",
+    "model": null,
+    "motif": null,
+    "material": "Cringcle",
+    "modelIsDummy": false,
+    "motifIsDummy": false,
+    "materialIsDummy": false,
+    "basePrice": "120000",
+    "status": "DRAFT",
+    "variants": [
+      {
+        "sourceId": "P039",
+        "sku": "HAL-P039",
+        "size": "All Size",
+        "color": "Abu",
+        "colorIsDummy": false,
+        "priceOverride": null,
+        "openingStock": 3,
+        "soldQuantity": 0,
+        "stockQuantity": 3,
+        "imageUrl": null
+      }
+    ]
+  },
+  {
+    "id": "bcf3ddf4-3887-4966-afe4-1ff8467c1a20",
+    "name": "Outer Peach",
+    "category": "Outer",
+    "model": null,
+    "motif": null,
+    "material": "Cringcle",
+    "modelIsDummy": false,
+    "motifIsDummy": false,
+    "materialIsDummy": false,
+    "basePrice": "130000",
+    "status": "DRAFT",
+    "variants": [
+      {
+        "sourceId": "P040",
+        "sku": "HAL-P040",
+        "size": "All Size",
+        "color": "Peach",
+        "colorIsDummy": false,
+        "priceOverride": null,
+        "openingStock": 3,
+        "soldQuantity": 0,
+        "stockQuantity": 3,
+        "imageUrl": null
+      }
+    ]
+  },
+  {
+    "id": "cabc80e4-cb51-4251-a8d6-f6e2da6c3041",
+    "name": "Outer Tosca",
+    "category": "Outer",
+    "model": null,
+    "motif": null,
+    "material": "Cringcle",
+    "modelIsDummy": false,
+    "motifIsDummy": false,
+    "materialIsDummy": false,
+    "basePrice": "130000",
+    "status": "DRAFT",
+    "variants": [
+      {
+        "sourceId": "P041",
+        "sku": "HAL-P041",
+        "size": "All Size",
+        "color": "Tosca",
+        "colorIsDummy": false,
+        "priceOverride": null,
+        "openingStock": 2,
+        "soldQuantity": 0,
+        "stockQuantity": 2,
+        "imageUrl": null
+      }
+    ]
+  },
+  {
+    "id": "5c5b5d96-fd7f-4b16-99ba-833b66b7a195",
+    "name": "Rok Kaktus",
+    "category": "Rok",
+    "model": null,
+    "motif": "Kaktus",
+    "material": null,
+    "modelIsDummy": false,
+    "motifIsDummy": false,
+    "materialIsDummy": false,
+    "basePrice": "100000",
+    "status": "DRAFT",
+    "variants": [
+      {
+        "sourceId": "P018",
+        "sku": "HAL-P018",
+        "size": "All Size",
+        "color": null,
+        "colorIsDummy": false,
+        "priceOverride": null,
+        "openingStock": 4,
+        "soldQuantity": 0,
+        "stockQuantity": 4,
+        "imageUrl": null
+      }
+    ]
+  },
+  {
+    "id": "5372a9e5-7b60-4617-94eb-6ed799db6bdf",
+    "name": "Rok Motif Cream",
+    "category": "Rok",
+    "model": null,
+    "motif": "Motif",
+    "material": null,
+    "modelIsDummy": false,
+    "motifIsDummy": false,
+    "materialIsDummy": false,
+    "basePrice": "100000",
+    "status": "DRAFT",
+    "variants": [
+      {
+        "sourceId": "P002",
+        "sku": "HAL-P002",
+        "size": "All Size",
+        "color": "Cream",
+        "colorIsDummy": false,
+        "priceOverride": null,
+        "openingStock": 3,
+        "soldQuantity": 0,
+        "stockQuantity": 3,
+        "imageUrl": null
+      }
+    ]
+  },
+  {
+    "id": "f78e1ce1-81c1-4fa4-a96d-65c93663bf95",
+    "name": "Rok Motif Hitam",
+    "category": "Rok",
+    "model": null,
+    "motif": "Motif",
+    "material": null,
+    "modelIsDummy": false,
+    "motifIsDummy": false,
+    "materialIsDummy": false,
+    "basePrice": "100000",
+    "status": "DRAFT",
+    "variants": [
+      {
+        "sourceId": "P022",
+        "sku": "HAL-P022",
+        "size": "All Size",
+        "color": "Hitam",
+        "colorIsDummy": false,
+        "priceOverride": null,
+        "openingStock": 2,
+        "soldQuantity": 2,
+        "stockQuantity": 0,
+        "imageUrl": null
+      }
+    ]
+  },
+  {
+    "id": "a83162d4-766f-42a7-b8d4-9163609afe4f",
+    "name": "Rok Polos",
+    "category": "Rok",
+    "model": null,
+    "motif": "Polos",
+    "material": null,
+    "modelIsDummy": false,
+    "motifIsDummy": false,
+    "materialIsDummy": false,
+    "basePrice": "100000",
+    "status": "DRAFT",
+    "variants": [
+      {
+        "sourceId": "P019",
+        "sku": "HAL-P019",
+        "size": "All Size",
+        "color": "Biru",
+        "colorIsDummy": false,
+        "priceOverride": null,
+        "openingStock": 5,
+        "soldQuantity": 2,
+        "stockQuantity": 3,
+        "imageUrl": null
+      },
+      {
+        "sourceId": "P020",
+        "sku": "HAL-P020",
+        "size": "All Size",
+        "color": "Pink",
+        "colorIsDummy": false,
+        "priceOverride": null,
+        "openingStock": 1,
+        "soldQuantity": 1,
+        "stockQuantity": 0,
+        "imageUrl": null
+      },
+      {
+        "sourceId": "P021",
+        "sku": "HAL-P021",
+        "size": "All Size",
+        "color": "Coklat",
+        "colorIsDummy": false,
+        "priceOverride": null,
+        "openingStock": 1,
+        "soldQuantity": 1,
+        "stockQuantity": 0,
+        "imageUrl": null
+      },
+      {
+        "sourceId": "P023",
+        "sku": "HAL-P023",
+        "size": "All Size",
+        "color": "Peach",
+        "colorIsDummy": false,
+        "priceOverride": null,
+        "openingStock": 1,
+        "soldQuantity": 1,
+        "stockQuantity": 0,
+        "imageUrl": null
+      },
+      {
+        "sourceId": "P024",
+        "sku": "HAL-P024",
+        "size": "All Size",
+        "color": "Mint",
+        "colorIsDummy": false,
+        "priceOverride": null,
+        "openingStock": 1,
+        "soldQuantity": 0,
+        "stockQuantity": 1,
+        "imageUrl": null
+      },
+      {
+        "sourceId": "P025",
+        "sku": "HAL-P025",
+        "size": "All Size",
+        "color": "Mocca",
+        "colorIsDummy": false,
+        "priceOverride": null,
+        "openingStock": 1,
+        "soldQuantity": 1,
+        "stockQuantity": 0,
+        "imageUrl": null
+      },
+      {
+        "sourceId": "P026",
+        "sku": "HAL-P026",
+        "size": "All Size",
+        "color": "Cinnamon",
+        "colorIsDummy": false,
+        "priceOverride": null,
+        "openingStock": 1,
+        "soldQuantity": 0,
+        "stockQuantity": 1,
+        "imageUrl": null
+      }
+    ]
+  },
+  {
+    "id": "ce7562ca-8cfd-43df-b27c-6fa42c168410",
+    "name": "Rok Semi Batik",
+    "category": "Rok",
+    "model": null,
+    "motif": "Semi Batik",
+    "material": null,
+    "modelIsDummy": false,
+    "motifIsDummy": false,
+    "materialIsDummy": false,
+    "basePrice": "120000",
+    "status": "DRAFT",
+    "variants": [
+      {
+        "sourceId": "P007",
+        "sku": "HAL-P007",
+        "size": "All Size",
+        "color": null,
+        "colorIsDummy": false,
+        "priceOverride": null,
+        "openingStock": 2,
+        "soldQuantity": 1,
+        "stockQuantity": 1,
+        "imageUrl": null
+      }
+    ]
+  },
+  {
+    "id": "d4290b6a-177b-41cb-aa4d-97c10ae2d9af",
+    "name": "Sweater Tweet Kotak",
+    "category": "Sweater",
+    "model": "Tweet",
+    "motif": "Kotak",
+    "material": "Tweet",
+    "modelIsDummy": false,
+    "motifIsDummy": false,
+    "materialIsDummy": false,
+    "basePrice": "150000",
+    "status": "DRAFT",
+    "variants": [
+      {
+        "sourceId": "P054",
+        "sku": "HAL-P054",
+        "size": "All Size",
+        "color": null,
+        "colorIsDummy": false,
+        "priceOverride": null,
+        "openingStock": 6,
+        "soldQuantity": 0,
+        "stockQuantity": 6,
+        "imageUrl": null
+      }
+    ]
+  },
+  {
+    "id": "f2ca2e33-e156-4033-b38c-b5a695f69fab",
+    "name": "Vest Garis Abu Putih",
+    "category": "Vest",
+    "model": null,
+    "motif": "Garis",
+    "material": null,
+    "modelIsDummy": false,
+    "motifIsDummy": false,
+    "materialIsDummy": false,
+    "basePrice": "130000",
+    "status": "DRAFT",
+    "variants": [
+      {
+        "sourceId": "P032",
+        "sku": "HAL-P032",
+        "size": "All Size",
+        "color": "Abu Putih",
+        "colorIsDummy": false,
+        "priceOverride": null,
+        "openingStock": 4,
+        "soldQuantity": 4,
+        "stockQuantity": 0,
+        "imageUrl": null
+      }
+    ]
+  },
+  {
+    "id": "d93bb9be-0f69-4448-bba5-2f904541e162",
+    "name": "Vest Kotak Hitam Putih",
+    "category": "Vest",
+    "model": null,
+    "motif": "Kotak",
+    "material": null,
+    "modelIsDummy": false,
+    "motifIsDummy": false,
+    "materialIsDummy": false,
+    "basePrice": "130000",
+    "status": "DRAFT",
+    "variants": [
+      {
+        "sourceId": "P035",
+        "sku": "HAL-P035",
+        "size": "All Size",
+        "color": "Hitam Putih",
+        "colorIsDummy": false,
+        "priceOverride": null,
+        "openingStock": 4,
+        "soldQuantity": 0,
+        "stockQuantity": 4,
+        "imageUrl": null
+      }
+    ]
+  },
+  {
+    "id": "e01ef36b-2471-44a1-aea9-5677bc787469",
+    "name": "Vest Pink Putih",
+    "category": "Vest",
+    "model": null,
+    "motif": null,
+    "material": "Brukat",
+    "modelIsDummy": false,
+    "motifIsDummy": false,
+    "materialIsDummy": false,
+    "basePrice": "150000",
+    "status": "DRAFT",
+    "variants": [
+      {
+        "sourceId": "P030",
+        "sku": "HAL-P030",
+        "size": "All Size",
+        "color": "Pink Putih",
+        "colorIsDummy": false,
+        "priceOverride": null,
+        "openingStock": 3,
+        "soldQuantity": 0,
+        "stockQuantity": 3,
+        "imageUrl": null
+      }
+    ]
+  }
+]
