@@ -1,174 +1,128 @@
-# Halika.Clo — Platform E-Commerce dengan Chatbot dan Dashboard Restock
+# Halika.clo Gen AI (Model Intent Chatbot)
 
-> Capstone Project Asah 2026 led by Dicoding supported by GoTo · Tim **A26-CS057** · UMKM: **Halika.Clo** (fashion wanita)
+# Ringkasan Permasalahan
 
-Website responsif untuk Halika.Clo yang menyatukan **katalog produk dengan stok terpusat**, **halaman admin** untuk owner/co-owner, **chatbot** yang menjawab pertanyaan stok/ukuran/warna/bahan dari data stok asli, dan **dashboard restock** (produk paling sering ditanyakan dan stok menipis).
+Stok dicatat manual, pertanyaan pelanggan dibalas manual dan telat. Tujuan model ini dibuat untuk menebak intent atau maksud dari pelanggan.
 
-Hasil capstone adalah **prototype (MVP)** untuk demonstrasi dan validasi, belum untuk operasional penuh.
+# Pengguna
 
-| Tautan                       | Alamat                                                                                      |
-| ---------------------------- | ------------------------------------------------------------------------------------------- |
-| 🌐 Website                   | https://halika-clo-frontend.onrender.com/                                                       |
-| 🔌 API backend               | https://halika-clo-backend.onrender.com//api/v1/health                                          |
-| 📘 Dokumentasi backend       | [backend/README.md](backend/README.md)                                                      |
-| 🤖 API model intent          | [ISI TIM GEN AI: tautan layanan model]                                                      |
-| 📦 File model (Google Drive) | [ISI TIM GEN AI: tautan Drive] (akses lihat dan unduh untuk capstone@student.devacademy.id) |
-| 📊 Dokumentasi data | [data-science/README.md](data-science/README.md) |
+Pelanggan Halika.Clo dan owner
 
+# Sebelum ada solusi
 
-Akun admin demo **tidak ditulis di sini**. Akses diberikan kepada asesor melalui kanal terbatas.
+pencatatan manual melalui excel dan data tidak konsisten. Lalu saat live chat customers bertanya stok, ukuran, dan warna/bahan pemilik harus membalas satu per satu yang dimana hal ini menyebabkan pelanggan menunggu lama dan ada kemungkinan pelanggan tidak jadi membeli.
 
----
+# Sumber
 
-## 1. Masalah dan peran solusi
+Dataset yang dikumpulkan oleh tim DS, scikit-learn, pandas, joblib, FastAPI dan LLM (nama belom dimasukkin angel).
 
-- Stok dicatat manual di Google Sheets dan Excel yang sulit disamakan → **stok terpusat** di database PostgreSQL, dikelola dari halaman admin.
-- Pertanyaan pelanggan (ukuran, warna, bahan, ketersediaan) dibalas manual oleh owner dan sering terlambat saat live TikTok → **chatbot** menjawab dari data stok terbaru dan menolak pertanyaan di luar konteks toko.
-- Owner sulit melihat produk yang perlu di-restock → **dashboard** menampilkan analisis dari riwayat pertanyaan dan data stok.
+# Halika-Clo
 
-Pengguna sasaran: calon pelanggan (mencari dan memilih produk) serta owner dan co-owner sebagai admin.
+Chatbot difokuskan pada pertanyaan stok, ukuran, dan warna/bahan. Pertanyaan di luar itu, termasuk harga, sengaja diklasifikasikan sebagai luar_konteks
 
-> Catatan: Project Plan menuliskan MySQL, tetapi tim memakai **PostgreSQL** pada implementasi akhir.
+Ambang dipilih dari data uji yang sama dengan yang menilai model
 
-## 2. Arsitektur (decoupled)
+Kalimat "celana cutbray" berada tepat di batas 0.35
 
-```
-┌────────────────────┐   Axios (REST)   ┌──────────────────────┐   HTTP   ┌──────────────────────────┐
-│ frontend/          │ ───────────────▶ │ Backend (Express)    │ ───────▶ │ Layanan model (FastAPI)  │
-│ React + Vite       │                  │ /api/v1              │          │ tim Gen AI               │
-│ Tailwind + shadcn  │ ◀─────────────── │ PostgreSQL           │ ◀─────── │                          │
-└────────────────────┘                  └──────────────────────┘          └──────────────────────────┘
-```
+Akurasi 0.821 dan F1 macro 0.821 itu dua metrik berbeda yang kebetulan nilainya sama
 
-Frontend **tidak memanggil layanan model secara langsung**. Hanya backend yang berkomunikasi dengan layanan model, sehingga URL dan kunci akses tetap berada di sisi server.
+# 5a. preprocessing
 
-Kontrak antara backend dan layanan model:
-1. Endpoint: alamat API yang disediakan AI, misalnya /analyze dan /answer.
-2. HTTP Method: jenis permintaan, seperti GET atau POST.
-3. Request: format data yang dikirim Backend ke AI, misalnya pesan pengguna dan informasi konteks.
-4. Response: format hasil yang dikembalikan AI, misalnya intent, tingkat kepercayaan, hasil ekstraksi produk, dan jawaban.
-5. Autentikasi: mekanisme pengamanan komunikasi menggunakan API Key melalui header X-API-Key.
+Pertama, proses mengubah huruf besar menjadi huruf kecil. Alasannya, komputer menganggap "Stok" dan "stok" sebagai dua kata berbeda. walaupun maksudnya sama.
 
-### Alur chatbot
+Proses kedua penghapusan tanda baca. Tanpa langkah ini, "ada?" dan "ada" dianggap dua kata berbeda, sehingga model harus belajar dua kali untuk hal yang sama.
 
-Alur chatbot dimulai dengan validasi pesan pengguna oleh backend, kemudian sistem menyiapkan konteks informasi produk, varian, ukuran, warna, dan stok dari database PostgreSQL. Backend telah menyiapkan mekanisme komunikasi dengan layanan AI untuk analisis intent dan penyusunan jawaban. Jika layanan AI tidak tersedia, sistem memberikan respons fallback. Pesan pengguna dan respons chatbot, termasuk fallback, disimpan sebagai riwayat percakapan yang dapat dipantau admin.
+Lalu, Ketiga, teks diubah menjadi angka dengan TF-IDF, karena model tidak bisa membaca kata secara langsung. TF-IDF memberi bobot lebih besar pada kata yang membedakan satu intent dari intent lain (misalnya "ukuran" atau "warna"), dan bobot lebih kecil pada kata yang muncul di hampir semua kalimat.
 
-## 3. Teknologi
+Contoh: "Blouse ini ada ukuran M, kak?" menjadi "blouse ini ada ukuran m kak"
 
-| Bagian       | Teknologi                                                                                               |
-| ------------ | ------------------------------------------------------------------------------------------------------- |
-| Frontend     | React 19, Vite (module bundler), Tailwind CSS, shadcn/ui + Radix UI, React Router, Axios                |
-| Backend      | Node.js 22+, Express 4, Prisma ORM 7 (adapter PostgreSQL), autentikasi JWT dengan peran Owner dan Admin |
-| Database     | PostgreSQL                                                                                              |
-| Model intent |                                                     |
+# 5b. tabel
 
-### Checklist teknis
+Data: 237 kalimat (181 latih + 56 uji), 4 label.
 
-Rincian status dan bukti per item ada pada **Project Brief, bagian 4**. Ringkasan dari sisi Full-stack:
+| Label             | Latih   | Uji    |
+| ----------------- | ------- | ------ |
+| luar_konteks      | 58      | 20     |
+| tanya_stok        | 41      | 12     |
+| tanya_ukuran      | 38      | 12     |
+| tanya_warna_bahan | 44      | 12     |
+| **Total**         | **181** | **56** |
 
-**Main Quest Full-stack:** satu masalah UMKM yang jelas · minimal 2 fitur utama · respons sesuai input pengguna · umpan balik atas aksi · panduan penggunaan (bagian 6 di bawah) · dapat dibuka di browser dan ponsel tanpa menjalankan kode lokal.
+| Model               | F1 macro (data uji, 56) | Benar | F1 macro CV 5-fold (181 latih) |
+| ------------------- | ----------------------- | ----- | ------------------------------ |
+| Logistic Regression | 0.821                   | 46/56 | 0.773 ± 0.075                  |
+| Naive Bayes         | 0.788                   | 44/56 | 0.816 ± 0.073                  |
 
-**Side Quest Full-stack yang dikerjakan:** arsitektur decoupled via Axios · Vite · Tailwind CSS dengan shadcn/ui dan Radix UI · RESTful API Express dengan prefix `/api/v1` · penyimpanan persisten PostgreSQL (Prisma) · [ISI ALFILAH: validasi skema dan riwayat inferensi Gen AI, hanya jika memang sudah ada].
+# 5c. Alasan terpilih logreg
 
-### Keputusan desain UI
+Di data uji LogReg unggul, di CV Naive Bayes unggul. Selisih lebih kecil dari sebaran, jadi KEDUANYA SERI.
+LogReg dipilih karena probabilitasnya lebih cocok untuk menentukan ambang confidence (alasan praktis, bukan bukti Naive Bayes jelek).
 
-Palet **ivory–cream–cokelat–rose** dipilih agar sesuai dengan citra butik busana perempuan yang hangat dan elegan. **Playfair Display** dipakai untuk judul agar terasa seperti butik, dan **DM Sans** untuk teks agar mudah dibaca di layar ponsel. Halaman keranjang, checkout, dan akun customer tidak dibangun karena pembayaran di luar cakupan proyek; pemesanan diarahkan ke **WhatsApp**.
+### 5d. Hasil akhir
 
-## 4. Struktur repository
+Rapor per label, Logistic Regression (data uji):
+
+| Label             | Precision | Recall | F1   | Jumlah |
+| ----------------- | --------- | ------ | ---- | ------ |
+| luar_konteks      | 0.89      | 0.80   | 0.84 | 20     |
+| tanya_stok        | 0.67      | 0.83   | 0.74 | 12     |
+| tanya_ukuran      | 0.91      | 0.83   | 0.87 | 12     |
+| tanya_warna_bahan | 0.83      | 0.83   | 0.83 | 12     |
+
+Confusion matrix Logistic Regression (baris = label asli, kolom = tebakan):
 
 ```
-frontend/
-└── src/
-    ├── components/ui/    komponen shadcn (Radix UI)
-    ├── components/       layout, chat, admin, katalog
-    ├── pages/            Home, Catalog, ProductDetail, About, admin/*
-    ├── lib/api.js        instance Axios dan wrapper endpoint
-    └── context/          AuthContext (login admin)
-backend/
-├── prisma/               schema dan migration PostgreSQL
-├── scripts/              bootstrap Owner dan pengaturan peran admin
-├── src/                  server, routes, controllers, services, repositories, validators
-├── tests/
-└── README.md             dokumentasi backend (instalasi, environment, migration, API)
+                    luar_k  stok  ukuran  warna
+luar_konteks          16     4      0       0
+tanya_stok             0    10      1       1
+tanya_ukuran           1     0     10       1
+tanya_warna_bahan      1     1      0      10
 ```
 
+10 kalimat salah:
+Harga kemeja sailor kotak berapa kak? luar_konteks -> tanya_stok 0.38
+Vest ini panjangnya sampai mana? tanya_ukuran -> luar_konteks 0.38
+Rok polos ada yang warna hijau? tanya_warna_bahan -> tanya_stok 0.37
+Ini ngepas banget apa longgar kak tanya_ukuran -> tanya_warna_bahan 0.31
+kosong ga nih? tanya_stok -> tanya_ukuran 0.29
+outer abu aman ga min tanya_stok -> tanya_warna_bahan 0.32
+lurik hijau kusutan ga min tanya_warna_bahan -> luar_konteks 0.29
+celana cutbray berapaan sih luar_konteks -> tanya_stok 0.35
+kemeja lurik cream hijau berapa rb kak luar_konteks -> tanya_stok 0.43
+rok kaktus brp luar_konteks -> tanya_stok 0.39
 
-## 5. Menjalankan secara lokal
+## 5e. Ambang confidence
 
-Prasyarat: Node.js 22+ (backend) dan PostgreSQL.
+Data uji: 56 kalimat. Model: Logistic Regression (C=1.0 default, max_iter=1000).
 
-**Backend:** langkah lengkap (environment, migration, pembuatan akun Owner, dan menjalankan server) ada di [`backend/README.md`](backend/README.md). Ringkasnya: instal dependency dengan `npm ci`, buat Prisma Client dengan `npm run prisma:generate`, terapkan migration, buat akun Owner dengan `node scripts/create-admin.js`, lalu `npm start`. Server berjalan di port **5000** (`http://localhost:5000/api/v1/health`). Variabel `CORS_ORIGINS` di backend harus memuat alamat frontend, misalnya `http://localhost:5173`. [CEK ALFILAH: pastikan langkah migration dan data awal produk sudah tepat.]
+| Ambang | Dijawab | Akurasi yang dijawab |
+| ------ | ------- | -------------------- |
+| 0.30   | 95%     | 85%                  |
+| 0.35   | 89%     | 90%                  |
+| 0.40   | 61%     | 97%                  |
+| 0.45   | 46%     | 100%                 |
+| 0.50   | 36%     | 100%                 |
+| 0.55   | 27%     | 100%                 |
 
-**Frontend** (terminal baru):
+Ambang final: 0.35.
 
-```bash
-cd frontend
-copy .env.example .env      # Windows. macOS/Linux: cp .env.example .env
-npm install
-npm run dev                 # http://localhost:5173
-```
+Alasan: dari 0.30 ke 0.35, 3 kalimat tambahan ditolak dan semuanya memang
+salah tebak. Dari 0.35 ke 0.40, 16 kalimat tambahan ditolak, tetapi hanya 4
+yang salah tebak dan 12 sebenarnya benar. Pada 0.35, chatbot bertanya balik
+untuk 6 kalimat, 5 di antaranya memang salah tebak. Pada 0.40, chatbot
+bertanya balik untuk sekitar 4 dari 10 kalimat, padahal tujuan project adalah
+mengurangi pelanggan yang menunggu lama.
 
-Isi `frontend/.env` (jangan di-commit, berisi nilai milik tim):
+# 6 LLM (bagian angel)
 
-```
-VITE_API_BASE_URL=http://localhost:5000/api/v1
-VITE_WHATSAPP_NUMBER=         # format 62xxxxxxxxxxx, tanpa tanda +
-VITE_TIKTOK_URL=
-```
+# 7. Keterbatasan:
 
-Nilai `VITE_*` terbaca hanya saat Vite dijalankan, jadi restart `npm run dev` setelah mengubah `.env`. Nilai ini ikut tertanam di hasil build, sehingga **jangan memasukkan kunci rahasia**.
-
-### Model intent
-
-[ISI TIM GEN AI: cara mengunduh dan menjalankan model.]
-
-### Data
-Data bersih produk dan penjualan ada di `data-science/data_bersih/` (`produk_bersih.csv`, `penjualan_bersih.csv`). Proses pengolahan lengkap ada di `data-science/notebook/Notebook_Halika_Clo.ipynb`.
-
-Data awal untuk database ada di `backend/prisma/seed-data/halika-clo-seed-data.json` dan dimuat oleh `backend/prisma/seed.js`. Seed ini hanya untuk development, jangan dijalankan pada database production.
-
-## 6. Panduan penggunaan
-
-### Untuk pelanggan
-
-1. Buka website: [tautan]. Bisa dari komputer maupun ponsel.
-2. **Melihat produk:** buka menu **Koleksi**. Gunakan kotak pencarian, kategori, dan filter untuk mempersempit pilihan. 
-3. **Melihat detail:** klik produk. Pilih **warna** dan **ukuran**; ketersediaan stok tampil di bawahnya. 
-4. **Bertanya ke chatbot:** klik tombol **Tanya Halika**, lalu tulis pertanyaan, misalnya *"Apakah ukuran M untuk blus linen warna putih masih tersedia?"*. Chatbot menjawab berdasarkan stok terbaru. Pertanyaan di luar topik toko akan ditolak dengan sopan. 
-5. **Memesan:** klik **Pesan via WhatsApp**. Pesan berisi nama produk, warna, dan ukuran akan terisi otomatis, dan pembayaran dilakukan melalui WhatsApp bersama penjual. 
-
-### Untuk admin (owner dan co-owner)
-1. Buka `https://halika-clo-frontend.onrender.com/admin`, lalu login dengan akun admin. (Akun diminta melalui kanal terbatas.) 
-2. **Mengelola produk dan stok:** [ISI sesuai menu admin yang ada]. Setelah disimpan, muncul pesan berhasil dan stok yang tampil di katalog serta jawaban chatbot ikut berubah. 
-3. **Membaca dashboard:** [ISI sesuai tampilan]. Dashboard menunjukkan produk yang paling sering ditanyakan dan produk dengan stok menipis.
-
-### Arti pesan yang mungkin muncul
-| Pesan | Artinya | Yang dilakukan |
-|---|---|---|
-| Data gagal dimuat | Website tidak berhasil menghubungi server | Muat ulang halaman beberapa saat lagi; jika berulang, hubungi pengelola. |
-| Email atau password salah | Email atau password yang diisi tidak cocok | Periksa tulisannya lalu coba lagi. Jika lupa, minta bantuan pengelola. |
-| Selamat datang, [nama admin] | Login berhasil | Lanjutkan ke Dashboard. |
-| Produk berhasil ditambahkan | Produk baru sudah tersimpan | Cek produknya di daftar "Produk & Stok" dan di katalog toko. |
-
-## 7. Pengujian
-
-Pengujian dilakukan secara manual pada aplikasi yang sudah online. Skenario, hasil, dan bukti pengujian dirangkum pada Project Brief, bagian 5 (Ringkasan Pengujian dan Evaluasi).
-
-## 8. Sumber data dan aset
-
-* Data pembukuan produk dan penjualan berasal dari pemilik Halika.Clo dengan izin pemilik (`Data_Mentah_HALIKA_CLO.xlsx`), lalu diolah menjadi 63 produk dan 86 transaksi bersih.
-* Sebagian atribut produk (model, motif, warna, bahan; 110 sel) diisi data dummy dan ditandai pada kolom `*_dummy`. Batas minimum stok 3 adalah asumsi tim.
-* Riwayat pertanyaan pelanggan (100 baris) adalah data dummy, sehingga analisis "produk paling sering ditanyakan" belum menggambarkan perilaku pelanggan sebenarnya.
-* Dataset intent chatbot: 237 pertanyaan (179 latih, 58 uji) dengan 4 label.
-* Rincian dan keterbatasan data: [data-science/README.md](data-science/README.md)
-
-## 9. Tim
-
-| Nama                       | Learning path          | Tanggung jawab                                                                                                                                     |
-| -------------------------- | ---------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Zelta Mylya Suwondo        | Full-stack (Front-End) | Katalog, detail produk, pencarian dan filter, umpan balik aksi, tampilan dashboard, desain UI                                                      |
-| Alfilah Nurcahya           | Full-stack (Back-End)  | Autentikasi Owner/Admin, manajemen produk, varian, dan stok, REST API, database PostgreSQL [ISI: integrasi model dan deploy bila sudah dikerjakan] |
-| Mochammad Gheron Shaquille | Gen AI                 | Model klasifikasi intent buatan sendiri (preprocessing, perbandingan model dengan F1-score), REST API serving model, README Gen AI                                                                                                                                               |
-| Angelia Salsabila          | Gen AI                 | Ekstraksi produk, logika jawaban chatbot dari data stok dan penolakan di luar konteks, fitur generatif perapi jawaban dengan jawaban cadangan, penyimpanan riwayat chat                                                                                                                                              |
-| Nita Rahmawati             | Data Science           | Pengolahan data (gathering, assessing, cleaning), analisis stok menipis dan produk sering ditanyakan                                                                                                                                              |
-| Daffa Taufiqulhafizh       | Data Science           | Dataset intent berlabel, penyediaan data untuk tim lain, kamus data                                                                                                                                              |
+- Ambang dipilih dari data uji yang sama dengan yang menilai model
+  (56 kalimat), jadi hanya perkiraan kasar.
+- Akurasi 100% pada ambang 0.45 ke atas berasal dari jumlah kalimat yang
+  sangat sedikit, jangan dibaca sebagai klaim.
+- Data dibuat tim, bukan chat pelanggan asli. Sebaiknya ambang diperiksa
+  ulang dengan chat nyata.
+- Model masih salah dengan keyakinan cukup tinggi pada kalimat harga + nama
+  produk (misalnya "Harga kemeja sailor kotak berapa kak?", confidence 0.38),
+  yang tidak bisa ditangkap ambang.
