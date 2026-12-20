@@ -9,7 +9,7 @@ Hasil capstone adalah **prototype (MVP)** untuk demonstrasi dan validasi, belum 
 | Tautan                       | Alamat                                                                                      |
 | ---------------------------- | ------------------------------------------------------------------------------------------- |
 | 🌐 Website                   | https://halika-clo-frontend.onrender.com/                                                       |
-| 🔌 API backend               | [ISI SETELAH DEPLOY: tautan backend]/api/v1/health                                          |
+| 🔌 API backend               | https://halika-clo-backend.onrender.com//api/v1/health                                          |
 | 📘 Dokumentasi backend       | [backend/README.md](backend/README.md)                                                      |
 | 🤖 API model intent          | [ISI TIM GEN AI: tautan layanan model]                                                      |
 | 📦 File model (Google Drive) | [ISI TIM GEN AI: tautan Drive] (akses lihat dan unduh untuk capstone@student.devacademy.id) |
@@ -42,11 +42,16 @@ Pengguna sasaran: calon pelanggan (mencari dan memilih produk) serta owner dan c
 
 Frontend **tidak memanggil layanan model secara langsung**. Hanya backend yang berkomunikasi dengan layanan model, sehingga URL dan kunci akses tetap berada di sisi server.
 
-Kontrak antara backend dan layanan model: [ISI: tautan ke Kontrak API Model Intent].
+Kontrak antara backend dan layanan model:
+1. Endpoint: alamat API yang disediakan AI, misalnya /analyze dan /answer.
+2. HTTP Method: jenis permintaan, seperti GET atau POST.
+3. Request: format data yang dikirim Backend ke AI, misalnya pesan pengguna dan informasi konteks.
+4. Response: format hasil yang dikembalikan AI, misalnya intent, tingkat kepercayaan, hasil ekstraksi produk, dan jawaban.
+5. Autentikasi: mekanisme pengamanan komunikasi menggunakan API Key melalui header X-API-Key.
 
 ### Alur chatbot
 
-[ISI ALFILAH dan TIM GEN AI: ringkas alur sebenarnya, misalnya validasi pesan, klasifikasi intent, penyusunan jawaban dari data stok, penanganan layanan model mati, penyimpanan riwayat. Tulis hanya yang benar-benar diimplementasikan.]
+Alur chatbot dimulai dengan validasi pesan pengguna oleh backend, kemudian sistem menyiapkan konteks informasi produk, varian, ukuran, warna, dan stok dari database PostgreSQL. Backend telah menyiapkan mekanisme komunikasi dengan layanan AI untuk analisis intent dan penyusunan jawaban. Jika layanan AI tidak tersedia, sistem memberikan respons fallback. Pesan pengguna dan respons chatbot, termasuk fallback, disimpan sebagai riwayat percakapan yang dapat dipantau admin.
 
 ## 3. Teknologi
 
@@ -55,7 +60,7 @@ Kontrak antara backend dan layanan model: [ISI: tautan ke Kontrak API Model Inte
 | Frontend     | React 19, Vite (module bundler), Tailwind CSS, shadcn/ui + Radix UI, React Router, Axios                |
 | Backend      | Node.js 22+, Express 4, Prisma ORM 7 (adapter PostgreSQL), autentikasi JWT dengan peran Owner dan Admin |
 | Database     | PostgreSQL                                                                                              |
-| Model intent | [ISI TIM GEN AI: bahasa, library, framework serving]                                                    |
+| Model intent |                                                     |
 
 ### Checklist teknis
 
