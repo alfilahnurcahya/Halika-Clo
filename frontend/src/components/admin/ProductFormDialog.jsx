@@ -113,16 +113,12 @@ export function ProductFormDialog({ open, onOpenChange, product, onSaved }) {
     setCategoriesLoading(true);
     setCategoriesError('');
 
-    productApi.filters()
+    productApi
+      .filters()
       .then((filters) => {
         if (cancelled) return;
         const available = Array.isArray(filters?.categories) ? filters.categories : [];
-        setCategories(available.filter((category) => (
-          category
-          && typeof category.name === 'string'
-          && category.name.trim()
-          && category.isActive !== false
-        )));
+        setCategories(available.filter((category) => category && typeof category.name === 'string' && category.name.trim() && category.isActive !== false));
       })
       .catch((error) => {
         if (cancelled) return;
@@ -133,39 +129,38 @@ export function ProductFormDialog({ open, onOpenChange, product, onSaved }) {
         if (!cancelled) setCategoriesLoading(false);
       });
 
-    return () => { cancelled = true; };
+    return () => {
+      cancelled = true;
+    };
   }, [open, categoryRetry]);
 
   const set = (field, value) => setForm((f) => ({ ...f, [field]: value }));
-  const setVariant = (index, field, value) => setForm((current) => {
-    const variant = current.variants[index];
-    const variants = current.variants.map((item, i) => (i === index ? { ...item, [field]: value } : item));
+  const setVariant = (index, field, value) =>
+    setForm((current) => {
+      const variant = current.variants[index];
+      const variants = current.variants.map((item, i) => (i === index ? { ...item, [field]: value } : item));
 
-    if (field === 'imageUrl') {
-      const colorKey = normalizeColorKey(variant.color);
-      return {
-        ...current,
-        variants: variants.map((item) => (
-          normalizeColorKey(item.color) === colorKey ? { ...item, imageUrl: value } : item
-        )),
-      };
-    }
+      if (field === 'imageUrl') {
+        const colorKey = normalizeColorKey(variant.color);
+        return {
+          ...current,
+          variants: variants.map((item) => (normalizeColorKey(item.color) === colorKey ? { ...item, imageUrl: value } : item)),
+        };
+      }
 
-    if (field === 'color') {
-      const previousColorKey = normalizeColorKey(variant.color);
-      const nextColorKey = normalizeColorKey(value);
-      const matchingVariant = current.variants.find((item, i) => i !== index && normalizeColorKey(item.color) === nextColorKey);
-      const targetImage = previousColorKey === nextColorKey
-        ? variant.imageUrl
-        : matchingVariant?.imageUrl || (previousColorKey === '' ? variant.imageUrl : '');
-      return {
-        ...current,
-        variants: variants.map((item, i) => (i === index ? { ...item, imageUrl: targetImage } : item)),
-      };
-    }
+      if (field === 'color') {
+        const previousColorKey = normalizeColorKey(variant.color);
+        const nextColorKey = normalizeColorKey(value);
+        const matchingVariant = current.variants.find((item, i) => i !== index && normalizeColorKey(item.color) === nextColorKey);
+        const targetImage = previousColorKey === nextColorKey ? variant.imageUrl : matchingVariant?.imageUrl || (previousColorKey === '' ? variant.imageUrl : '');
+        return {
+          ...current,
+          variants: variants.map((item, i) => (i === index ? { ...item, imageUrl: targetImage } : item)),
+        };
+      }
 
-    return { ...current, variants };
-  });
+      return { ...current, variants };
+    });
 
   const submit = async (event) => {
     event.preventDefault();
@@ -233,15 +228,9 @@ export function ProductFormDialog({ open, onOpenChange, product, onSaved }) {
             </div>
             <div className="space-y-1.5">
               <Label>Kategori *</Label>
-              <Select
-                value={form.category}
-                onValueChange={(v) => set('category', v)}
-                disabled={categoriesLoading || Boolean(categoriesError) || categories.length === 0}
-              >
+              <Select value={form.category} onValueChange={(v) => set('category', v)} disabled={categoriesLoading || Boolean(categoriesError) || categories.length === 0}>
                 <SelectTrigger aria-invalid={Boolean(errors.category)}>
-                  <SelectValue
-                    placeholder={categoriesLoading ? 'Memuat kategori...' : 'Pilih kategori'}
-                  />
+                  <SelectValue placeholder={categoriesLoading ? 'Memuat kategori...' : 'Pilih kategori'} />
                 </SelectTrigger>
                 <SelectContent>
                   {categories.map((category) => (
@@ -254,19 +243,15 @@ export function ProductFormDialog({ open, onOpenChange, product, onSaved }) {
               {categoriesError && (
                 <div className="flex items-center gap-2 text-xs text-destructive" role="alert">
                   <span>{categoriesError}</span>
-                  <Button
-                    type="button"
-                    variant="link"
-                    size="sm"
-                    className="h-auto px-1"
-                    onClick={() => setCategoryRetry((attempt) => attempt + 1)}
-                  >
+                  <Button type="button" variant="link" size="sm" className="h-auto px-1" onClick={() => setCategoryRetry((attempt) => attempt + 1)}>
                     Coba lagi
                   </Button>
                 </div>
               )}
               {!categoriesLoading && !categoriesError && categories.length === 0 && (
-                <p className="text-xs text-destructive" role="alert">Belum ada kategori aktif.</p>
+                <p className="text-xs text-destructive" role="alert">
+                  Belum ada kategori aktif.
+                </p>
               )}
               <FieldError message={errors.category} />
             </div>
@@ -326,7 +311,7 @@ export function ProductFormDialog({ open, onOpenChange, product, onSaved }) {
                         </SelectContent>
                       </Select>
                       <div>
-                        <Input value={v.color} onChange={(e) => setVariant(i, 'color', e.target.value)} placeholder="Warna" aria-label="Warna" aria-invalid={Boolean(errors[`variants.${i}.color`])} />
+                        <Input value={v.color ?? ''} onChange={(e) => setVariant(i, 'color', e.target.value)} placeholder="Warna" aria-label="Warna" aria-invalid={Boolean(errors[`variants.${i}.color`])} />
                         <FieldError message={errors[`variants.${i}.color`]} />
                       </div>
                       <div>
@@ -339,7 +324,12 @@ export function ProductFormDialog({ open, onOpenChange, product, onSaved }) {
                         size="icon"
                         className="text-destructive"
                         disabled={form.variants.length === 1}
-                        onClick={() => set('variants', form.variants.filter((_, idx) => idx !== i))}
+                        onClick={() =>
+                          set(
+                            'variants',
+                            form.variants.filter((_, idx) => idx !== i),
+                          )
+                        }
                         aria-label="Hapus varian"
                       >
                         <Icon name="trash" size={17} />
@@ -347,16 +337,8 @@ export function ProductFormDialog({ open, onOpenChange, product, onSaved }) {
                     </div>
                     {isFirstColor && (
                       <div className="space-y-1.5 sm:ml-[118px]">
-                        <Label htmlFor={`variant-image-${i}`}>
-                          URL foto warna {v.color.trim() || 'ini'}
-                        </Label>
-                        <Input
-                          id={`variant-image-${i}`}
-                          value={v.imageUrl}
-                          onChange={(e) => setVariant(i, 'imageUrl', e.target.value)}
-                          placeholder="https://..."
-                          aria-invalid={Boolean(errors[`variants.${i}.imageUrl`])}
-                        />
+                        <Label htmlFor={`variant-image-${i}`}>URL foto warna {String(v.color ?? '').trim() || 'ini'}</Label>
+                        <Input id={`variant-image-${i}`} value={v.imageUrl ?? ''} onChange={(e) => setVariant(i, 'imageUrl', e.target.value)} placeholder="https://..." aria-invalid={Boolean(errors[`variants.${i}.imageUrl`])} />
                         <FieldError message={errors[`variants.${i}.imageUrl`]} />
                       </div>
                     )}
@@ -381,10 +363,7 @@ export function ProductFormDialog({ open, onOpenChange, product, onSaved }) {
             <Button type="button" variant="outline" onClick={() => onOpenChange(false)} disabled={saving}>
               Batal
             </Button>
-            <Button
-              type="submit"
-              disabled={saving || categoriesLoading || Boolean(categoriesError) || categories.length === 0}
-            >
+            <Button type="submit" disabled={saving || categoriesLoading || Boolean(categoriesError) || categories.length === 0}>
               {saving ? (
                 <>
                   <Spinner /> Menyimpan...
