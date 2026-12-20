@@ -8,7 +8,7 @@ from dotenv import load_dotenv
 
 load_dotenv()
 MODEL_API_URL = os.getenv("MODEL_API_URL")
-MODEL_API_TIMEOUT = float(os.getenv("MODEL_API_TIMEOUT", "5"))
+MODEL_API_TIMEOUT = float(os.getenv("MODEL_API_TIMEOUT", "3"))
 
 # Label intent yang diterima dari model-service.
 INTENT_VALID = {"tanya_stok", "tanya_ukuran", "tanya_warna_bahan", "luar_konteks"}

@@ -6,11 +6,12 @@ Service ini menyediakan `GET /health`, `POST /analyze`, dan `POST /answer`. Endp
 
 Salin `env.example` menjadi `.env`, lalu isi:
 
-- `MODEL_API_URL`: URL dasar deployment `model-service`, tanpa akhiran `/predict`.
+- `MODEL_API_URL`: URL dasar deployment `model-service`, tanpa akhiran `/predict`. Kosong = `/analyze` menjawab 503 `MODEL_UNAVAILABLE`.
 - `MODEL_API_KEY`: API key yang sama dengan konfigurasi Gheron; dikirim sebagai header `X-API-Key` ke `/predict`.
 - `AI_SERVICE_KEY`: API key untuk request Backend ke `/analyze` dan `/answer`.
 - `LLM_API_KEY`, `LLM_MODEL`, `LLM_TIMEOUT`: konfigurasi Gemini. Kegagalan Gemini menggunakan template.
-- `AMBANG_CONFIDENCE`: ambang klasifikasi di chatbot-service, default `0.35`.
+
+Ambang confidence (0.35) ada di `config.py`, bukan di `.env`.
 
 `MODEL_API_KEY` dan `AI_SERVICE_KEY` memiliki tujuan berbeda. Jangan commit `.env`.
 
@@ -18,7 +19,7 @@ Salin `env.example` menjadi `.env`, lalu isi:
 
 ```bash
 python -m pip install -r requirements.txt
-uvicorn main:app --host 0.0.0.0 --port 8000
+uvicorn main:app --host 0.0.0.0 --port 8000   # hosting: --port $PORT
 ```
 
 Backend memanggil `/analyze` dan `/answer`. Frontend tidak memanggil service ini secara langsung.

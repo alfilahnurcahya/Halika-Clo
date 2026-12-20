@@ -1,17 +1,25 @@
-# Virtual environment
-.venv/
-venv/
-
-# Python cache dan hasil testing
-__pycache__/
-*.py[cod]
-.pytest_cache/
-
 # Environment dan rahasia
 .env
 .env.*
 
-# Data dan hasil pengujian lokal
+# Virtual environment
+.venv/
+venv/
+
+# Cache Python dan testing
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Data preprocessing lokal
 produk_bersih.csv
 label_ekstraksi.csv
+Data_Bersih_*.xlsx
+stok_menipis.csv
+
+# Hasil pengujian
 hasil_uji_ekstraksi.csv
+
+# Model lokal
+*.joblib
+*.pkl
