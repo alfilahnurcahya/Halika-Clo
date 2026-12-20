@@ -8,7 +8,7 @@ Hasil capstone adalah **prototype (MVP)** untuk demonstrasi dan validasi, belum 
 
 | Tautan                       | Alamat                                                                                      |
 | ---------------------------- | ------------------------------------------------------------------------------------------- |
-| 🌐 Website                   | [ISI SETELAH DEPLOY: https://halika-clo-frontend.onrender.com/]                                                       |
+| 🌐 Website                   | https://halika-clo-frontend.onrender.com/                                                       |
 | 🔌 API backend               | [ISI SETELAH DEPLOY: tautan backend]/api/v1/health                                          |
 | 📘 Dokumentasi backend       | [backend/README.md](backend/README.md)                                                      |
 | 🤖 API model intent          | [ISI TIM GEN AI: tautan layanan model]                                                      |
