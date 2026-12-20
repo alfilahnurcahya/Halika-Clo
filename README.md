@@ -8,7 +8,7 @@ Hasil capstone adalah **prototype (MVP)** untuk demonstrasi dan validasi, belum 
 
 | Tautan                       | Alamat                                                                                      |
 | ---------------------------- | ------------------------------------------------------------------------------------------- |
-| 🌐 Website                   | [ISI SETELAH DEPLOY: tautan frontend]                                                       |
+| 🌐 Website                   | [ISI SETELAH DEPLOY: https://halika-clo-frontend.onrender.com/]                                                       |
 | 🔌 API backend               | [ISI SETELAH DEPLOY: tautan backend]/api/v1/health                                          |
 | 📘 Dokumentasi backend       | [backend/README.md](backend/README.md)                                                      |
 | 🤖 API model intent          | [ISI TIM GEN AI: tautan layanan model]                                                      |
@@ -133,7 +133,7 @@ Data awal untuk database ada di `backend/prisma/seed-data/halika-clo-seed-data.j
 5. **Memesan:** klik **Pesan via WhatsApp**. Pesan berisi nama produk, warna, dan ukuran akan terisi otomatis, dan pembayaran dilakukan melalui WhatsApp bersama penjual. 
 
 ### Untuk admin (owner dan co-owner)
-1. Buka `[tautan website]/admin`, lalu login dengan akun admin. (Akun diminta melalui kanal terbatas.) 
+1. Buka `https://halika-clo-frontend.onrender.com/admin`, lalu login dengan akun admin. (Akun diminta melalui kanal terbatas.) 
 2. **Mengelola produk dan stok:** [ISI sesuai menu admin yang ada]. Setelah disimpan, muncul pesan berhasil dan stok yang tampil di katalog serta jawaban chatbot ikut berubah. 
 3. **Membaca dashboard:** [ISI sesuai tampilan]. Dashboard menunjukkan produk yang paling sering ditanyakan dan produk dengan stok menipis.
 
