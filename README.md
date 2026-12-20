@@ -6,12 +6,12 @@ Website responsif untuk Halika.Clo yang menyatukan **katalog produk dengan stok 
 
 Hasil capstone adalah **prototype (MVP)** untuk demonstrasi dan validasi, belum untuk operasional penuh.
 
-| Tautan | Alamat |
-|---|---|
-| 🌐 Website | [ISI SETELAH DEPLOY: tautan frontend] |
-| 🔌 API backend | [ISI SETELAH DEPLOY: tautan backend]/api/v1/health |
-| 📘 Dokumentasi backend | [backend/README.md](backend/README.md) |
-| 🤖 API model intent | [ISI TIM GEN AI: tautan layanan model] |
+| Tautan                       | Alamat                                                                                      |
+| ---------------------------- | ------------------------------------------------------------------------------------------- |
+| 🌐 Website                   | [ISI SETELAH DEPLOY: tautan frontend]                                                       |
+| 🔌 API backend               | [ISI SETELAH DEPLOY: tautan backend]/api/v1/health                                          |
+| 📘 Dokumentasi backend       | [backend/README.md](backend/README.md)                                                      |
+| 🤖 API model intent          | [ISI TIM GEN AI: tautan layanan model]                                                      |
 | 📦 File model (Google Drive) | [ISI TIM GEN AI: tautan Drive] (akses lihat dan unduh untuk capstone@student.devacademy.id) |
 
 Akun admin demo **tidak ditulis di sini**. Akses diberikan kepada asesor melalui kanal terbatas.
@@ -20,9 +20,9 @@ Akun admin demo **tidak ditulis di sini**. Akses diberikan kepada asesor melalui
 
 ## 1. Masalah dan peran solusi
 
-* Stok dicatat manual di Google Sheets dan Excel yang sulit disamakan → **stok terpusat** di database PostgreSQL, dikelola dari halaman admin.
-* Pertanyaan pelanggan (ukuran, warna, bahan, ketersediaan) dibalas manual oleh owner dan sering terlambat saat live TikTok → **chatbot** menjawab dari data stok terbaru dan menolak pertanyaan di luar konteks toko.
-* Owner sulit melihat produk yang perlu di-restock → **dashboard** menampilkan analisis dari riwayat pertanyaan dan data stok.
+- Stok dicatat manual di Google Sheets dan Excel yang sulit disamakan → **stok terpusat** di database PostgreSQL, dikelola dari halaman admin.
+- Pertanyaan pelanggan (ukuran, warna, bahan, ketersediaan) dibalas manual oleh owner dan sering terlambat saat live TikTok → **chatbot** menjawab dari data stok terbaru dan menolak pertanyaan di luar konteks toko.
+- Owner sulit melihat produk yang perlu di-restock → **dashboard** menampilkan analisis dari riwayat pertanyaan dan data stok.
 
 Pengguna sasaran: calon pelanggan (mencari dan memilih produk) serta owner dan co-owner sebagai admin.
 
@@ -43,18 +43,20 @@ Frontend **tidak memanggil layanan model secara langsung**. Hanya backend yang b
 Kontrak antara backend dan layanan model: [ISI: tautan ke Kontrak API Model Intent].
 
 ### Alur chatbot
+
 [ISI ALFILAH dan TIM GEN AI: ringkas alur sebenarnya, misalnya validasi pesan, klasifikasi intent, penyusunan jawaban dari data stok, penanganan layanan model mati, penyimpanan riwayat. Tulis hanya yang benar-benar diimplementasikan.]
 
 ## 3. Teknologi
 
-| Bagian | Teknologi |
-|---|---|
-| Frontend | React 19, Vite (module bundler), Tailwind CSS, shadcn/ui + Radix UI, React Router, Axios |
-| Backend | Node.js 22+, Express 4, Prisma ORM 7 (adapter PostgreSQL), autentikasi JWT dengan peran Owner dan Admin |
-| Database | PostgreSQL |
-| Model intent | [ISI TIM GEN AI: bahasa, library, framework serving] |
+| Bagian       | Teknologi                                                                                               |
+| ------------ | ------------------------------------------------------------------------------------------------------- |
+| Frontend     | React 19, Vite (module bundler), Tailwind CSS, shadcn/ui + Radix UI, React Router, Axios                |
+| Backend      | Node.js 22+, Express 4, Prisma ORM 7 (adapter PostgreSQL), autentikasi JWT dengan peran Owner dan Admin |
+| Database     | PostgreSQL                                                                                              |
+| Model intent | [ISI TIM GEN AI: bahasa, library, framework serving]                                                    |
 
 ### Checklist teknis
+
 Rincian status dan bukti per item ada pada **Project Brief, bagian 4**. Ringkasan dari sisi Full-stack:
 
 **Main Quest Full-stack:** satu masalah UMKM yang jelas · minimal 2 fitur utama · respons sesuai input pengguna · umpan balik atas aksi · panduan penggunaan (bagian 6 di bawah) · dapat dibuka di browser dan ponsel tanpa menjalankan kode lokal.
@@ -62,6 +64,7 @@ Rincian status dan bukti per item ada pada **Project Brief, bagian 4**. Ringkasa
 **Side Quest Full-stack yang dikerjakan:** arsitektur decoupled via Axios · Vite · Tailwind CSS dengan shadcn/ui dan Radix UI · RESTful API Express dengan prefix `/api/v1` · penyimpanan persisten PostgreSQL (Prisma) · [ISI ALFILAH: validasi skema dan riwayat inferensi Gen AI, hanya jika memang sudah ada].
 
 ### Keputusan desain UI
+
 Palet **ivory–cream–cokelat–rose** dipilih agar sesuai dengan citra butik busana perempuan yang hangat dan elegan. **Playfair Display** dipakai untuk judul agar terasa seperti butik, dan **DM Sans** untuk teks agar mudah dibaca di layar ponsel. Halaman keranjang, checkout, dan akun customer tidak dibangun karena pembayaran di luar cakupan proyek; pemesanan diarahkan ke **WhatsApp**.
 
 ## 4. Struktur repository
@@ -110,9 +113,11 @@ VITE_TIKTOK_URL=
 Nilai `VITE_*` terbaca hanya saat Vite dijalankan, jadi restart `npm run dev` setelah mengubah `.env`. Nilai ini ikut tertanam di hasil build, sehingga **jangan memasukkan kunci rahasia**.
 
 ### Model intent
+
 [ISI TIM GEN AI: cara mengunduh dan menjalankan model.]
 
 ### Data
+
 [ISI TIM DATA SCIENCE dan ALFILAH: cara memuat data bersih ke database.]
 
 ## 6. Panduan penggunaan
@@ -120,23 +125,26 @@ Nilai `VITE_*` terbaca hanya saat Vite dijalankan, jadi restart `npm run dev` se
 > Tangkapan layar ditambahkan pada setiap langkah setelah aplikasi online.
 
 ### Untuk pelanggan
+
 1. Buka website: [tautan]. Bisa dari komputer maupun ponsel.
 2. **Melihat produk:** buka menu **Koleksi**. Gunakan kotak pencarian, kategori, dan filter untuk mempersempit pilihan. [TANGKAPAN LAYAR]
 3. **Melihat detail:** klik produk. Pilih **warna** dan **ukuran**; ketersediaan stok tampil di bawahnya. [TANGKAPAN LAYAR]
-4. **Bertanya ke chatbot:** klik tombol **Tanya Halika**, lalu tulis pertanyaan, misalnya *"Apakah ukuran M untuk blus linen warna putih masih tersedia?"*. Chatbot menjawab berdasarkan stok terbaru. Pertanyaan di luar topik toko akan ditolak dengan sopan. [TANGKAPAN LAYAR]
+4. **Bertanya ke chatbot:** klik tombol **Tanya Halika**, lalu tulis pertanyaan, misalnya _"Apakah ukuran M untuk blus linen warna putih masih tersedia?"_. Chatbot menjawab berdasarkan stok terbaru. Pertanyaan di luar topik toko akan ditolak dengan sopan. [TANGKAPAN LAYAR]
 5. **Memesan:** klik **Pesan via WhatsApp**. Pesan berisi nama produk, warna, dan ukuran akan terisi otomatis, dan pembayaran dilakukan melalui WhatsApp bersama penjual. [TANGKAPAN LAYAR]
 
 ### Untuk admin (owner dan co-owner)
+
 1. Buka `[tautan website]/admin`, lalu login dengan akun admin. (Akun diminta melalui kanal terbatas.) [TANGKAPAN LAYAR]
 2. **Mengelola produk dan stok:** [ISI sesuai menu admin yang ada]. Setelah disimpan, muncul pesan berhasil dan stok yang tampil di katalog serta jawaban chatbot ikut berubah. [TANGKAPAN LAYAR]
 3. **Membaca dashboard:** [ISI sesuai tampilan]. Dashboard menunjukkan produk yang paling sering ditanyakan dan produk dengan stok menipis. [TANGKAPAN LAYAR]
 
 ### Arti pesan yang mungkin muncul
-| Pesan | Artinya | Yang dilakukan |
-|---|---|---|
-| Data gagal dimuat | Website tidak berhasil menghubungi server | Coba muat ulang beberapa saat lagi; jika berulang, hubungi pengelola. |
-| [ISI pesan login gagal] | [ISI] | [ISI] |
-| [ISI pesan simpan berhasil/gagal] | [ISI] | [ISI] |
+
+| Pesan                             | Artinya                                   | Yang dilakukan                                                        |
+| --------------------------------- | ----------------------------------------- | --------------------------------------------------------------------- |
+| Data gagal dimuat                 | Website tidak berhasil menghubungi server | Coba muat ulang beberapa saat lagi; jika berulang, hubungi pengelola. |
+| [ISI pesan login gagal]           | [ISI]                                     | [ISI]                                                                 |
+| [ISI pesan simpan berhasil/gagal] | [ISI]                                     | [ISI]                                                                 |
 
 ## 7. Pengujian
 
@@ -144,18 +152,18 @@ Catatan pengujian: [ISI: tautan Google Sheets pengujian]. Ringkasan hasil ada pa
 
 ## 8. Sumber data dan aset
 
-* [ISI TIM DATA SCIENCE: sumber, jenis (primer UMKM / publik / dummy), dan izin penggunaan setiap dataset.]
-* Data produk contoh yang berlabel dummy tidak merepresentasikan data operasional Halika.Clo.
-* Foto produk: [ISI: sumber dan izin. Foto placeholder dari Unsplash (Unsplash License) harus diganti foto Halika.Clo yang sudah diizinkan owner, atau dicantumkan jika masih dipakai.]
-* Nomor WhatsApp dan akun TikTok yang tampil di website digunakan atas izin owner. [KONFIRMASI DULU DENGAN OWNER]
+- [ISI TIM DATA SCIENCE: sumber, jenis (primer UMKM / publik / dummy), dan izin penggunaan setiap dataset.]
+- Data produk contoh yang berlabel dummy tidak merepresentasikan data operasional Halika.Clo.
+- Foto produk: [ISI: sumber dan izin. Foto placeholder dari Unsplash (Unsplash License) harus diganti foto Halika.Clo yang sudah diizinkan owner, atau dicantumkan jika masih dipakai.]
+- Nomor WhatsApp dan akun TikTok yang tampil di website digunakan atas izin owner. [KONFIRMASI DULU DENGAN OWNER]
 
 ## 9. Tim
 
-| Nama | Learning path | Tanggung jawab |
-|---|---|---|
-| Zelta Mylya Suwondo | Full-stack (Front-End) | Katalog, detail produk, pencarian dan filter, umpan balik aksi, tampilan dashboard, desain UI |
-| Alfilah Nurcahya | Full-stack (Back-End) | Autentikasi Owner/Admin, manajemen produk, varian, dan stok, REST API, database PostgreSQL [ISI: integrasi model dan deploy bila sudah dikerjakan] |
-| Mochammad Gheron Shaquille | Gen AI | [ISI] |
-| Angelia Salsabila | Gen AI | [ISI] |
-| Nita Rahmawati | Data Science | [ISI] |
-| Daffa Taufiqulhafizh | Data Science | [ISI] |
+| Nama                       | Learning path          | Tanggung jawab                                                                                                                                     |
+| -------------------------- | ---------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Zelta Mylya Suwondo        | Full-stack (Front-End) | Katalog, detail produk, pencarian dan filter, umpan balik aksi, tampilan dashboard, desain UI                                                      |
+| Alfilah Nurcahya           | Full-stack (Back-End)  | Autentikasi Owner/Admin, manajemen produk, varian, dan stok, REST API, database PostgreSQL [ISI: integrasi model dan deploy bila sudah dikerjakan] |
+| Mochammad Gheron Shaquille | Gen AI                 | [ISI]                                                                                                                                              |
+| Angelia Salsabila          | Gen AI                 | [ISI]                                                                                                                                              |
+| Nita Rahmawati             | Data Science           | [ISI]                                                                                                                                              |
+| Daffa Taufiqulhafizh       | Data Science           | [ISI]                                                                                                                                              |
