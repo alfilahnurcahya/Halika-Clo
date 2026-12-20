@@ -147,7 +147,7 @@ Nilai `VITE_*` terbaca hanya saat Vite dijalankan, jadi restart `npm run dev` se
 
 ## 7. Pengujian
 
-Catatan pengujian: [ISI: tautan Google Sheets pengujian]. Ringkasan hasil ada pada Project Brief, bagian 5.
+Pengujian dilakukan secara manual pada aplikasi yang sudah online. Skenario, hasil, dan bukti pengujian dirangkum pada Project Brief, bagian 5 (Ringkasan Pengujian dan Evaluasi).
 
 ## 8. Sumber data dan aset
 
