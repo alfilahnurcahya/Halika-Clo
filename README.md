@@ -13,6 +13,8 @@ Hasil capstone adalah **prototype (MVP)** untuk demonstrasi dan validasi, belum 
 | 📘 Dokumentasi backend       | [backend/README.md](backend/README.md)                                                      |
 | 🤖 API model intent          | [ISI TIM GEN AI: tautan layanan model]                                                      |
 | 📦 File model (Google Drive) | [ISI TIM GEN AI: tautan Drive] (akses lihat dan unduh untuk capstone@student.devacademy.id) |
+| 📊 Dokumentasi data | [data-science/README.md](data-science/README.md) |
+
 
 Akun admin demo **tidak ditulis di sini**. Akses diberikan kepada asesor melalui kanal terbatas.
 
@@ -118,7 +120,10 @@ Nilai `VITE_*` terbaca hanya saat Vite dijalankan, jadi restart `npm run dev` se
 
 ### Data
 
-[ISI TIM DATA SCIENCE dan ALFILAH: cara memuat data bersih ke database.]
+### Data
+Data bersih produk dan penjualan ada di `data-science/data_bersih/` (`produk_bersih.csv`, `penjualan_bersih.csv`). Proses pengolahan lengkap ada di `data-science/notebook/Notebook_Halika_Clo.ipynb`.
+
+Data awal untuk database ada di `backend/prisma/seed-data/halika-clo-seed-data.json` dan dimuat oleh `backend/prisma/seed.js`. Cara menjalankannya: [CEK ALFILAH: perintah seed dari package.json]. Seed ini hanya untuk development, jangan dijalankan pada database production.
 
 ## 6. Panduan penggunaan
 
@@ -151,10 +156,11 @@ Pengujian dilakukan secara manual pada aplikasi yang sudah online. Skenario, has
 
 ## 8. Sumber data dan aset
 
-- [ISI TIM DATA SCIENCE: sumber, jenis (primer UMKM / publik / dummy), dan izin penggunaan setiap dataset.]
-- Data produk contoh yang berlabel dummy tidak merepresentasikan data operasional Halika.Clo.
-- Foto produk: [ISI: sumber dan izin. Foto placeholder dari Unsplash (Unsplash License) harus diganti foto Halika.Clo yang sudah diizinkan owner, atau dicantumkan jika masih dipakai.]
-- Nomor WhatsApp dan akun TikTok yang tampil di website digunakan atas izin owner. [KONFIRMASI DULU DENGAN OWNER]
+* Data pembukuan produk dan penjualan berasal dari pemilik Halika.Clo dengan izin pemilik (`Data_Mentah_HALIKA_CLO.xlsx`), lalu diolah menjadi 63 produk dan 86 transaksi bersih.
+* Sebagian atribut produk (model, motif, warna, bahan; 110 sel) diisi data dummy dan ditandai pada kolom `*_dummy`. Batas minimum stok 3 adalah asumsi tim.
+* Riwayat pertanyaan pelanggan (100 baris) adalah data dummy, sehingga analisis "produk paling sering ditanyakan" belum menggambarkan perilaku pelanggan sebenarnya.
+* Dataset intent chatbot: 237 pertanyaan (179 latih, 58 uji) dengan 4 label.
+* Rincian dan keterbatasan data: [data-science/README.md](data-science/README.md)
 
 ## 9. Tim
 
@@ -164,5 +170,5 @@ Pengujian dilakukan secara manual pada aplikasi yang sudah online. Skenario, has
 | Alfilah Nurcahya           | Full-stack (Back-End)  | Autentikasi Owner/Admin, manajemen produk, varian, dan stok, REST API, database PostgreSQL [ISI: integrasi model dan deploy bila sudah dikerjakan] |
 | Mochammad Gheron Shaquille | Gen AI                 | [ISI]                                                                                                                                              |
 | Angelia Salsabila          | Gen AI                 | [ISI]                                                                                                                                              |
-| Nita Rahmawati             | Data Science           | [ISI]                                                                                                                                              |
-| Daffa Taufiqulhafizh       | Data Science           | [ISI]                                                                                                                                              |
+| Nita Rahmawati             | Data Science           | Pengolahan data (gathering, assessing, cleaning), analisis stok menipis dan produk sering ditanyakan                                                                                                                                              |
+| Daffa Taufiqulhafizh       | Data Science           | Dataset intent berlabel, penyediaan data untuk tim lain, kamus data                                                                                                                                              |
