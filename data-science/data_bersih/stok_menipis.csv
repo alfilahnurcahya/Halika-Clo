@@ -1,0 +1,43 @@
+id_produk,nama_produk,qty,terjual,stok,status_stok
+P046,Kemeja Kotak Abu Pink,8,8,0,Habis
+P027,Kemeja Sailor Kotak Coklat Terang,7,7,0,Habis
+P008,Kemeja Kotak Cream,6,6,0,Habis
+P028,Kemeja Sailor Kotak Pink Soft,5,5,0,Habis
+P055,Kemeja Sailor Kotak Peach Maroon,5,5,0,Habis
+P017,Kemeja Sailor Pink Terang,4,4,0,Habis
+P032,Vest Garis Abu Putih,4,4,0,Habis
+P015,Kemeja Sailor Coklat,3,3,0,Habis
+P029,Kemeja Sailor Kotak Biru,3,3,0,Habis
+P031,Atasan Kembang Hijau Kuning Pink,3,3,0,Habis
+P010,Celana Aladin,2,2,0,Habis
+P011,Celana Kotak Hitam Coklat,2,2,0,Habis
+P022,Rok Motif Hitam,2,2,0,Habis
+P020,Rok Polos Pink,1,1,0,Habis
+P021,Rok Polos Coklat,1,1,0,Habis
+P023,Rok Polos Peach,1,1,0,Habis
+P025,Rok Polos Mocca,1,1,0,Habis
+P006,Kemeja Motif Hitam,6,5,1,Menipis
+P014,Kemeja Sailor Kotak Orange,5,4,1,Menipis
+P004,Celana Kotak Dominan Putih,2,1,1,Menipis
+P007,Rok Semi Batik,2,1,1,Menipis
+P013,Atasan Polkadot Cream,2,1,1,Menipis
+P036,Atasan Leopard Pink,2,1,1,Menipis
+P024,Rok Polos Mint,1,0,1,Menipis
+P026,Rok Polos Cinnamon,1,0,1,Menipis
+P063,Kemeja Sailor Pink New,8,6,2,Menipis
+P005,Celana Kotak Hitam Putih,4,2,2,Menipis
+P038,Atasan Lurik Dongker Pink Biru,2,0,2,Menipis
+P041,Outer Tosca,2,0,2,Menipis
+P012,Kemeja Lurik Cream Hijau,5,2,3,Menipis
+P019,Rok Polos Biru,5,2,3,Menipis
+P003,Atasan Garis Pink,4,1,3,Menipis
+P062,Celana Cutbray,4,1,3,Menipis
+P001,Atasan Polos Cream,3,0,3,Menipis
+P002,Rok Motif Cream,3,0,3,Menipis
+P009,Atasan Kotak Pink,3,0,3,Menipis
+P016,Kemeja Sailor Cream,3,0,3,Menipis
+P030,Vest Pink Putih,3,0,3,Menipis
+P033,Kemeja Vest Putih,3,0,3,Menipis
+P034,Celana Coklat Susu,3,0,3,Menipis
+P039,Outer Abu,3,0,3,Menipis
+P040,Outer Peach,3,0,3,Menipis

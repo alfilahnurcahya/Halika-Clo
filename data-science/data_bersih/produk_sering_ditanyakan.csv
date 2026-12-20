@@ -1,0 +1,35 @@
+peringkat,nama_produk,jumlah_pertanyaan,jumlah_varian_ditanyakan,tanya_stok,tanya_ukuran,tanya_warna_bahan,persen,data_dummy
+1,Kemeja Sailor Kotak,16,11,5,6,5,18.2,True
+2,Celana Kotak,7,3,2,1,4,8.0,True
+2,Kemeja Kotak,7,5,3,2,2,8.0,True
+2,Rok Polos,7,7,2,3,2,8.0,True
+5,Celana Garis,5,3,1,1,3,5.7,True
+5,Kemeja Sailor Polos,5,4,1,3,1,5.7,True
+7,Kemeja Kotak High Twist Prada,3,3,1,1,1,3.4,True
+7,Kemeja Vest Putih,3,1,2,1,0,3.4,True
+7,Rok Kaktus,3,1,2,0,1,3.4,True
+10,Atasan Gradasi Pink,2,1,0,2,0,2.3,True
+10,Atasan Kotak Pink,2,1,0,2,0,2.3,True
+10,Atasan Leopard Pink,2,1,1,0,1,2.3,True
+10,Atasan Polos Cream,2,1,1,1,0,2.3,True
+10,Celana Aladin,2,1,0,1,1,2.3,True
+10,Sweater Tweet Kotak,2,1,1,0,1,2.3,True
+10,Vest Garis Abu Putih,2,1,1,0,1,2.3,True
+17,Atasan Garis Pink,1,1,0,0,1,1.1,True
+17,Atasan Kembang Hijau Kuning Pink,1,1,0,1,0,1.1,True
+17,Atasan Lurik Dongker Pink Biru,1,1,0,0,1,1.1,True
+17,Atasan Motif Hijau,1,1,1,0,0,1.1,True
+17,Atasan Polkadot Cream,1,1,0,1,0,1.1,True
+17,Celana Coklat Susu,1,1,0,1,0,1.1,True
+17,Celana Cutbray,1,1,1,0,0,1.1,True
+17,Kemeja Lurik Cream Hijau,1,1,1,0,0,1.1,True
+17,Kemeja Motif Hitam,1,1,1,0,0,1.1,True
+17,Kemeja Vest Hitam,1,1,0,1,0,1.1,True
+17,Outer Abu,1,1,1,0,0,1.1,True
+17,Outer Peach,1,1,0,1,0,1.1,True
+17,Outer Tosca,1,1,0,0,1,1.1,True
+17,Rok Motif Cream,1,1,0,1,0,1.1,True
+17,Rok Motif Hitam,1,1,0,0,1,1.1,True
+17,Rok Semi Batik,1,1,0,1,0,1.1,True
+17,Vest Kotak Hitam Putih,1,1,0,0,1,1.1,True
+17,Vest Pink Putih,1,1,1,0,0,1.1,True

@@ -1,0 +1,87 @@
+id_transaksi,id_produk,nama_produk,jumlah,harga_satuan,total_harga
+T001,P008,Kemeja Kotak Cream,3,120000,360000
+T002,P006,Kemeja Motif Hitam,1,120000,120000
+T003,P006,Kemeja Motif Hitam,1,120000,120000
+T004,P005,Celana Kotak Hitam Putih,2,100000,200000
+T005,P010,Celana Aladin,1,90000,90000
+T006,P010,Celana Aladin,1,90000,90000
+T007,P019,Rok Polos Biru,1,100000,100000
+T008,P020,Rok Polos Pink,1,100000,100000
+T009,P023,Rok Polos Peach,1,100000,100000
+T010,P003,Atasan Garis Pink,1,100000,100000
+T011,P014,Kemeja Sailor Kotak Orange,3,120000,360000
+T012,P015,Kemeja Sailor Coklat,2,120000,240000
+T013,P012,Kemeja Lurik Cream Hijau,1,120000,120000
+T014,P012,Kemeja Lurik Cream Hijau,1,120000,120000
+T015,P004,Celana Kotak Dominan Putih,1,100000,100000
+T016,P011,Celana Kotak Hitam Coklat,1,100000,100000
+T017,P017,Kemeja Sailor Pink Terang,2,120000,240000
+T018,P028,Kemeja Sailor Kotak Pink Soft,1,120000,120000
+T019,P015,Kemeja Sailor Coklat,1,120000,120000
+T020,P006,Kemeja Motif Hitam,1,120000,120000
+T021,P013,Atasan Polkadot Cream,1,120000,120000
+T022,P017,Kemeja Sailor Pink Terang,1,120000,120000
+T023,P006,Kemeja Motif Hitam,1,120000,120000
+T024,P028,Kemeja Sailor Kotak Pink Soft,2,120000,240000
+T025,P017,Kemeja Sailor Pink Terang,1,120000,120000
+T026,P008,Kemeja Kotak Cream,1,120000,120000
+T027,P031,Atasan Kembang Hijau Kuning Pink,1,120000,120000
+T028,P029,Kemeja Sailor Kotak Biru,1,120000,120000
+T029,P032,Vest Garis Abu Putih,1,130000,130000
+T030,P028,Kemeja Sailor Kotak Pink Soft,1,120000,120000
+T031,P028,Kemeja Sailor Kotak Pink Soft,1,120000,120000
+T032,P008,Kemeja Kotak Cream,1,120000,120000
+T033,P032,Vest Garis Abu Putih,1,130000,130000
+T034,P014,Kemeja Sailor Kotak Orange,1,120000,120000
+T035,P029,Kemeja Sailor Kotak Biru,1,120000,120000
+T036,P031,Atasan Kembang Hijau Kuning Pink,1,120000,120000
+T037,P021,Rok Polos Coklat,1,100000,100000
+T038,P032,Vest Garis Abu Putih,1,130000,130000
+T039,P029,Kemeja Sailor Kotak Biru,1,120000,120000
+T040,P027,Kemeja Sailor Kotak Coklat Terang,1,120000,120000
+T041,P063,Kemeja Sailor Pink New,1,120000,120000
+T042,P057,Kemeja Sailor Kotak Biru Pink,1,120000,120000
+T043,P063,Kemeja Sailor Pink New,1,120000,120000
+T044,P057,Kemeja Sailor Kotak Biru Pink,1,120000,120000
+T045,P022,Rok Motif Hitam,1,100000,100000
+T046,P027,Kemeja Sailor Kotak Coklat Terang,1,120000,120000
+T047,P032,Vest Garis Abu Putih,1,130000,130000
+T048,P027,Kemeja Sailor Kotak Coklat Terang,1,120000,120000
+T049,P022,Rok Motif Hitam,1,100000,100000
+T050,P025,Rok Polos Mocca,1,100000,100000
+T051,P063,Kemeja Sailor Pink New,1,120000,120000
+T052,P063,Kemeja Sailor Pink New,1,120000,120000
+T053,P063,Kemeja Sailor Pink New,1,120000,120000
+T054,P027,Kemeja Sailor Kotak Coklat Terang,1,120000,120000
+T055,P008,Kemeja Kotak Cream,1,120000,120000
+T056,P063,Kemeja Sailor Pink New,1,120000,120000
+T057,P011,Celana Kotak Hitam Coklat,1,100000,100000
+T058,P046,Kemeja Kotak Abu Pink,1,120000,120000
+T059,P046,Kemeja Kotak Abu Pink,1,120000,120000
+T060,P045,Kemeja Kotak Biru Pink,1,120000,120000
+T061,P046,Kemeja Kotak Abu Pink,1,120000,120000
+T062,P046,Kemeja Kotak Abu Pink,1,120000,120000
+T063,P007,Rok Semi Batik,1,120000,120000
+T064,P060,Kemeja Sailor Kotak Pink Hijau,1,120000,120000
+T065,P031,Atasan Kembang Hijau Kuning Pink,1,120000,120000
+T066,P027,Kemeja Sailor Kotak Coklat Terang,1,120000,120000
+T067,P036,Atasan Leopard Pink,1,120000,120000
+T068,P027,Kemeja Sailor Kotak Coklat Terang,1,120000,120000
+T069,P027,Kemeja Sailor Kotak Coklat Terang,1,120000,120000
+T070,P055,Kemeja Sailor Kotak Peach Maroon,1,120000,120000
+T071,P055,Kemeja Sailor Kotak Peach Maroon,1,120000,120000
+T072,P055,Kemeja Sailor Kotak Peach Maroon,1,120000,120000
+T073,P006,Kemeja Motif Hitam,1,120000,120000
+T074,P055,Kemeja Sailor Kotak Peach Maroon,1,120000,120000
+T075,P062,Celana Cutbray,1,100000,100000
+T076,P019,Rok Polos Biru,1,100000,100000
+T077,P045,Kemeja Kotak Biru Pink,1,120000,120000
+T078,P045,Kemeja Kotak Biru Pink,1,120000,120000
+T079,P046,Kemeja Kotak Abu Pink,1,120000,120000
+T080,P058,Kemeja Sailor Kotak Peach,1,120000,120000
+T081,P055,Kemeja Sailor Kotak Peach Maroon,1,120000,120000
+T082,P046,Kemeja Kotak Abu Pink,1,120000,120000
+T083,P046,Kemeja Kotak Abu Pink,1,120000,120000
+T084,P045,Kemeja Kotak Biru Pink,1,120000,120000
+T085,P045,Kemeja Kotak Biru Pink,1,120000,120000
+T086,P046,Kemeja Kotak Abu Pink,1,120000,120000

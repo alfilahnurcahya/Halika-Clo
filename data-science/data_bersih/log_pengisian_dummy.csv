@@ -1,0 +1,174 @@
+id_produk,kolom,nilai_asli,nilai_pengisian,dasar_pengisian,status_konfirmasi
+P001,model,,Basic,Dummy umum; perlu validasi,Asumsi tim; belum dikonfirmasi pemilik
+P002,model,,Basic,Dummy umum; perlu validasi,Asumsi tim; belum dikonfirmasi pemilik
+P003,model,,Basic,Dummy umum; perlu validasi,Asumsi tim; belum dikonfirmasi pemilik
+P004,model,,Basic,Dummy umum; perlu validasi,Asumsi tim; belum dikonfirmasi pemilik
+P005,model,,Basic,Dummy umum; perlu validasi,Asumsi tim; belum dikonfirmasi pemilik
+P006,model,,Basic,Dummy umum; perlu validasi,Asumsi tim; belum dikonfirmasi pemilik
+P007,model,,Basic,Dummy umum; perlu validasi,Asumsi tim; belum dikonfirmasi pemilik
+P008,model,,Basic,Dummy umum; perlu validasi,Asumsi tim; belum dikonfirmasi pemilik
+P009,model,,Basic,Dummy umum; perlu validasi,Asumsi tim; belum dikonfirmasi pemilik
+P011,model,,Basic,Dummy umum; perlu validasi,Asumsi tim; belum dikonfirmasi pemilik
+P012,model,,Basic,Dummy umum; perlu validasi,Asumsi tim; belum dikonfirmasi pemilik
+P013,model,,Basic,Dummy umum; perlu validasi,Asumsi tim; belum dikonfirmasi pemilik
+P018,model,,Basic,Dummy umum; perlu validasi,Asumsi tim; belum dikonfirmasi pemilik
+P019,model,,Basic,Dummy umum; perlu validasi,Asumsi tim; belum dikonfirmasi pemilik
+P020,model,,Basic,Dummy umum; perlu validasi,Asumsi tim; belum dikonfirmasi pemilik
+P021,model,,Basic,Dummy umum; perlu validasi,Asumsi tim; belum dikonfirmasi pemilik
+P022,model,,Basic,Dummy umum; perlu validasi,Asumsi tim; belum dikonfirmasi pemilik
+P023,model,,Basic,Dummy umum; perlu validasi,Asumsi tim; belum dikonfirmasi pemilik
+P024,model,,Basic,Dummy umum; perlu validasi,Asumsi tim; belum dikonfirmasi pemilik
+P025,model,,Basic,Dummy umum; perlu validasi,Asumsi tim; belum dikonfirmasi pemilik
+P026,model,,Basic,Dummy umum; perlu validasi,Asumsi tim; belum dikonfirmasi pemilik
+P030,model,,Vest,Dummy/inferensi dari nama produk,Inferensi dari nama produk; belum dikonfirmasi pemilik
+P031,model,,Basic,Dummy umum; perlu validasi,Asumsi tim; belum dikonfirmasi pemilik
+P032,model,,Vest,Dummy/inferensi dari nama produk,Inferensi dari nama produk; belum dikonfirmasi pemilik
+P034,model,,Basic,Dummy umum; perlu validasi,Asumsi tim; belum dikonfirmasi pemilik
+P035,model,,Vest,Dummy/inferensi dari nama produk,Inferensi dari nama produk; belum dikonfirmasi pemilik
+P036,model,,Basic,Dummy umum; perlu validasi,Asumsi tim; belum dikonfirmasi pemilik
+P038,model,,Basic,Dummy umum; perlu validasi,Asumsi tim; belum dikonfirmasi pemilik
+P039,model,,Basic,Dummy umum; perlu validasi,Asumsi tim; belum dikonfirmasi pemilik
+P040,model,,Basic,Dummy umum; perlu validasi,Asumsi tim; belum dikonfirmasi pemilik
+P041,model,,Basic,Dummy umum; perlu validasi,Asumsi tim; belum dikonfirmasi pemilik
+P042,model,,Basic,Dummy umum; perlu validasi,Asumsi tim; belum dikonfirmasi pemilik
+P043,model,,Basic,Dummy umum; perlu validasi,Asumsi tim; belum dikonfirmasi pemilik
+P044,model,,Basic,Dummy umum; perlu validasi,Asumsi tim; belum dikonfirmasi pemilik
+P045,model,,Basic,Dummy umum; perlu validasi,Asumsi tim; belum dikonfirmasi pemilik
+P046,model,,Basic,Dummy umum; perlu validasi,Asumsi tim; belum dikonfirmasi pemilik
+P047,model,,Basic,Dummy umum; perlu validasi,Asumsi tim; belum dikonfirmasi pemilik
+P048,model,,Basic,Dummy umum; perlu validasi,Asumsi tim; belum dikonfirmasi pemilik
+P049,model,,Basic,Dummy umum; perlu validasi,Asumsi tim; belum dikonfirmasi pemilik
+P050,model,,Basic,Dummy umum; perlu validasi,Asumsi tim; belum dikonfirmasi pemilik
+P051,model,,Basic,Dummy umum; perlu validasi,Asumsi tim; belum dikonfirmasi pemilik
+P052,model,,Basic,Dummy umum; perlu validasi,Asumsi tim; belum dikonfirmasi pemilik
+P053,model,,Basic,Dummy umum; perlu validasi,Asumsi tim; belum dikonfirmasi pemilik
+P010,motif,,Polos,Dummy asumsi polos; perlu validasi,Asumsi tim; belum dikonfirmasi pemilik
+P015,motif,,Polos,Dummy asumsi polos; perlu validasi,Asumsi tim; belum dikonfirmasi pemilik
+P016,motif,,Polos,Dummy asumsi polos; perlu validasi,Asumsi tim; belum dikonfirmasi pemilik
+P017,motif,,Polos,Dummy asumsi polos; perlu validasi,Asumsi tim; belum dikonfirmasi pemilik
+P030,motif,,Polos,Dummy asumsi polos; perlu validasi,Asumsi tim; belum dikonfirmasi pemilik
+P033,motif,,Polos,Dummy asumsi polos; perlu validasi,Asumsi tim; belum dikonfirmasi pemilik
+P034,motif,,Polos,Dummy asumsi polos; perlu validasi,Asumsi tim; belum dikonfirmasi pemilik
+P037,motif,,Polos,Dummy asumsi polos; perlu validasi,Asumsi tim; belum dikonfirmasi pemilik
+P039,motif,,Polos,Dummy asumsi polos; perlu validasi,Asumsi tim; belum dikonfirmasi pemilik
+P040,motif,,Polos,Dummy asumsi polos; perlu validasi,Asumsi tim; belum dikonfirmasi pemilik
+P041,motif,,Polos,Dummy asumsi polos; perlu validasi,Asumsi tim; belum dikonfirmasi pemilik
+P062,motif,,Polos,Dummy asumsi polos; perlu validasi,Asumsi tim; belum dikonfirmasi pemilik
+P063,motif,,Polos,Dummy asumsi polos; perlu validasi,Asumsi tim; belum dikonfirmasi pemilik
+P007,warna,,Belum ditentukan,Placeholder dummy; bukan warna aktual,Asumsi tim; belum dikonfirmasi pemilik
+P010,warna,,Belum ditentukan,Placeholder dummy; bukan warna aktual,Asumsi tim; belum dikonfirmasi pemilik
+P018,warna,,Belum ditentukan,Placeholder dummy; bukan warna aktual,Asumsi tim; belum dikonfirmasi pemilik
+P054,warna,,Belum ditentukan,Placeholder dummy; bukan warna aktual,Asumsi tim; belum dikonfirmasi pemilik
+P062,warna,,Belum ditentukan,Placeholder dummy; bukan warna aktual,Asumsi tim; belum dikonfirmasi pemilik
+P001,bahan,,Katun,Dummy asumsi berdasarkan jenis produk; wajib validasi,Asumsi tim; belum dikonfirmasi pemilik
+P002,bahan,,Katun,Dummy asumsi berdasarkan jenis produk; wajib validasi,Asumsi tim; belum dikonfirmasi pemilik
+P004,bahan,,Twill,Dummy asumsi berdasarkan jenis produk; wajib validasi,Asumsi tim; belum dikonfirmasi pemilik
+P005,bahan,,Twill,Dummy asumsi berdasarkan jenis produk; wajib validasi,Asumsi tim; belum dikonfirmasi pemilik
+P007,bahan,,Katun,Dummy asumsi berdasarkan jenis produk; wajib validasi,Asumsi tim; belum dikonfirmasi pemilik
+P008,bahan,,Katun,Dummy asumsi berdasarkan jenis produk; wajib validasi,Asumsi tim; belum dikonfirmasi pemilik
+P009,bahan,,Katun,Dummy asumsi berdasarkan jenis produk; wajib validasi,Asumsi tim; belum dikonfirmasi pemilik
+P010,bahan,,Twill,Dummy asumsi berdasarkan jenis produk; wajib validasi,Asumsi tim; belum dikonfirmasi pemilik
+P011,bahan,,Twill,Dummy asumsi berdasarkan jenis produk; wajib validasi,Asumsi tim; belum dikonfirmasi pemilik
+P012,bahan,,Katun,Dummy asumsi berdasarkan jenis produk; wajib validasi,Asumsi tim; belum dikonfirmasi pemilik
+P013,bahan,,Katun,Dummy asumsi berdasarkan jenis produk; wajib validasi,Asumsi tim; belum dikonfirmasi pemilik
+P014,bahan,,Katun,Dummy asumsi berdasarkan jenis produk; wajib validasi,Asumsi tim; belum dikonfirmasi pemilik
+P015,bahan,,Katun,Dummy asumsi berdasarkan jenis produk; wajib validasi,Asumsi tim; belum dikonfirmasi pemilik
+P016,bahan,,Katun,Dummy asumsi berdasarkan jenis produk; wajib validasi,Asumsi tim; belum dikonfirmasi pemilik
+P017,bahan,,Katun,Dummy asumsi berdasarkan jenis produk; wajib validasi,Asumsi tim; belum dikonfirmasi pemilik
+P018,bahan,,Katun,Dummy asumsi berdasarkan jenis produk; wajib validasi,Asumsi tim; belum dikonfirmasi pemilik
+P019,bahan,,Katun,Dummy asumsi berdasarkan jenis produk; wajib validasi,Asumsi tim; belum dikonfirmasi pemilik
+P020,bahan,,Katun,Dummy asumsi berdasarkan jenis produk; wajib validasi,Asumsi tim; belum dikonfirmasi pemilik
+P021,bahan,,Katun,Dummy asumsi berdasarkan jenis produk; wajib validasi,Asumsi tim; belum dikonfirmasi pemilik
+P022,bahan,,Katun,Dummy asumsi berdasarkan jenis produk; wajib validasi,Asumsi tim; belum dikonfirmasi pemilik
+P023,bahan,,Katun,Dummy asumsi berdasarkan jenis produk; wajib validasi,Asumsi tim; belum dikonfirmasi pemilik
+P024,bahan,,Katun,Dummy asumsi berdasarkan jenis produk; wajib validasi,Asumsi tim; belum dikonfirmasi pemilik
+P025,bahan,,Katun,Dummy asumsi berdasarkan jenis produk; wajib validasi,Asumsi tim; belum dikonfirmasi pemilik
+P026,bahan,,Katun,Dummy asumsi berdasarkan jenis produk; wajib validasi,Asumsi tim; belum dikonfirmasi pemilik
+P027,bahan,,Katun,Dummy asumsi berdasarkan jenis produk; wajib validasi,Asumsi tim; belum dikonfirmasi pemilik
+P028,bahan,,Katun,Dummy asumsi berdasarkan jenis produk; wajib validasi,Asumsi tim; belum dikonfirmasi pemilik
+P029,bahan,,Katun,Dummy asumsi berdasarkan jenis produk; wajib validasi,Asumsi tim; belum dikonfirmasi pemilik
+P031,bahan,,Katun,Dummy asumsi berdasarkan jenis produk; wajib validasi,Asumsi tim; belum dikonfirmasi pemilik
+P032,bahan,,Katun,Dummy asumsi berdasarkan jenis produk; wajib validasi,Asumsi tim; belum dikonfirmasi pemilik
+P034,bahan,,Twill,Dummy asumsi berdasarkan jenis produk; wajib validasi,Asumsi tim; belum dikonfirmasi pemilik
+P035,bahan,,Katun,Dummy asumsi berdasarkan jenis produk; wajib validasi,Asumsi tim; belum dikonfirmasi pemilik
+P036,bahan,,Katun,Dummy asumsi berdasarkan jenis produk; wajib validasi,Asumsi tim; belum dikonfirmasi pemilik
+P038,bahan,,Katun,Dummy asumsi berdasarkan jenis produk; wajib validasi,Asumsi tim; belum dikonfirmasi pemilik
+P047,bahan,,Katun,Dummy asumsi berdasarkan jenis produk; wajib validasi,Asumsi tim; belum dikonfirmasi pemilik
+P048,bahan,,Katun,Dummy asumsi berdasarkan jenis produk; wajib validasi,Asumsi tim; belum dikonfirmasi pemilik
+P049,bahan,,Katun,Dummy asumsi berdasarkan jenis produk; wajib validasi,Asumsi tim; belum dikonfirmasi pemilik
+P050,bahan,,Katun,Dummy asumsi berdasarkan jenis produk; wajib validasi,Asumsi tim; belum dikonfirmasi pemilik
+P051,bahan,,Twill,Dummy asumsi berdasarkan jenis produk; wajib validasi,Asumsi tim; belum dikonfirmasi pemilik
+P052,bahan,,Twill,Dummy asumsi berdasarkan jenis produk; wajib validasi,Asumsi tim; belum dikonfirmasi pemilik
+P053,bahan,,Twill,Dummy asumsi berdasarkan jenis produk; wajib validasi,Asumsi tim; belum dikonfirmasi pemilik
+P055,bahan,,Katun,Dummy asumsi berdasarkan jenis produk; wajib validasi,Asumsi tim; belum dikonfirmasi pemilik
+P056,bahan,,Katun,Dummy asumsi berdasarkan jenis produk; wajib validasi,Asumsi tim; belum dikonfirmasi pemilik
+P057,bahan,,Katun,Dummy asumsi berdasarkan jenis produk; wajib validasi,Asumsi tim; belum dikonfirmasi pemilik
+P058,bahan,,Katun,Dummy asumsi berdasarkan jenis produk; wajib validasi,Asumsi tim; belum dikonfirmasi pemilik
+P059,bahan,,Katun,Dummy asumsi berdasarkan jenis produk; wajib validasi,Asumsi tim; belum dikonfirmasi pemilik
+P060,bahan,,Katun,Dummy asumsi berdasarkan jenis produk; wajib validasi,Asumsi tim; belum dikonfirmasi pemilik
+P061,bahan,,Katun,Dummy asumsi berdasarkan jenis produk; wajib validasi,Asumsi tim; belum dikonfirmasi pemilik
+P062,bahan,,Twill,Dummy asumsi berdasarkan jenis produk; wajib validasi,Asumsi tim; belum dikonfirmasi pemilik
+P063,bahan,,Katun,Dummy asumsi berdasarkan jenis produk; wajib validasi,Asumsi tim; belum dikonfirmasi pemilik
+P001,batas_minimum_stok,,3,Asumsi tim; batas minimum belum diberikan pemilik,Asumsi tim; belum dikonfirmasi pemilik
+P002,batas_minimum_stok,,3,Asumsi tim; batas minimum belum diberikan pemilik,Asumsi tim; belum dikonfirmasi pemilik
+P003,batas_minimum_stok,,3,Asumsi tim; batas minimum belum diberikan pemilik,Asumsi tim; belum dikonfirmasi pemilik
+P004,batas_minimum_stok,,3,Asumsi tim; batas minimum belum diberikan pemilik,Asumsi tim; belum dikonfirmasi pemilik
+P005,batas_minimum_stok,,3,Asumsi tim; batas minimum belum diberikan pemilik,Asumsi tim; belum dikonfirmasi pemilik
+P006,batas_minimum_stok,,3,Asumsi tim; batas minimum belum diberikan pemilik,Asumsi tim; belum dikonfirmasi pemilik
+P007,batas_minimum_stok,,3,Asumsi tim; batas minimum belum diberikan pemilik,Asumsi tim; belum dikonfirmasi pemilik
+P008,batas_minimum_stok,,3,Asumsi tim; batas minimum belum diberikan pemilik,Asumsi tim; belum dikonfirmasi pemilik
+P009,batas_minimum_stok,,3,Asumsi tim; batas minimum belum diberikan pemilik,Asumsi tim; belum dikonfirmasi pemilik
+P010,batas_minimum_stok,,3,Asumsi tim; batas minimum belum diberikan pemilik,Asumsi tim; belum dikonfirmasi pemilik
+P011,batas_minimum_stok,,3,Asumsi tim; batas minimum belum diberikan pemilik,Asumsi tim; belum dikonfirmasi pemilik
+P012,batas_minimum_stok,,3,Asumsi tim; batas minimum belum diberikan pemilik,Asumsi tim; belum dikonfirmasi pemilik
+P013,batas_minimum_stok,,3,Asumsi tim; batas minimum belum diberikan pemilik,Asumsi tim; belum dikonfirmasi pemilik
+P014,batas_minimum_stok,,3,Asumsi tim; batas minimum belum diberikan pemilik,Asumsi tim; belum dikonfirmasi pemilik
+P015,batas_minimum_stok,,3,Asumsi tim; batas minimum belum diberikan pemilik,Asumsi tim; belum dikonfirmasi pemilik
+P016,batas_minimum_stok,,3,Asumsi tim; batas minimum belum diberikan pemilik,Asumsi tim; belum dikonfirmasi pemilik
+P017,batas_minimum_stok,,3,Asumsi tim; batas minimum belum diberikan pemilik,Asumsi tim; belum dikonfirmasi pemilik
+P018,batas_minimum_stok,,3,Asumsi tim; batas minimum belum diberikan pemilik,Asumsi tim; belum dikonfirmasi pemilik
+P019,batas_minimum_stok,,3,Asumsi tim; batas minimum belum diberikan pemilik,Asumsi tim; belum dikonfirmasi pemilik
+P020,batas_minimum_stok,,3,Asumsi tim; batas minimum belum diberikan pemilik,Asumsi tim; belum dikonfirmasi pemilik
+P021,batas_minimum_stok,,3,Asumsi tim; batas minimum belum diberikan pemilik,Asumsi tim; belum dikonfirmasi pemilik
+P022,batas_minimum_stok,,3,Asumsi tim; batas minimum belum diberikan pemilik,Asumsi tim; belum dikonfirmasi pemilik
+P023,batas_minimum_stok,,3,Asumsi tim; batas minimum belum diberikan pemilik,Asumsi tim; belum dikonfirmasi pemilik
+P024,batas_minimum_stok,,3,Asumsi tim; batas minimum belum diberikan pemilik,Asumsi tim; belum dikonfirmasi pemilik
+P025,batas_minimum_stok,,3,Asumsi tim; batas minimum belum diberikan pemilik,Asumsi tim; belum dikonfirmasi pemilik
+P026,batas_minimum_stok,,3,Asumsi tim; batas minimum belum diberikan pemilik,Asumsi tim; belum dikonfirmasi pemilik
+P027,batas_minimum_stok,,3,Asumsi tim; batas minimum belum diberikan pemilik,Asumsi tim; belum dikonfirmasi pemilik
+P028,batas_minimum_stok,,3,Asumsi tim; batas minimum belum diberikan pemilik,Asumsi tim; belum dikonfirmasi pemilik
+P029,batas_minimum_stok,,3,Asumsi tim; batas minimum belum diberikan pemilik,Asumsi tim; belum dikonfirmasi pemilik
+P030,batas_minimum_stok,,3,Asumsi tim; batas minimum belum diberikan pemilik,Asumsi tim; belum dikonfirmasi pemilik
+P031,batas_minimum_stok,,3,Asumsi tim; batas minimum belum diberikan pemilik,Asumsi tim; belum dikonfirmasi pemilik
+P032,batas_minimum_stok,,3,Asumsi tim; batas minimum belum diberikan pemilik,Asumsi tim; belum dikonfirmasi pemilik
+P033,batas_minimum_stok,,3,Asumsi tim; batas minimum belum diberikan pemilik,Asumsi tim; belum dikonfirmasi pemilik
+P034,batas_minimum_stok,,3,Asumsi tim; batas minimum belum diberikan pemilik,Asumsi tim; belum dikonfirmasi pemilik
+P035,batas_minimum_stok,,3,Asumsi tim; batas minimum belum diberikan pemilik,Asumsi tim; belum dikonfirmasi pemilik
+P036,batas_minimum_stok,,3,Asumsi tim; batas minimum belum diberikan pemilik,Asumsi tim; belum dikonfirmasi pemilik
+P037,batas_minimum_stok,,3,Asumsi tim; batas minimum belum diberikan pemilik,Asumsi tim; belum dikonfirmasi pemilik
+P038,batas_minimum_stok,,3,Asumsi tim; batas minimum belum diberikan pemilik,Asumsi tim; belum dikonfirmasi pemilik
+P039,batas_minimum_stok,,3,Asumsi tim; batas minimum belum diberikan pemilik,Asumsi tim; belum dikonfirmasi pemilik
+P040,batas_minimum_stok,,3,Asumsi tim; batas minimum belum diberikan pemilik,Asumsi tim; belum dikonfirmasi pemilik
+P041,batas_minimum_stok,,3,Asumsi tim; batas minimum belum diberikan pemilik,Asumsi tim; belum dikonfirmasi pemilik
+P042,batas_minimum_stok,,3,Asumsi tim; batas minimum belum diberikan pemilik,Asumsi tim; belum dikonfirmasi pemilik
+P043,batas_minimum_stok,,3,Asumsi tim; batas minimum belum diberikan pemilik,Asumsi tim; belum dikonfirmasi pemilik
+P044,batas_minimum_stok,,3,Asumsi tim; batas minimum belum diberikan pemilik,Asumsi tim; belum dikonfirmasi pemilik
+P045,batas_minimum_stok,,3,Asumsi tim; batas minimum belum diberikan pemilik,Asumsi tim; belum dikonfirmasi pemilik
+P046,batas_minimum_stok,,3,Asumsi tim; batas minimum belum diberikan pemilik,Asumsi tim; belum dikonfirmasi pemilik
+P047,batas_minimum_stok,,3,Asumsi tim; batas minimum belum diberikan pemilik,Asumsi tim; belum dikonfirmasi pemilik
+P048,batas_minimum_stok,,3,Asumsi tim; batas minimum belum diberikan pemilik,Asumsi tim; belum dikonfirmasi pemilik
+P049,batas_minimum_stok,,3,Asumsi tim; batas minimum belum diberikan pemilik,Asumsi tim; belum dikonfirmasi pemilik
+P050,batas_minimum_stok,,3,Asumsi tim; batas minimum belum diberikan pemilik,Asumsi tim; belum dikonfirmasi pemilik
+P051,batas_minimum_stok,,3,Asumsi tim; batas minimum belum diberikan pemilik,Asumsi tim; belum dikonfirmasi pemilik
+P052,batas_minimum_stok,,3,Asumsi tim; batas minimum belum diberikan pemilik,Asumsi tim; belum dikonfirmasi pemilik
+P053,batas_minimum_stok,,3,Asumsi tim; batas minimum belum diberikan pemilik,Asumsi tim; belum dikonfirmasi pemilik
+P054,batas_minimum_stok,,3,Asumsi tim; batas minimum belum diberikan pemilik,Asumsi tim; belum dikonfirmasi pemilik
+P055,batas_minimum_stok,,3,Asumsi tim; batas minimum belum diberikan pemilik,Asumsi tim; belum dikonfirmasi pemilik
+P056,batas_minimum_stok,,3,Asumsi tim; batas minimum belum diberikan pemilik,Asumsi tim; belum dikonfirmasi pemilik
+P057,batas_minimum_stok,,3,Asumsi tim; batas minimum belum diberikan pemilik,Asumsi tim; belum dikonfirmasi pemilik
+P058,batas_minimum_stok,,3,Asumsi tim; batas minimum belum diberikan pemilik,Asumsi tim; belum dikonfirmasi pemilik
+P059,batas_minimum_stok,,3,Asumsi tim; batas minimum belum diberikan pemilik,Asumsi tim; belum dikonfirmasi pemilik
+P060,batas_minimum_stok,,3,Asumsi tim; batas minimum belum diberikan pemilik,Asumsi tim; belum dikonfirmasi pemilik
+P061,batas_minimum_stok,,3,Asumsi tim; batas minimum belum diberikan pemilik,Asumsi tim; belum dikonfirmasi pemilik
+P062,batas_minimum_stok,,3,Asumsi tim; batas minimum belum diberikan pemilik,Asumsi tim; belum dikonfirmasi pemilik
+P063,batas_minimum_stok,,3,Asumsi tim; batas minimum belum diberikan pemilik,Asumsi tim; belum dikonfirmasi pemilik
