@@ -14,7 +14,7 @@ async function startServer() {
     console.error('Database connection failed; sensitive details were omitted.');
   }
 
-  server = app.listen(env.port, () => {
+  server = app.listen(env.port, '0.0.0.0', () => {
     console.log(`Halika.Clo API listening on port ${env.port} (${env.nodeEnv}).`);
   });
 }
