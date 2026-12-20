@@ -127,16 +127,15 @@ Nilai `VITE_*` terbaca hanya saat Vite dijalankan, jadi restart `npm run dev` se
 ### Untuk pelanggan
 
 1. Buka website: [tautan]. Bisa dari komputer maupun ponsel.
-2. **Melihat produk:** buka menu **Koleksi**. Gunakan kotak pencarian, kategori, dan filter untuk mempersempit pilihan. [TANGKAPAN LAYAR]
-3. **Melihat detail:** klik produk. Pilih **warna** dan **ukuran**; ketersediaan stok tampil di bawahnya. [TANGKAPAN LAYAR]
-4. **Bertanya ke chatbot:** klik tombol **Tanya Halika**, lalu tulis pertanyaan, misalnya _"Apakah ukuran M untuk blus linen warna putih masih tersedia?"_. Chatbot menjawab berdasarkan stok terbaru. Pertanyaan di luar topik toko akan ditolak dengan sopan. [TANGKAPAN LAYAR]
-5. **Memesan:** klik **Pesan via WhatsApp**. Pesan berisi nama produk, warna, dan ukuran akan terisi otomatis, dan pembayaran dilakukan melalui WhatsApp bersama penjual. [TANGKAPAN LAYAR]
+2. **Melihat produk:** buka menu **Koleksi**. Gunakan kotak pencarian, kategori, dan filter untuk mempersempit pilihan. 
+3. **Melihat detail:** klik produk. Pilih **warna** dan **ukuran**; ketersediaan stok tampil di bawahnya. 
+4. **Bertanya ke chatbot:** klik tombol **Tanya Halika**, lalu tulis pertanyaan, misalnya *"Apakah ukuran M untuk blus linen warna putih masih tersedia?"*. Chatbot menjawab berdasarkan stok terbaru. Pertanyaan di luar topik toko akan ditolak dengan sopan. 
+5. **Memesan:** klik **Pesan via WhatsApp**. Pesan berisi nama produk, warna, dan ukuran akan terisi otomatis, dan pembayaran dilakukan melalui WhatsApp bersama penjual. 
 
 ### Untuk admin (owner dan co-owner)
-
-1. Buka `[tautan website]/admin`, lalu login dengan akun admin. (Akun diminta melalui kanal terbatas.) [TANGKAPAN LAYAR]
-2. **Mengelola produk dan stok:** [ISI sesuai menu admin yang ada]. Setelah disimpan, muncul pesan berhasil dan stok yang tampil di katalog serta jawaban chatbot ikut berubah. [TANGKAPAN LAYAR]
-3. **Membaca dashboard:** [ISI sesuai tampilan]. Dashboard menunjukkan produk yang paling sering ditanyakan dan produk dengan stok menipis. [TANGKAPAN LAYAR]
+1. Buka `[tautan website]/admin`, lalu login dengan akun admin. (Akun diminta melalui kanal terbatas.) 
+2. **Mengelola produk dan stok:** [ISI sesuai menu admin yang ada]. Setelah disimpan, muncul pesan berhasil dan stok yang tampil di katalog serta jawaban chatbot ikut berubah. 
+3. **Membaca dashboard:** [ISI sesuai tampilan]. Dashboard menunjukkan produk yang paling sering ditanyakan dan produk dengan stok menipis.
 
 ### Arti pesan yang mungkin muncul
 
