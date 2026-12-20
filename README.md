@@ -87,7 +87,6 @@ backend/
 └── README.md             dokumentasi backend (instalasi, environment, migration, API)
 ```
 
-[CEK ALFILAH: sesuaikan jika struktur setelah branch digabung ke main berbeda.]
 
 ## 5. Menjalankan secara lokal
 
@@ -119,15 +118,11 @@ Nilai `VITE_*` terbaca hanya saat Vite dijalankan, jadi restart `npm run dev` se
 [ISI TIM GEN AI: cara mengunduh dan menjalankan model.]
 
 ### Data
-
-### Data
 Data bersih produk dan penjualan ada di `data-science/data_bersih/` (`produk_bersih.csv`, `penjualan_bersih.csv`). Proses pengolahan lengkap ada di `data-science/notebook/Notebook_Halika_Clo.ipynb`.
 
-Data awal untuk database ada di `backend/prisma/seed-data/halika-clo-seed-data.json` dan dimuat oleh `backend/prisma/seed.js`. Cara menjalankannya: [CEK ALFILAH: perintah seed dari package.json]. Seed ini hanya untuk development, jangan dijalankan pada database production.
+Data awal untuk database ada di `backend/prisma/seed-data/halika-clo-seed-data.json` dan dimuat oleh `backend/prisma/seed.js`. Seed ini hanya untuk development, jangan dijalankan pada database production.
 
 ## 6. Panduan penggunaan
-
-> Tangkapan layar ditambahkan pada setiap langkah setelah aplikasi online.
 
 ### Untuk pelanggan
 
@@ -143,12 +138,12 @@ Data awal untuk database ada di `backend/prisma/seed-data/halika-clo-seed-data.j
 3. **Membaca dashboard:** [ISI sesuai tampilan]. Dashboard menunjukkan produk yang paling sering ditanyakan dan produk dengan stok menipis.
 
 ### Arti pesan yang mungkin muncul
-
-| Pesan                             | Artinya                                   | Yang dilakukan                                                        |
-| --------------------------------- | ----------------------------------------- | --------------------------------------------------------------------- |
-| Data gagal dimuat                 | Website tidak berhasil menghubungi server | Coba muat ulang beberapa saat lagi; jika berulang, hubungi pengelola. |
-| [ISI pesan login gagal]           | [ISI]                                     | [ISI]                                                                 |
-| [ISI pesan simpan berhasil/gagal] | [ISI]                                     | [ISI]                                                                 |
+| Pesan | Artinya | Yang dilakukan |
+|---|---|---|
+| Data gagal dimuat | Website tidak berhasil menghubungi server | Muat ulang halaman beberapa saat lagi; jika berulang, hubungi pengelola. |
+| Email atau password salah | Email atau password yang diisi tidak cocok | Periksa tulisannya lalu coba lagi. Jika lupa, minta bantuan pengelola. |
+| Selamat datang, [nama admin] | Login berhasil | Lanjutkan ke Dashboard. |
+| Produk berhasil ditambahkan | Produk baru sudah tersimpan | Cek produknya di daftar "Produk & Stok" dan di katalog toko. |
 
 ## 7. Pengujian
 
@@ -168,7 +163,7 @@ Pengujian dilakukan secara manual pada aplikasi yang sudah online. Skenario, has
 | -------------------------- | ---------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Zelta Mylya Suwondo        | Full-stack (Front-End) | Katalog, detail produk, pencarian dan filter, umpan balik aksi, tampilan dashboard, desain UI                                                      |
 | Alfilah Nurcahya           | Full-stack (Back-End)  | Autentikasi Owner/Admin, manajemen produk, varian, dan stok, REST API, database PostgreSQL [ISI: integrasi model dan deploy bila sudah dikerjakan] |
-| Mochammad Gheron Shaquille | Gen AI                 | [ISI]                                                                                                                                              |
-| Angelia Salsabila          | Gen AI                 | [ISI]                                                                                                                                              |
+| Mochammad Gheron Shaquille | Gen AI                 | Model klasifikasi intent buatan sendiri (preprocessing, perbandingan model dengan F1-score), REST API serving model, README Gen AI                                                                                                                                               |
+| Angelia Salsabila          | Gen AI                 | Ekstraksi produk, logika jawaban chatbot dari data stok dan penolakan di luar konteks, fitur generatif perapi jawaban dengan jawaban cadangan, penyimpanan riwayat chat                                                                                                                                              |
 | Nita Rahmawati             | Data Science           | Pengolahan data (gathering, assessing, cleaning), analisis stok menipis dan produk sering ditanyakan                                                                                                                                              |
 | Daffa Taufiqulhafizh       | Data Science           | Dataset intent berlabel, penyediaan data untuk tim lain, kamus data                                                                                                                                              |
