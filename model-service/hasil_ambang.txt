@@ -1,0 +1,25 @@
+﻿jumlah data uji: 56
+
+Akurasi: 0.821
+Rata-rata conf (benar): 0.493
+Rata-rata conf (salah): 0.35
+
+ambang | dijawab | akurasi yang dijawab
+0.30   | 95%     | 85%
+0.35   | 89%     | 90%
+0.40   | 61%     | 97%
+0.45   | 46%     | 100%
+0.50   | 36%     | 100%
+0.55   | 27%     | 100%
+
+Kalimat yang salah:
+- Harga kemeja sailor kotak berapa kak? | asli: luar_konteks | tebakan: tanya_stok | conf: 0.38
+- Vest ini panjangnya sampai mana? | asli: tanya_ukuran | tebakan: luar_konteks | conf: 0.38
+- Rok polos ada yang warna hijau? | asli: tanya_warna_bahan | tebakan: tanya_stok | conf: 0.37
+- Ini ngepas banget apa longgar kak | asli: tanya_ukuran | tebakan: tanya_warna_bahan | conf: 0.31
+- kosong ga nih? | asli: tanya_stok | tebakan: tanya_ukuran | conf: 0.29
+- outer abu aman ga min | asli: tanya_stok | tebakan: tanya_warna_bahan | conf: 0.32
+- lurik hijau kusutan ga min | asli: tanya_warna_bahan | tebakan: luar_konteks | conf: 0.29
+- celana cutbray berapaan sih | asli: luar_konteks | tebakan: tanya_stok | conf: 0.35
+- kemeja lurik cream hijau berapa rb kak | asli: luar_konteks | tebakan: tanya_stok | conf: 0.43
+- rok kaktus brp | asli: luar_konteks | tebakan: tanya_stok | conf: 0.39
