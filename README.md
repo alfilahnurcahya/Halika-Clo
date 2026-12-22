@@ -11,7 +11,7 @@ Hasil capstone adalah **prototype (MVP)** untuk demonstrasi dan validasi, belum 
 | 🌐 Website                   | https://halika-clo-frontend.onrender.com/                                                       |
 | 🔌 API backend               | https://halika-clo-backend.onrender.com//api/v1/health                                          |
 | 📘 Dokumentasi backend       | [backend/README.md](backend/README.md)                                                      |
-| 🤖 API model intent          | [ISI TIM GEN AI: tautan layanan model]                                                      |
+| 🤖 API model intent          | URL: https://halika-clo.onrender.com                                                      |
 | 📦 File model (Google Drive) | [ISI TIM GEN AI: tautan Drive] (akses lihat dan unduh untuk capstone@student.devacademy.id) |
 | 📊 Dokumentasi data | [data-science/README.md](data-science/README.md) |
 
